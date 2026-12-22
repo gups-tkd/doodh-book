@@ -1,0 +1,4269 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>दूध बुक (Doodh Book) — हिंदी दूध खाता व बल्क एंट्री ऐप</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0F2B5B" id="metaThemeColor">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="दूध बुक">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon.png">
+  <style>
+    :root {
+      /* Theme 1: Deep Navy (#0F2B5B) + White (#FFFFFF) + Orange (#FF6B00) */
+      --primary: #0F2B5B;
+      --primary-dark: #091D3F;
+      --primary-soft: #E8EEF9;
+      --accent: #FF6B00;
+      --accent-dark: #D95A00;
+      --accent-text: #FFFFFF;
+      --bg: #F2F5FA;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFD;
+      --text: #102038;
+      --text-muted: #50617B;
+      --border: #CFD9E8;
+      --success: #167A39;
+      --success-bg: #E6F6EC;
+      --danger: #B91C1C;
+      --danger-bg: #FEECEC;
+      --warn-bg: #FFF5E0;
+      --warn-border: #F59E0B;
+      --wa: #1B873F;
+      --shadow: 0 2px 10px rgba(15, 43, 91, 0.08);
+      --radius: 12px;
+      --nav-h: 66px;
+    }
+
+    [data-theme="green"] {
+      /* Theme 2: Deep Green (#1A6B2E) + White (#FFFFFF) + Yellow (#FFC107) */
+      --primary: #1A6B2E;
+      --primary-dark: #124E21;
+      --primary-soft: #E6F3E9;
+      --accent: #FFC107;
+      --accent-dark: #DFA700;
+      --accent-text: #162419;
+      --bg: #F1F6F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F7FAF8;
+      --text: #122417;
+      --text-muted: #46614D;
+      --border: #C9DCCE;
+      --success: #1A6B2E;
+      --success-bg: #E4F4E7;
+      --danger: #B91C1C;
+      --danger-bg: #FEECEC;
+      --warn-bg: #FFFBEB;
+      --warn-border: #D97706;
+      --shadow: 0 2px 10px rgba(26, 107, 46, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.22);
+    }
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      opacity: 0.92;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+    }
+    .status-pill.offline .status-dot { background: #FCD34D; }
+    .icon-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #FFFFFF;
+      border-radius: 9px;
+      padding: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 12px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom));
+    }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.16s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0.4; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Demo Notice */
+    .demo-banner {
+      background: #FFF6E6;
+      border: 1.5px solid #F5B74C;
+      color: #6B4400;
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .demo-banner button {
+      background: #8C5600;
+      color: #FFFFFF;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-card.highlight {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--surface) 0%, var(--primary-soft) 100%);
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      word-break: break-word;
+    }
+    .kpi-value.due { color: var(--danger); }
+    .kpi-value.paid { color: var(--success); }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .month-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .month-label {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--primary);
+      text-align: center;
+      flex: 1;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-accent { background: var(--accent); color: var(--accent-text); }
+    .btn-success { background: var(--success); color: #FFFFFF; }
+    .btn-wa { background: var(--wa); color: #FFFFFF; }
+    .btn-danger { background: var(--danger); color: #FFFFFF; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-ghost {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; }
+    .btn-xs { padding: 5px 8px; font-size: 12px; border-radius: 7px; }
+    .btn-block { width: 100%; }
+
+    /* Search & Filter */
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      flex: 1;
+      min-width: 190px;
+      position: relative;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 12px 10px 36px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Customer List */
+    .cust-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cust-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.12s;
+    }
+    .cust-card:hover { border-color: var(--primary); }
+    .cust-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cust-identity {
+      display: flex;
+      gap: 10px;
+      min-width: 0;
+      align-items: center;
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cust-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .cust-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-orange { background: #FFF0E5; color: #B94800; }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .cust-balance-box { text-align: right; flex-shrink: 0; }
+    .cust-due-amt {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .cust-due-amt.due { color: var(--danger); }
+    .cust-due-amt.clear { color: var(--success); }
+    .cust-due-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .cust-stats {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .cust-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 30px 16px;
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+    .empty-state h3 { margin: 8px 0 4px; color: var(--primary); font-size: 17px; }
+
+    /* Customer Detail / 1-31 Card */
+    .back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .detail-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 600px) {
+      .detail-actions { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    thead th {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 9px 7px;
+      text-align: center;
+      white-space: nowrap;
+      border-bottom: 2px solid var(--primary-dark);
+    }
+    tbody td {
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      vertical-align: middle;
+    }
+    tbody tr:nth-child(even) { background: var(--surface-alt); }
+    tbody tr.row-today { background: #FFF7E0 !important; font-weight: 700; }
+    tbody tr.row-sunday { background: #FDEEEF; }
+    tbody td.text-left, thead th.text-left { text-align: left; }
+    tbody td.text-right, thead th.text-right { text-align: right; }
+    tfoot td {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      padding: 9px 7px;
+      text-align: center;
+      border-top: 2px solid var(--primary);
+    }
+    .qty-cell-btn {
+      display: inline-block;
+      min-width: 48px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .qty-cell-btn.has-qty {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Daily Bulk Entry */
+    .shift-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .shift-tab {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .shift-tab.active {
+      background: var(--accent);
+      border-color: var(--accent-dark);
+      color: var(--accent-text);
+    }
+    .bulk-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow);
+    }
+    .bulk-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .bulk-inputs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 560px) {
+      .bulk-inputs.both { grid-template-columns: 1fr 1fr; }
+    }
+    .stepper-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 7px;
+    }
+    .stepper-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      min-width: 36px;
+    }
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .step-btn.minus { background: #64748B; }
+    .step-input {
+      width: 66px;
+      height: 34px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+    }
+    .quick-chips {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip:active { background: var(--accent); color: var(--accent-text); }
+
+    /* Sub-tabs */
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sub-tabs::-webkit-scrollbar { display: none; }
+    .sub-tab {
+      flex: 1;
+      min-width: 78px;
+      padding: 8px 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .sub-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Bulk Module Styles */
+    .bulk-pane { display: none; }
+    .bulk-pane.active { display: block; }
+
+    .preview-strip {
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .check-row input[type="checkbox"],
+    .check-row input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cust-check-list {
+      max-height: 290px;
+      overflow-y: auto;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      padding: 4px 8px;
+    }
+    .cust-check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 4px;
+      border-bottom: 1px dashed var(--border);
+      cursor: pointer;
+    }
+    .cust-check-item:last-child { border-bottom: none; }
+    .cust-check-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .cust-check-left input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Excel-style Grid Matrix */
+    .grid-table th.sticky-col,
+    .grid-table td.sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--surface);
+      text-align: left;
+      min-width: 132px;
+      max-width: 165px;
+      border-right: 2px solid var(--border);
+      box-shadow: 2px 0 6px rgba(0,0,0,0.06);
+    }
+    .grid-table thead th.sticky-col {
+      z-index: 4;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-right: 2px solid var(--primary-dark);
+    }
+    .grid-table th.sun-col {
+      background: #991B1B;
+    }
+    .grid-table td.sun-col {
+      background: #FEF2F2;
+    }
+    .grid-cell-input {
+      width: 52px;
+      padding: 5px 2px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .grid-cell-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.25);
+      background: #FFFDF7;
+    }
+    .grid-cell-input.dirty {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: #7C2D12;
+    }
+    .grid-save-bar {
+      position: sticky;
+      bottom: calc(var(--nav-h) + 6px + env(safe-area-inset-bottom));
+      z-index: 25;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Bulk Payment List */
+    .bp-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      margin-bottom: 8px;
+    }
+    .bp-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .bp-amt {
+      width: 96px;
+      padding: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-align: right;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .bp-mode {
+      padding: 8px 6px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 14.5px;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Theme Selector */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .theme-option {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      background: var(--surface);
+      text-align: left;
+      font-family: inherit;
+    }
+    .theme-option.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+    .swatches { display: flex; gap: 5px; margin-bottom: 6px; }
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.15);
+    }
+
+    /* Bottom Navigation (5 clean tabs) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: var(--surface);
+      border-top: 2px solid var(--border);
+      padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+    }
+    .nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 2px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.8px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .nav-btn[data-view="bulk"].active {
+      background: #FFF0E5;
+      color: #C2410C;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(9, 25, 50, 0.56);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 18px 18px 0 0;
+      padding: 16px;
+      box-shadow: 0 -8px 28px rgba(0,0,0,0.25);
+    }
+    @media (min-width: 600px) {
+      .modal { border-radius: 16px; }
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-header h3 { margin: 0; font-size: 17px; color: var(--primary); }
+    .modal-close {
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-footer {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 120;
+      background: #102A43;
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Print Area (Clean A4 Print / PDF — Zero Copyright Watermarks) */
+    #printArea { display: none; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11.5pt;
+      }
+      .app-header, .container, .bottom-nav, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      #printArea { display: block !important; width: 100%; }
+      .print-head {
+        border-bottom: 2.5px solid #0F2B5B;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 12px;
+      }
+      .print-head h1 { margin: 0; font-size: 19pt; color: #0F2B5B; }
+      .print-meta-box {
+        border: 1.5px solid #0F2B5B;
+        padding: 8px 10px;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 10.5pt;
+      }
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.2pt;
+        margin-bottom: 10px;
+      }
+      .print-table th, .print-table td {
+        border: 1px solid #475569;
+        padding: 3.5px 5px;
+        text-align: center;
+      }
+      .print-table th {
+        background: #E8EEF9 !important;
+        color: #0F2B5B !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-weight: 700;
+      }
+      .print-table td.left, .print-table th.left { text-align: left; }
+      .print-table td.right, .print-table th.right { text-align: right; }
+      .print-table tfoot td {
+        background: #F1F5F9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-weight: 800;
+      }
+      .print-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        margin: 10px 0;
+      }
+      .print-sum-card {
+        border: 1.5px solid #0F2B5B;
+        padding: 6px;
+        text-align: center;
+      }
+      .print-sum-card .lbl { font-size: 9pt; color: #334155; }
+      .print-sum-card .val { font-size: 12.5pt; font-weight: 800; color: #0F2B5B; }
+      .print-sign {
+        margin-top: 24px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 10pt;
+      }
+      .print-note { margin-top: 8px; font-size: 9.5pt; color: #334155; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <img src="./icon-192.png" alt="" onerror="this.style.display='none'; this.parentElement.textContent='🥛';">
+        </div>
+        <div class="brand-text">
+          <div class="brand-title" id="headerTitle">दूध बुक (Doodh Book)</div>
+          <div class="brand-sub" id="headerSub">ऑफ़लाइन दूध खाता व बल्क एंट्री</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="status-pill" id="onlineBadge" title="इंटरनेट स्थिति">
+          <span class="status-dot"></span>
+          <span id="onlineText">ऑनलाइन</span>
+        </span>
+        <button class="icon-btn" id="quickAddBtn" title="नया ग्राहक जोड़ें" aria-label="नया ग्राहक जोड़ें">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- VIEW 1: DASHBOARD (खाते) -->
+    <section id="view-dashboard" class="view active">
+      <div id="demoBanner" class="demo-banner" style="display:none;">
+        <span>अभी उदाहरण (Demo) डेटा दिख रहा है। असली एंट्री से पहले इसे हटा सकते हैं।</span>
+        <button type="button" onclick="clearDemoData()">डेमो हटाएं</button>
+      </div>
+
+      <div class="month-bar">
+        <button class="btn btn-ghost btn-sm" type="button" onclick="shiftMonth(-1)">◀ पिछला</button>
+        <div class="month-label" id="dashMonthLabel">दिसंबर 2026</div>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="shiftMonth(1)">अगला ▶</button>
+      </div>
+
+      <div class="kpi-grid" id="dashKpis"></div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="custSearch" placeholder="ग्राहक का नाम, फ़ोन या पता खोजें..." oninput="renderDashboard()">
+        </div>
+        <button class="btn btn-accent" type="button" onclick="openCustomerModal()">+ नया ग्राहक</button>
+      </div>
+
+      <div class="filter-pills" id="custFilterPills">
+        <button class="pill active" data-filter="all" onclick="setCustFilter('all')">सभी</button>
+        <button class="pill" data-filter="due" onclick="setCustFilter('due')">बाकी वाले</button>
+        <button class="pill" data-filter="clear" onclick="setCustFilter('clear')">चुकता</button>
+        <button class="pill" data-filter="भैंस" onclick="setCustFilter('भैंस')">भैंस दूध</button>
+        <button class="pill" data-filter="गाय" onclick="setCustFilter('गाय')">गाय दूध</button>
+        <button class="pill" data-filter="मिश्रित" onclick="setCustFilter('मिश्रित')">मिश्रित</button>
+      </div>
+
+      <div class="cust-list" id="customerList"></div>
+    </section>
+
+    <!-- VIEW 2: CUSTOMER DETAIL (1-31 मासिक कार्ड) -->
+    <section id="view-detail" class="view">
+      <div class="back-bar">
+        <button class="btn btn-ghost btn-sm" type="button" onclick="switchView('dashboard')">← सभी खाते</button>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-outline btn-sm" type="button" id="detailEditBtn">संपादित करें</button>
+          <button class="btn btn-danger btn-sm" type="button" id="detailDeleteBtn">हटाएं</button>
+        </div>
+      </div>
+
+      <div class="card" id="detailHeaderCard"></div>
+
+      <div class="month-bar">
+        <button class="btn btn-ghost btn-sm" type="button" onclick="shiftMonth(-1)">◀ पिछला</button>
+        <div class="month-label" id="detailMonthLabel">दिसंबर 2026</div>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="shiftMonth(1)">अगला ▶</button>
+      </div>
+
+      <div class="kpi-grid" id="detailKpis"></div>
+
+      <div class="detail-actions">
+        <button class="btn btn-success btn-sm" type="button" id="detailAddPayBtn">+ भुगतान जमा</button>
+        <button class="btn btn-wa btn-sm" type="button" id="detailWaBtn">WhatsApp बिल</button>
+        <button class="btn btn-primary btn-sm" type="button" id="detailPrintBtn">A4 बिल / PDF</button>
+        <button class="btn btn-accent btn-sm" type="button" id="detailAutoFillBtn">पूरा माह भरें</button>
+      </div>
+
+      <div class="card" style="padding:10px;">
+        <div class="card-title" style="margin-bottom:8px;">
+          <span>मासिक दूध कार्ड (1–31 तारीख)</span>
+          <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;">किसी भी दिन पर टैप करें</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>तारीख</th>
+                <th>वार</th>
+                <th>सुबह (ली.)</th>
+                <th>शाम (ली.)</th>
+                <th>कुल (ली.)</th>
+                <th>राशि (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="detailMonthBody"></tbody>
+            <tfoot id="detailMonthFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="detailPaymentsCard">
+        <div class="card-title">
+          <span>भुगतान / जमा इतिहास</span>
+          <button class="btn btn-success btn-xs" type="button" onclick="openPaymentModal(window.currentCustomerId)">+ नई जमा</button>
+        </div>
+        <div id="detailPaymentsList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DAILY ENTRY (सुबह / शाम) -->
+    <section id="view-daily" class="view">
+      <div class="month-bar">
+        <button class="btn btn-ghost btn-sm" type="button" onclick="shiftDailyDate(-1)">◀ कल</button>
+        <input type="date" id="dailyDateInput" style="border:1.5px solid var(--primary); border-radius:8px; padding:6px 8px; font-weight:800; color:var(--primary); font-family:inherit; background:var(--surface);" onchange="onDailyDateChange()">
+        <button class="btn btn-ghost btn-sm" type="button" onclick="shiftDailyDate(1)">अगला ▶</button>
+      </div>
+
+      <div class="shift-tabs">
+        <button class="shift-tab active" data-shift="m" onclick="setDailyShift('m')">सुबह</button>
+        <button class="shift-tab" data-shift="e" onclick="setDailyShift('e')">शाम</button>
+        <button class="shift-tab" data-shift="both" onclick="setDailyShift('both')">सुबह + शाम</button>
+      </div>
+
+      <div class="card" style="padding:10px 12px; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div id="dailySummaryText" style="font-size:13.5px; font-weight:800; color:var(--primary);"></div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-accent btn-xs" type="button" onclick="fillDefaultForDay()">डिफ़ॉल्ट भरें</button>
+            <button class="btn btn-outline btn-xs" type="button" onclick="clearShiftForDay()">0 करें</button>
+            <button class="btn btn-primary btn-xs" type="button" onclick="switchView('bulk')">बल्क एंट्री →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="dailyBulkList"></div>
+    </section>
+
+    <!-- VIEW 4: BULK ENTRY HUB (बल्क एंट्री: तारीख-रेंज, एक्सेल ग्रिड, बल्क पेमेंट, CSV/Excel इम्पोर्ट) -->
+    <section id="view-bulk" class="view">
+      <div class="sub-tabs" id="bulkSubTabs">
+        <button class="sub-tab active" data-bulktab="range" onclick="setBulkTab('range')">तारीख-रेंज</button>
+        <button class="sub-tab" data-bulktab="grid" onclick="setBulkTab('grid')">एक्सेल ग्रिड</button>
+        <button class="sub-tab" data-bulktab="pay" onclick="setBulkTab('pay')">बल्क भुगतान</button>
+        <button class="sub-tab" data-bulktab="csv" onclick="setBulkTab('csv')">CSV / Excel</button>
+      </div>
+
+      <!-- BULK PANE 1: DATE-RANGE MULTI-DAY MULTI-CUSTOMER FILL -->
+      <div id="bulk-pane-range" class="bulk-pane active">
+        <div class="card">
+          <h3 class="card-title">
+            <span>तारीख-रेंज बल्क दूध एंट्री</span>
+            <span class="badge badge-orange">कई दिन एक साथ</span>
+          </h3>
+
+          <div class="filter-pills" style="margin-bottom:10px;">
+            <button type="button" class="pill" onclick="applyBulkPreset('monthToToday')">1 से आज</button>
+            <button type="button" class="pill" onclick="applyBulkPreset('fullMonth')">पूरा माह</button>
+            <button type="button" class="pill" onclick="applyBulkPreset('last7')">पिछले 7 दिन</button>
+            <button type="button" class="pill" onclick="applyBulkPreset('next7')">अगले 7 दिन</button>
+          </div>
+
+          <div class="form-grid cols-2">
+            <div class="form-group">
+              <label for="brFromDate">शुरू तारीख</label>
+              <input type="date" id="brFromDate" onchange="updateBulkRangePreview()">
+            </div>
+            <div class="form-group">
+              <label for="brToDate">अंत तारीख</label>
+              <input type="date" id="brToDate" onchange="updateBulkRangePreview()">
+            </div>
+          </div>
+
+          <div style="margin-top:10px;">
+            <div style="font-size:12.5px; font-weight:700; color:var(--primary); margin-bottom:4px;">शिफ्ट चुनें</div>
+            <div class="shift-tabs" style="margin-bottom:6px;">
+              <button type="button" class="shift-tab" data-brshift="m" onclick="setBrShift('m')">सुबह</button>
+              <button type="button" class="shift-tab" data-brshift="e" onclick="setBrShift('e')">शाम</button>
+              <button type="button" class="shift-tab active" data-brshift="both" onclick="setBrShift('both')">सुबह + शाम</button>
+            </div>
+          </div>
+
+          <div class="form-grid cols-2" style="margin-top:6px;">
+            <div class="form-group">
+              <label for="brQtyMode">मात्रा कैसे भरें?</label>
+              <select id="brQtyMode" onchange="onBrQtyModeChange()">
+                <option value="default">हर ग्राहक की डिफ़ॉल्ट मात्रा</option>
+                <option value="fixed">एक जैसी नई मात्रा (लीटर)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="brOverwrite">मौजूदा एंट्री का क्या करें?</label>
+              <select id="brOverwrite">
+                <option value="emptyOnly">सिर्फ़ खाली दिन भरें (सुरक्षित)</option>
+                <option value="overwrite">पुराने रिकॉर्ड भी बदलें</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="brFixedQtyWrap" class="form-grid cols-2" style="display:none; margin-top:8px;">
+            <div class="form-group">
+              <label for="brFixedM">सुबह मात्रा (ली.)</label>
+              <input type="number" step="0.25" min="0" inputmode="decimal" id="brFixedM" value="1">
+            </div>
+            <div class="form-group">
+              <label for="brFixedE">शाम मात्रा (ली.)</label>
+              <input type="number" step="0.25" min="0" inputmode="decimal" id="brFixedE" value="0">
+            </div>
+          </div>
+
+          <div class="form-grid cols-2" style="margin-top:8px; align-items:end;">
+            <label class="check-row" style="background:var(--surface-alt); border:1.5px solid var(--border); border-radius:9px; padding:9px 11px;">
+              <input type="checkbox" id="brSkipSunday" onchange="updateBulkRangePreview()">
+              <span>रविवार छोड़ें (Skip Sunday)</span>
+            </label>
+            <div class="form-group">
+              <label for="brSkipDates">छुट्टी तारीखें (जैसे: 25, 26 या 2026-12-25)</label>
+              <input type="text" id="brSkipDates" placeholder="कॉमा से अलग लिखें (वैकल्पिक)" oninput="updateBulkRangePreview()">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>ग्राहक चुनें</span>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="chip" onclick="selectBrCustomers('all')">सभी</button>
+              <button type="button" class="chip" onclick="selectBrCustomers('none')">कोई नहीं</button>
+              <button type="button" class="chip" onclick="selectBrCustomers('भैंस')">भैंस</button>
+              <button type="button" class="chip" onclick="selectBrCustomers('गाय')">गाय</button>
+              <button type="button" class="chip" onclick="selectBrCustomers('मिश्रित')">मिश्रित</button>
+            </div>
+          </div>
+          <div class="search-wrap" style="margin-bottom:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="brCustSearch" placeholder="लिस्ट में ग्राहक खोजें..." oninput="renderBrCustomers()">
+          </div>
+          <div class="cust-check-list" id="brCustomerChecklist"></div>
+
+          <div class="preview-strip" id="brPreviewBar">
+            <span>चयनित: 0 ग्राहक × 0 दिन</span>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="flex:1; min-width:190px;" onclick="executeBulkRangeFill()">बल्क एंट्री सेव करें</button>
+            <button type="button" class="btn btn-danger" onclick="executeBulkRangeZero()">रेंज 0 करें</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BULK PANE 2: EXCEL-STYLE GRID MATRIX -->
+      <div id="bulk-pane-grid" class="bulk-pane">
+        <div class="month-bar">
+          <button class="btn btn-ghost btn-sm" type="button" onclick="shiftGridMonth(-1)">◀ पिछला</button>
+          <div class="month-label" id="gridMonthLabel">दिसंबर 2026</div>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="shiftGridMonth(1)">अगला ▶</button>
+        </div>
+
+        <div class="card" style="padding:10px 12px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; gap:5px; flex-wrap:wrap;" id="gridRangePills">
+              <button type="button" class="pill active" data-grange="1-10" onclick="setGridRange('1-10')">1–10</button>
+              <button type="button" class="pill" data-grange="11-20" onclick="setGridRange('11-20')">11–20</button>
+              <button type="button" class="pill" data-grange="21-end" onclick="setGridRange('21-end')">21–अंत</button>
+              <button type="button" class="pill" data-grange="all" onclick="setGridRange('all')">पूरा माह</button>
+            </div>
+            <div style="display:flex; gap:5px;" id="gridShiftPills">
+              <button type="button" class="pill active" data-gshift="m" onclick="setGridShift('m')">सुबह</button>
+              <button type="button" class="pill" data-gshift="e" onclick="setGridShift('e')">शाम</button>
+            </div>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:6px;">
+            कंप्यूटर पर <b>Enter</b> दबाने से अगली लाइन पर जाता है। बाईं ओर का <b>डि</b> बटन उस लाइन में डिफ़ॉल्ट मात्रा भरता है।
+          </div>
+        </div>
+
+        <div class="table-wrap" id="gridTableWrap"></div>
+
+        <div class="grid-save-bar" id="gridSaveBar">
+          <div id="gridDirtyInfo" style="font-size:13.5px; font-weight:800;">कोई अनसेव बदलाव नहीं</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" style="border-color:#FFFFFF; color:#FFFFFF; background:transparent;" onclick="discardGridChanges()">रीसेट</button>
+            <button type="button" class="btn btn-accent btn-sm" id="gridSaveBtn" onclick="saveGridChanges()">सभी बदलाव सेव करें</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BULK PANE 3: BULK PAYMENT (एक साथ वसूली) -->
+      <div id="bulk-pane-pay" class="bulk-pane">
+        <div class="card">
+          <h3 class="card-title">
+            <span>बल्क भुगतान / वसूली एंट्री</span>
+            <span class="badge badge-success">एक क्लिक में जमा</span>
+          </h3>
+          <div class="form-grid cols-2">
+            <div class="form-group">
+              <label for="bpDate">भुगतान की तारीख</label>
+              <input type="date" id="bpDate">
+            </div>
+            <div class="form-group">
+              <label for="bpDefaultMode">डिफ़ॉल्ट माध्यम</label>
+              <select id="bpDefaultMode" onchange="applyBpDefaultMode()">
+                <option value="नकद">नकद</option>
+                <option value="UPI">UPI / PhonePe / GPay</option>
+                <option value="बैंक">बैंक ट्रांसफर</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:8px;">
+            <label for="bpNote">साझा नोट (वैकल्पिक)</label>
+            <input type="text" id="bpNote" placeholder="जैसे: माह की वसूली">
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;" id="bpFilterPills">
+            <button type="button" class="pill active" data-bpfilter="due" onclick="setBpFilter('due')">सिर्फ़ बाकी वाले</button>
+            <button type="button" class="pill" data-bpfilter="all" onclick="setBpFilter('all')">सभी ग्राहक</button>
+            <button type="button" class="chip" style="margin-left:auto;" onclick="fillAllBpDue()">सभी की पूरी राशि भरें</button>
+            <button type="button" class="chip" onclick="clearAllBpInputs()">सभी साफ़ करें</button>
+          </div>
+        </div>
+
+        <div id="bpListWrap"></div>
+
+        <div class="grid-save-bar" style="margin-top:10px;">
+          <div id="bpSummaryInfo" style="font-size:13.5px; font-weight:800;">0 ग्राहक • ₹0</div>
+          <button type="button" class="btn btn-accent btn-sm" onclick="saveBulkPayments()">सभी भुगतान जमा करें</button>
+        </div>
+      </div>
+
+      <!-- BULK PANE 4: CSV / EXCEL 2010 COPY-PASTE BULK IMPORT -->
+      <div id="bulk-pane-csv" class="bulk-pane">
+        <div class="card">
+          <h3 class="card-title">
+            <span>CSV / Excel 2010 बल्क इम्पोर्ट</span>
+            <span class="badge">100% ऑफ़लाइन</span>
+          </h3>
+
+          <div class="sub-tabs" style="margin-bottom:10px;" id="csvTypeTabs">
+            <button type="button" class="sub-tab active" data-csvtype="customers" onclick="setCsvType('customers')">ग्राहक सूची इम्पोर्ट</button>
+            <button type="button" class="sub-tab" data-csvtype="entries" onclick="setCsvType('entries')">डेली दूध एंट्री इम्पोर्ट</button>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button type="button" class="btn btn-success btn-sm" onclick="downloadCsvTemplate('customers')">ग्राहक CSV टेम्पलेट</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadCsvTemplate('entries')">एंट्री CSV टेम्पलेट</button>
+          </div>
+
+          <div id="csvFormatHint" style="background:var(--primary-soft); color:var(--primary); border-radius:9px; padding:9px 11px; font-size:12.5px; font-weight:600; margin-bottom:10px;"></div>
+
+          <div class="form-group" style="margin-bottom:10px;">
+            <label for="csvFileInput">विकल्प 1: .CSV फ़ाइल अपलोड करें</label>
+            <input type="file" id="csvFileInput" accept=".csv,.tsv,.txt,text/csv,text/plain" onchange="handleCsvFileUpload(event)">
+          </div>
+
+          <div class="form-group" style="margin-bottom:10px;">
+            <label for="csvPasteArea">विकल्प 2: Excel 2010 से कॉपी-पेस्ट करें (Ctrl+C → Ctrl+V)</label>
+            <textarea id="csvPasteArea" rows="6" placeholder="यहाँ Excel की पंक्तियाँ (Tab से अलग) या CSV लाइनें पेस्ट करें..." oninput="resetCsvPreview()"></textarea>
+          </div>
+
+          <div id="csvOptionsCustomers" style="margin-bottom:10px;">
+            <label class="check-row">
+              <input type="checkbox" id="csvUpdateExistingCust">
+              <span>नाम पहले से मौजूद हो तो उसका विवरण/दर अपडेट करें (अनचेक = छोड़ें)</span>
+            </label>
+          </div>
+          <div id="csvOptionsEntries" style="display:none; margin-bottom:10px;">
+            <label class="check-row">
+              <input type="checkbox" id="csvAutoCreateCust" checked>
+              <span>नया ग्राहक नाम मिले तो ग्राहक अपने आप जोड़ें</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="csvEntryEmptyOnly">
+              <span>सिर्फ़ खाली दिनों में भरें (पुराना रिकॉर्ड न बदलें)</span>
+            </label>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="previewCsvImport()">प्रीव्यू देखें</button>
+            <button type="button" class="btn btn-accent btn-sm" id="csvConfirmBtn" onclick="confirmCsvImport()" disabled>इम्पोर्ट कन्फ़र्म करें</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="clearCsvBox()">साफ़ करें</button>
+          </div>
+        </div>
+
+        <div class="card" id="csvPreviewCard" style="display:none; padding:10px;">
+          <div class="card-title" id="csvPreviewTitle">इम्पोर्ट प्रीव्यू</div>
+          <div class="table-wrap" id="csvPreviewTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: REPORTS (मासिक सारांश, A4 प्रिंट, CSV) -->
+    <section id="view-reports" class="view">
+      <div class="month-bar">
+        <button class="btn btn-ghost btn-sm" type="button" onclick="shiftMonth(-1)">◀ पिछला</button>
+        <div class="month-label" id="repMonthLabel">दिसंबर 2026</div>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="shiftMonth(1)">अगला ▶</button>
+      </div>
+
+      <div class="kpi-grid" id="repKpis"></div>
+
+      <div class="card" style="padding:10px 12px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-primary btn-sm" type="button" onclick="printMonthlyReport()">A4 रिपोर्ट प्रिंट / PDF</button>
+          <button class="btn btn-success btn-sm" type="button" onclick="exportSummaryCSV()">Excel सारांश CSV</button>
+          <button class="btn btn-accent btn-sm" type="button" onclick="exportDetailedCSV()">Excel डेली CSV</button>
+          <button class="btn btn-wa btn-sm" type="button" onclick="copyMonthlySummary()">WhatsApp सारांश कॉपी</button>
+        </div>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-reptab="cust" onclick="setReportTab('cust')">ग्राहक-वार सारांश</button>
+        <button class="sub-tab" data-reptab="day" onclick="setReportTab('day')">दिन-वार (1–31) योग</button>
+      </div>
+
+      <div class="card" style="padding:10px;" id="reportTableCard"></div>
+    </section>
+
+    <!-- VIEW 6: SETTINGS (प्रोफ़ाइल, दरें, थीम, बैकअप) -->
+    <section id="view-settings" class="view">
+      <div class="card" id="installBanner" style="display:none; border-color:var(--accent); background:var(--primary-soft);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div>
+            <div style="font-weight:800; color:var(--primary);">फ़ोन पर ऐप इंस्टॉल करें</div>
+            <div style="font-size:12.5px; color:var(--text-muted);">होम स्क्रीन से सीधे ऑफ़लाइन खोलें।</div>
+          </div>
+          <button class="btn btn-accent btn-sm" type="button" id="installAppBtn">इंस्टॉल करें</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">डेयरी / विक्रेता प्रोफ़ाइल (बिल हेडर)</h3>
+        <form onsubmit="saveProfile(event)">
+          <div class="form-grid cols-2">
+            <div class="form-group">
+              <label for="setDairyName">डेयरी / दुकान / आपका नाम</label>
+              <input type="text" id="setDairyName" placeholder="जैसे: श्री कृष्णा डेयरी" required>
+            </div>
+            <div class="form-group">
+              <label for="setDairyPhone">मोबाइल नंबर</label>
+              <input type="tel" id="setDairyPhone" placeholder="10 अंकों का नंबर" maxlength="15">
+            </div>
+            <div class="form-group">
+              <label for="setDairyAddr">गांव / पता</label>
+              <input type="text" id="setDairyAddr" placeholder="जैसे: पीपाड़ शहर, जोधपुर">
+            </div>
+            <div class="form-group">
+              <label for="setUpiId">UPI ID (वैकल्पिक — WhatsApp बिल में जाएगा)</label>
+              <input type="text" id="setUpiId" placeholder="जैसे: name@ybl">
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label for="setBillNote">बिल के नीचे संदेश</label>
+            <input type="text" id="setBillNote" placeholder="जैसे: कृपया हर माह की 5 तारीख तक भुगतान करें।">
+          </div>
+          <div style="margin-top:12px;">
+            <button class="btn btn-primary" type="submit">प्रोफ़ाइल सेव करें</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">डिफ़ॉल्ट दूध दरें (₹ प्रति लीटर)</h3>
+        <div class="form-grid cols-2" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="form-group">
+            <label for="rateBuffalo">भैंस दूध (₹)</label>
+            <input type="number" step="0.5" min="0" inputmode="decimal" id="rateBuffalo">
+          </div>
+          <div class="form-group">
+            <label for="rateCow">गाय दूध (₹)</label>
+            <input type="number" step="0.5" min="0" inputmode="decimal" id="rateCow">
+          </div>
+          <div class="form-group">
+            <label for="rateMixed">मिश्रित (₹)</label>
+            <input type="number" step="0.5" min="0" inputmode="decimal" id="rateMixed">
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+          <button class="btn btn-primary btn-sm" type="button" onclick="saveRates(false)">दरें सेव करें</button>
+          <button class="btn btn-outline btn-sm" type="button" onclick="saveRates(true)">सभी ग्राहकों की दर भी अपडेट करें</button>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted); margin-top:6px;">
+          पुरानी सेव की गई एंट्रीज़ की दर सुरक्षित रहती है ताकि पिछले माह का बिल न बदले।
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">रंग थीम (धूप में स्पष्ट दिखने वाले)</h3>
+        <div class="theme-grid">
+          <button type="button" class="theme-option" id="themeBtnNavy" onclick="applyTheme('navy')">
+            <div class="swatches">
+              <span class="swatch" style="background:#0F2B5B;"></span>
+              <span class="swatch" style="background:#FFFFFF;"></span>
+              <span class="swatch" style="background:#FF6B00;"></span>
+            </div>
+            <div style="font-weight:800; color:#0F2B5B;">नेवी – ऑरेंज</div>
+            <div style="font-size:11.5px; color:var(--text-muted);">डिफ़ॉल्ट हाई-कॉन्ट्रास्ट</div>
+          </button>
+          <button type="button" class="theme-option" id="themeBtnGreen" onclick="applyTheme('green')">
+            <div class="swatches">
+              <span class="swatch" style="background:#1A6B2E;"></span>
+              <span class="swatch" style="background:#FFFFFF;"></span>
+              <span class="swatch" style="background:#FFC107;"></span>
+            </div>
+            <div style="font-weight:800; color:#1A6B2E;">हरा – पीला</div>
+            <div style="font-size:11.5px; color:var(--text-muted);">आउटडोर हाई-कॉन्ट्रास्ट</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">सुरक्षित बैकअप और डेटा प्रबंधन</h3>
+        <p style="margin:0 0 10px; font-size:13px; color:var(--text-muted);">
+          आपका सारा डेटा आपके फ़ोन/कंप्यूटर के ब्राउज़र में सुरक्षित रहता है। समय-समय पर JSON बैकअप फ़ाइल डाउनलोड कर लें।
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-primary btn-sm" type="button" onclick="downloadBackupJSON()">JSON बैकअप डाउनलोड</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            JSON बैकअप रीस्टोर
+            <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none;" onchange="restoreBackupJSON(event)">
+          </label>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="loadDemoData(true)">उदाहरण डेटा जोड़ें</button>
+          <button class="btn btn-danger btn-sm" type="button" onclick="resetAllData()">सारा डेटा साफ़ करें</button>
+        </div>
+        <div id="storageStats" style="margin-top:10px; font-size:12px; color:var(--text-muted); font-weight:600;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation (5 Tabs) -->
+  <nav class="bottom-nav" aria-label="मुख्य नेविगेशन">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>खाते</span>
+      </button>
+      <button class="nav-btn" data-view="daily" onclick="switchView('daily')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <path d="M9 16l2 2 4-4"></path>
+        </svg>
+        <span>डेली</span>
+      </button>
+      <button class="nav-btn" data-view="bulk" onclick="switchView('bulk')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>बल्क</span>
+      </button>
+      <button class="nav-btn" data-view="reports" onclick="switchView('reports')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span>रिपोर्ट</span>
+      </button>
+      <button class="nav-btn" data-view="settings" onclick="switchView('settings')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"></path>
+        </svg>
+        <span>सेटिंग्स</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL: Add / Edit Customer -->
+  <div class="modal-backdrop" id="customerModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="custModalTitle">नया ग्राहक जोड़ें</h3>
+        <button class="modal-close" type="button" onclick="closeModal('customerModal')">×</button>
+      </div>
+      <form id="customerForm" onsubmit="saveCustomer(event)">
+        <input type="hidden" id="cmId">
+        <div class="form-grid cols-2">
+          <div class="form-group">
+            <label for="cmName">ग्राहक का नाम *</label>
+            <input type="text" id="cmName" placeholder="जैसे: रमेश कुमार शर्मा" required>
+          </div>
+          <div class="form-group">
+            <label for="cmPhone">मोबाइल नंबर (WhatsApp)</label>
+            <input type="tel" id="cmPhone" placeholder="10 अंकों का नंबर" maxlength="15">
+          </div>
+          <div class="form-group">
+            <label for="cmMilkType">दूध प्रकार</label>
+            <select id="cmMilkType" onchange="onMilkTypeSelect()">
+              <option value="भैंस">भैंस</option>
+              <option value="गाय">गाय</option>
+              <option value="मिश्रित">मिश्रित</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cmRate">दर (₹ प्रति लीटर) *</label>
+            <input type="number" step="0.5" min="0" inputmode="decimal" id="cmRate" required>
+          </div>
+          <div class="form-group">
+            <label for="cmDefaultM">सुबह डिफ़ॉल्ट मात्रा (ली.)</label>
+            <input type="number" step="0.25" min="0" inputmode="decimal" id="cmDefaultM" value="1">
+          </div>
+          <div class="form-group">
+            <label for="cmDefaultE">शाम डिफ़ॉल्ट मात्रा (ली.)</label>
+            <input type="number" step="0.25" min="0" inputmode="decimal" id="cmDefaultE" value="0">
+          </div>
+          <div class="form-group">
+            <label for="cmOpeningBal">प्रारंभिक बकाया (₹)</label>
+            <input type="number" step="1" inputmode="decimal" id="cmOpeningBal" value="0">
+          </div>
+          <div class="form-group">
+            <label for="cmAddress">पता / मोहल्ला / मकान</label>
+            <input type="text" id="cmAddress" placeholder="वैकल्पिक">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" type="button" onclick="closeModal('customerModal')">रद्द करें</button>
+          <button class="btn btn-primary" type="submit">सेव करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit Single Day Entry -->
+  <div class="modal-backdrop" id="dayEntryModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="deModalTitle">एंट्री संपादित करें</h3>
+        <button class="modal-close" type="button" onclick="closeModal('dayEntryModal')">×</button>
+      </div>
+      <form onsubmit="saveDayEntry(event)">
+        <input type="hidden" id="deDate">
+        <div class="form-grid cols-2">
+          <div class="form-group">
+            <label for="deMorning">सुबह की मात्रा (लीटर)</label>
+            <input type="number" step="0.25" min="0" inputmode="decimal" id="deMorning">
+            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
+              <button type="button" class="chip" onclick="setDeVal('deMorning',0)">0</button>
+              <button type="button" class="chip" onclick="setDeVal('deMorning',0.5)">0.5</button>
+              <button type="button" class="chip" onclick="setDeVal('deMorning',1)">1</button>
+              <button type="button" class="chip" onclick="setDeVal('deMorning',1.5)">1.5</button>
+              <button type="button" class="chip" onclick="setDeVal('deMorning',2)">2</button>
+              <button type="button" class="chip" onclick="setDeVal('deMorning',3)">3</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="deEvening">शाम की मात्रा (लीटर)</label>
+            <input type="number" step="0.25" min="0" inputmode="decimal" id="deEvening">
+            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
+              <button type="button" class="chip" onclick="setDeVal('deEvening',0)">0</button>
+              <button type="button" class="chip" onclick="setDeVal('deEvening',0.5)">0.5</button>
+              <button type="button" class="chip" onclick="setDeVal('deEvening',1)">1</button>
+              <button type="button" class="chip" onclick="setDeVal('deEvening',1.5)">1.5</button>
+              <button type="button" class="chip" onclick="setDeVal('deEvening',2)">2</button>
+              <button type="button" class="chip" onclick="setDeVal('deEvening',3)">3</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="deRate">उस दिन की दर (₹/ली.)</label>
+            <input type="number" step="0.5" min="0" inputmode="decimal" id="deRate">
+          </div>
+          <div class="form-group">
+            <label for="deNote">नोट (वैकल्पिक)</label>
+            <input type="text" id="deNote" placeholder="जैसे: अतिरिक्त दूध / छुट्टी">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" type="button" onclick="closeModal('dayEntryModal')">रद्द करें</button>
+          <button class="btn btn-primary" type="submit">सेव करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Payment -->
+  <div class="modal-backdrop" id="paymentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="payModalTitle">भुगतान जमा करें</h3>
+        <button class="modal-close" type="button" onclick="closeModal('paymentModal')">×</button>
+      </div>
+      <form onsubmit="savePayment(event)">
+        <input type="hidden" id="pmCustId">
+        <div id="pmDueInfo" style="background:var(--primary-soft); color:var(--primary); padding:8px 10px; border-radius:8px; font-weight:700; font-size:13.5px; margin-bottom:10px;"></div>
+        <div class="form-grid cols-2">
+          <div class="form-group">
+            <label for="pmAmount">प्राप्त राशि (₹) *</label>
+            <input type="number" step="1" min="1" inputmode="decimal" id="pmAmount" required placeholder="जैसे: 1500">
+          </div>
+          <div class="form-group">
+            <label for="pmDate">भुगतान की तारीख *</label>
+            <input type="date" id="pmDate" required>
+          </div>
+          <div class="form-group">
+            <label for="pmMode">माध्यम</label>
+            <select id="pmMode">
+              <option value="नकद">नकद</option>
+              <option value="UPI">UPI / PhonePe / GPay</option>
+              <option value="बैंक">बैंक ट्रांसफर</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pmNote">नोट (वैकल्पिक)</label>
+            <input type="text" id="pmNote" placeholder="जैसे: माह का पूरा भुगतान">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" type="button" onclick="closeModal('paymentModal')">रद्द करें</button>
+          <button class="btn btn-success" type="submit">जमा सेव करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Clean A4 Print Area -->
+  <div id="printArea"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'doodh_book_data_v1';
+      const MONTHS_HI = [
+        'जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून',
+        'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'
+      ];
+      const DAYS_SHORT_HI = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+      const DAYS_ONE_HI = ['र', 'सो', 'मं', 'बु', 'गु', 'शु', 'श'];
+
+      // Safe local YYYY-MM-DD helpers (never use UTC toISOString for IST dates!)
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function todayISO() {
+        const d = new Date();
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      }
+      function currentMonthKey() {
+        const d = new Date();
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+      }
+      function daysInMonth(ym) {
+        const parts = ym.split('-').map(Number);
+        return new Date(parts[0], parts[1], 0).getDate();
+      }
+      function formatMonthHI(ym) {
+        const parts = ym.split('-').map(Number);
+        return MONTHS_HI[parts[1] - 1] + ' ' + parts[0];
+      }
+      function formatDateIN(iso) {
+        if (!iso) return '';
+        const parts = iso.split('-');
+        return parts[2] + '/' + parts[1] + '/' + parts[0];
+      }
+      function addMonths(ym, delta) {
+        const parts = ym.split('-').map(Number);
+        let y = parts[0], m = parts[1] + delta;
+        while (m > 12) { m -= 12; y++; }
+        while (m < 1) { m += 12; y--; }
+        return y + '-' + pad2(m);
+      }
+      function addDays(iso, delta) {
+        const parts = iso.split('-').map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        dt.setDate(dt.getDate() + delta);
+        return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
+      }
+      function dayOfWeek(iso) {
+        const parts = iso.split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]).getDay();
+      }
+      function isValidISODate(y, m, d) {
+        if (m < 1 || m > 12 || d < 1 || d > 31 || y < 2000 || y > 2100) return false;
+        const dt = new Date(y, m - 1, d);
+        return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+      }
+      function parseFlexDate(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '';
+        let m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/);
+        if (m) {
+          const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+          return isValidISODate(y, mo, d) ? (y + '-' + pad2(mo) + '-' + pad2(d)) : '';
+        }
+        m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})$/);
+        if (m) {
+          const d = Number(m[1]), mo = Number(m[2]);
+          let y = Number(m[3]);
+          if (y < 100) y += 2000;
+          return isValidISODate(y, mo, d) ? (y + '-' + pad2(mo) + '-' + pad2(d)) : '';
+        }
+        return '';
+      }
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function num(v) {
+        const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '').trim());
+        return Number.isFinite(n) ? n : 0;
+      }
+      function round2(v) { return Math.round(num(v) * 100) / 100; }
+      function fmtQty(v) {
+        const n = round2(v);
+        if (n === 0) return '0';
+        return n % 1 === 0 ? String(n) : String(n);
+      }
+      function fmtRs(v) {
+        const n = round2(v);
+        return n.toLocaleString('en-IN', { minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
+      }
+      function uid(prefix) {
+        return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+      function cleanPhone(p) {
+        const digits = String(p || '').replace(/\D/g, '');
+        if (digits.length === 10) return '91' + digits;
+        if (digits.length === 11 && digits.startsWith('0')) return '91' + digits.slice(1);
+        if (digits.length === 12 && digits.startsWith('91')) return digits;
+        return '';
+      }
+      function normalizeMilkType(raw) {
+        const s = String(raw || '').trim().toLowerCase();
+        if (!s) return 'भैंस';
+        if (s.includes('गाय') || s.includes('cow') || s === 'c') return 'गाय';
+        if (s.includes('मिश्र') || s.includes('mix') || s === 'm') return 'मिश्रित';
+        return 'भैंस';
+      }
+
+      // Default DB Structure
+      function defaultState() {
+        return {
+          settings: {
+            dairyName: 'श्री कृष्णा डेयरी',
+            dairyPhone: '',
+            dairyAddr: '',
+            upiId: '',
+            billNote: 'कृपया हर माह की 5 तारीख तक भुगतान करें। धन्यवाद!',
+            theme: 'navy',
+            rates: { 'भैंस': 65, 'गाय': 50, 'मिश्रित': 58 }
+          },
+          customers: [],
+          entries: {},
+          payments: [],
+          hasDemo: false,
+          demoCleared: false
+        };
+      }
+
+      let db = loadDB();
+      let selectedMonth = currentMonthKey();
+      let dailyDate = todayISO();
+      let dailyShift = 'm';
+      let custFilter = 'all';
+      let reportTab = 'cust';
+      let currentCustomerId = null;
+      window.currentCustomerId = null;
+      let deferredInstallPrompt = null;
+
+      // Bulk Hub State
+      let bulkTab = 'range';
+      let brShift = 'both';
+      let brSelectedIds = new Set();
+      let brInited = false;
+
+      let gridRange = '1-10';
+      let gridShift = 'm';
+      let gridDirty = {}; // key: "custId|YYYY-MM-DD|shift" -> number
+
+      let bpFilter = 'due';
+      let bpDraft = {};   // { [custId]: { amount, mode } }
+
+      let csvType = 'customers';
+      let csvParsedRows = [];
+
+      function loadDB() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const fresh = defaultState();
+            seedDemo(fresh);
+            saveRaw(fresh);
+            return fresh;
+          }
+          const parsed = JSON.parse(raw);
+          const base = defaultState();
+          return {
+            settings: {
+              ...base.settings,
+              ...(parsed.settings || {}),
+              rates: { ...base.settings.rates, ...((parsed.settings && parsed.settings.rates) || {}) }
+            },
+            customers: Array.isArray(parsed.customers) ? parsed.customers : [],
+            entries: parsed.entries && typeof parsed.entries === 'object' ? parsed.entries : {},
+            payments: Array.isArray(parsed.payments) ? parsed.payments : [],
+            hasDemo: !!parsed.hasDemo,
+            demoCleared: !!parsed.demoCleared
+          };
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      function saveRaw(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('स्टोरेज भर गया या सेव नहीं हो पाया!');
+        }
+      }
+      function saveDB() { saveRaw(db); }
+
+      function seedDemo(state) {
+        const ym = currentMonthKey();
+        const todayDay = Math.min(new Date().getDate(), 10);
+        const c1 = { id: 'demo_1', name: 'रमेश कुमार (उदाहरण)', phone: '9829000001', address: 'मुख्य बाज़ार', milkType: 'भैंस', rate: 65, defaultM: 1.5, defaultE: 1, openingBalance: 300, isDemo: true };
+        const c2 = { id: 'demo_2', name: 'सीता देवी (उदाहरण)', phone: '9829000002', address: 'वार्ड नं. 4', milkType: 'गाय', rate: 50, defaultM: 1, defaultE: 0, openingBalance: 0, isDemo: true };
+        const c3 = { id: 'demo_3', name: 'महेश सिंह (उदाहरण)', phone: '', address: 'स्टेशन रोड', milkType: 'भैंस', rate: 65, defaultM: 2, defaultE: 0, openingBalance: 500, isDemo: true };
+
+        state.customers.push(c1, c2, c3);
+        state.entries[c1.id] = {};
+        state.entries[c2.id] = {};
+        state.entries[c3.id] = {};
+
+        for (let d = 1; d <= todayDay; d++) {
+          const iso = ym + '-' + pad2(d);
+          state.entries[c1.id][iso] = { m: 1.5, e: d % 4 === 0 ? 0.5 : 1, r: 65, note: '' };
+          state.entries[c2.id][iso] = { m: 1, e: 0, r: 50, note: '' };
+          state.entries[c3.id][iso] = { m: d === 3 ? 0 : 2, e: 0, r: 65, note: d === 3 ? 'छुट्टी' : '' };
+        }
+        state.payments.push({
+          id: 'demo_pay_1',
+          customerId: c1.id,
+          date: ym + '-02',
+          amount: 500,
+          mode: 'UPI',
+          note: 'अग्रिम / पुराना भुगतान',
+          isDemo: true
+        });
+        state.hasDemo = true;
+      }
+
+      // Toast
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+      }
+
+      // Theme
+      function applyTheme(theme) {
+        const t = theme === 'green' ? 'green' : 'navy';
+        db.settings.theme = t;
+        saveDB();
+        if (t === 'green') {
+          document.documentElement.setAttribute('data-theme', 'green');
+          document.getElementById('metaThemeColor').setAttribute('content', '#1A6B2E');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          document.getElementById('metaThemeColor').setAttribute('content', '#0F2B5B');
+        }
+        document.getElementById('themeBtnNavy')?.classList.toggle('active', t === 'navy');
+        document.getElementById('themeBtnGreen')?.classList.toggle('active', t === 'green');
+      }
+      window.applyTheme = applyTheme;
+
+      // Header Update
+      function updateHeader() {
+        const name = db.settings.dairyName?.trim() || 'दूध बुक (Doodh Book)';
+        document.getElementById('headerTitle').textContent = name;
+        const subParts = ['ऑफ़लाइन दूध खाता व बल्क एंट्री'];
+        if (db.settings.dairyAddr) subParts.push(db.settings.dairyAddr);
+        document.getElementById('headerSub').textContent = subParts.join(' • ');
+      }
+
+      // Online Status
+      function updateOnlineStatus() {
+        const online = navigator.onLine;
+        const badge = document.getElementById('onlineBadge');
+        badge.classList.toggle('offline', !online);
+        document.getElementById('onlineText').textContent = online ? 'ऑनलाइन' : 'ऑफ़लाइन';
+      }
+      window.addEventListener('online', updateOnlineStatus);
+      window.addEventListener('offline', updateOnlineStatus);
+
+      // Accounting Engine (Accurate Monthly Carry-Forward)
+      function getRateForEntry(cust, entry) {
+        if (entry && entry.r !== undefined && entry.r !== null && Number.isFinite(Number(entry.r))) {
+          return num(entry.r);
+        }
+        if (cust && Number.isFinite(Number(cust.rate))) return num(cust.rate);
+        return num(db.settings.rates[cust?.milkType] || 60);
+      }
+
+      function calcCustomerMonth(cust, ym) {
+        const monthStart = ym + '-01';
+        const dim = daysInMonth(ym);
+        const monthEnd = ym + '-' + pad2(dim);
+        const custEntries = db.entries[cust.id] || {};
+
+        let prevBill = 0, monthM = 0, monthE = 0, monthBill = 0;
+        for (const [dt, en] of Object.entries(custEntries)) {
+          const m = num(en.m), e = num(en.e);
+          const rate = getRateForEntry(cust, en);
+          const amt = round2((m + e) * rate);
+          if (dt < monthStart) prevBill += amt;
+          else if (dt <= monthEnd) { monthM += m; monthE += e; monthBill += amt; }
+        }
+
+        let prevPaid = 0, monthPaid = 0;
+        const monthPayments = [];
+        for (const p of db.payments) {
+          if (p.customerId !== cust.id) continue;
+          if (p.date < monthStart) prevPaid += num(p.amount);
+          else if (p.date <= monthEnd) { monthPaid += num(p.amount); monthPayments.push(p); }
+        }
+        monthPayments.sort((a, b) => (a.date < b.date ? 1 : -1));
+
+        const prevDue = round2(num(cust.openingBalance) + prevBill - prevPaid);
+        monthM = round2(monthM);
+        monthE = round2(monthE);
+        const monthQty = round2(monthM + monthE);
+        monthBill = round2(monthBill);
+        monthPaid = round2(monthPaid);
+        const closingDue = round2(prevDue + monthBill - monthPaid);
+
+        return { monthM, monthE, monthQty, monthBill, prevDue, monthPaid, closingDue, monthPayments };
+      }
+
+      // View Switching
+      function switchView(viewName, custId) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        const target = document.getElementById('view-' + viewName);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const isDetail = viewName === 'detail' && btn.dataset.view === 'dashboard';
+          btn.classList.toggle('active', btn.dataset.view === viewName || isDetail);
+        });
+
+        if (viewName === 'detail' && custId) {
+          currentCustomerId = custId;
+          window.currentCustomerId = custId;
+          renderDetail();
+        } else if (viewName === 'dashboard') {
+          renderDashboard();
+        } else if (viewName === 'daily') {
+          renderDailyBulk();
+        } else if (viewName === 'bulk') {
+          renderBulkView();
+        } else if (viewName === 'reports') {
+          renderReports();
+        } else if (viewName === 'settings') {
+          renderSettings();
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      window.switchView = switchView;
+
+      // Month Switching
+      function shiftMonth(delta) {
+        selectedMonth = addMonths(selectedMonth, delta);
+        if (document.getElementById('view-dashboard').classList.contains('active')) renderDashboard();
+        if (document.getElementById('view-detail').classList.contains('active')) renderDetail();
+        if (document.getElementById('view-reports').classList.contains('active')) renderReports();
+      }
+      window.shiftMonth = shiftMonth;
+
+      // ==================== VIEW 1: DASHBOARD ====================
+      function setCustFilter(f) {
+        custFilter = f;
+        document.querySelectorAll('#custFilterPills .pill').forEach(p => {
+          p.classList.toggle('active', p.dataset.filter === f);
+        });
+        renderDashboard();
+      }
+      window.setCustFilter = setCustFilter;
+
+      function renderDashboard() {
+        document.getElementById('dashMonthLabel').textContent = formatMonthHI(selectedMonth);
+        document.getElementById('demoBanner').style.display = db.hasDemo ? 'flex' : 'none';
+
+        let totQty = 0, cowQty = 0, bufQty = 0, totBill = 0, totPaid = 0, totDue = 0;
+        const rows = db.customers.map(c => {
+          const s = calcCustomerMonth(c, selectedMonth);
+          totQty += s.monthQty;
+          if (c.milkType === 'गाय') cowQty += s.monthQty;
+          else if (c.milkType === 'भैंस') bufQty += s.monthQty;
+          totBill += s.monthBill;
+          totPaid += s.monthPaid;
+          totDue += s.closingDue;
+          return { c, s };
+        });
+
+        document.getElementById('dashKpis').innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">कुल दूध (${formatMonthHI(selectedMonth).split(' ')[0]})</div>
+            <div class="kpi-value">${fmtQty(totQty)} ली.</div>
+            <div class="kpi-sub">भैंस ${fmtQty(bufQty)} | गाय ${fmtQty(cowQty)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">माह की कुल बिलिंग</div>
+            <div class="kpi-value">₹${fmtRs(totBill)}</div>
+            <div class="kpi-sub">${db.customers.length} ग्राहक</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">इस माह प्राप्त</div>
+            <div class="kpi-value paid">₹${fmtRs(totPaid)}</div>
+            <div class="kpi-sub">कुल जमा राशि</div>
+          </div>
+          <div class="kpi-card highlight">
+            <div class="kpi-label">कुल शुद्ध बकाया</div>
+            <div class="kpi-value ${totDue > 0 ? 'due' : 'paid'}">₹${fmtRs(totDue)}</div>
+            <div class="kpi-sub">${totDue > 0 ? 'लेना बाकी है' : totDue < 0 ? 'अग्रिम जमा' : 'सब चुकता'}</div>
+          </div>
+        `;
+
+        const q = (document.getElementById('custSearch').value || '').trim().toLowerCase();
+        const filtered = rows.filter(({ c, s }) => {
+          if (custFilter === 'due' && s.closingDue <= 0) return false;
+          if (custFilter === 'clear' && s.closingDue > 0) return false;
+          if (['भैंस', 'गाय', 'मिश्रित'].includes(custFilter) && c.milkType !== custFilter) return false;
+          if (q) {
+            const hay = `${c.name} ${c.phone || ''} ${c.address || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const listEl = document.getElementById('customerList');
+        if (db.customers.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size:38px;">📒</div>
+              <h3>अभी कोई ग्राहक नहीं है</h3>
+              <p style="margin:4px 0 12px; font-size:13.5px;">“+ नया ग्राहक” दबाएं या बल्क → CSV / Excel से सूची इम्पोर्ट करें।</p>
+              <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                <button class="btn btn-accent" type="button" onclick="openCustomerModal()">+ नया ग्राहक जोड़ें</button>
+                <button class="btn btn-outline" type="button" onclick="switchView('bulk'); setBulkTab('csv');">CSV से इम्पोर्ट करें</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="empty-state"><h3>कोई ग्राहक नहीं मिला</h3><p>खोज या फ़िल्टर बदलकर देखें।</p></div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(({ c, s }) => {
+          const initial = (c.name || 'ग').trim().charAt(0).toUpperCase();
+          const dueCls = s.closingDue > 0 ? 'due' : 'clear';
+          const dueLbl = s.closingDue > 0 ? 'बाकी (देना)' : s.closingDue < 0 ? 'अग्रिम जमा' : 'चुकता';
+          return `
+            <div class="cust-card" onclick="switchView('detail', '${escapeHtml(c.id)}')">
+              <div class="cust-top">
+                <div class="cust-identity">
+                  <div class="avatar">${escapeHtml(initial)}</div>
+                  <div style="min-width:0;">
+                    <div class="cust-name">${escapeHtml(c.name)}</div>
+                    <div class="cust-meta">
+                      <span class="badge">${escapeHtml(c.milkType)} ₹${fmtRs(c.rate)}/ली.</span>
+                      ${c.address ? `<span>${escapeHtml(c.address)}</span>` : ''}
+                      ${c.phone ? `<span>📞 ${escapeHtml(c.phone)}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <div class="cust-balance-box">
+                  <div class="cust-due-amt ${dueCls}">₹${fmtRs(Math.abs(s.closingDue))}</div>
+                  <div class="cust-due-lbl">${dueLbl}</div>
+                </div>
+              </div>
+              <div class="cust-stats">
+                <span>माह दूध: <b>${fmtQty(s.monthQty)} ली.</b> (₹${fmtRs(s.monthBill)}) | जमा: <b>₹${fmtRs(s.monthPaid)}</b></span>
+                <div class="cust-actions" onclick="event.stopPropagation()">
+                  <button class="btn btn-success btn-xs" type="button" onclick="openPaymentModal('${escapeHtml(c.id)}')">+ जमा</button>
+                  <button class="btn btn-wa btn-xs" type="button" onclick="shareWhatsApp('${escapeHtml(c.id)}')">WhatsApp</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      window.renderDashboard = renderDashboard;
+
+      // ==================== VIEW 2: CUSTOMER DETAIL (1-31) ====================
+      function renderDetail() {
+        const cust = db.customers.find(x => x.id === currentCustomerId);
+        if (!cust) { switchView('dashboard'); return; }
+
+        const s = calcCustomerMonth(cust, selectedMonth);
+        document.getElementById('detailMonthLabel').textContent = formatMonthHI(selectedMonth);
+        document.getElementById('detailHeaderCard').innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+            <div>
+              <div style="font-size:19px; font-weight:800; color:var(--primary);">${escapeHtml(cust.name)}</div>
+              <div style="font-size:13px; color:var(--text-muted); margin-top:2px; font-weight:600;">
+                <span class="badge">${escapeHtml(cust.milkType)} — ₹${fmtRs(cust.rate)}/ली.</span>
+                <span class="badge badge-orange">डिफ़ॉल्ट: सुबह ${fmtQty(cust.defaultM)} | शाम ${fmtQty(cust.defaultE)} ली.</span>
+              </div>
+              <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">
+                ${cust.phone ? `📞 ${escapeHtml(cust.phone)} &nbsp;` : ''}
+                ${cust.address ? `📍 ${escapeHtml(cust.address)}` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('detailKpis').innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">कुल दूध</div>
+            <div class="kpi-value">${fmtQty(s.monthQty)} ली.</div>
+            <div class="kpi-sub">सुबह ${fmtQty(s.monthM)} | शाम ${fmtQty(s.monthE)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">इस माह का बिल</div>
+            <div class="kpi-value">₹${fmtRs(s.monthBill)}</div>
+            <div class="kpi-sub">पिछला बकाया: ₹${fmtRs(s.prevDue)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">इस माह जमा</div>
+            <div class="kpi-value paid">₹${fmtRs(s.monthPaid)}</div>
+            <div class="kpi-sub">${s.monthPayments.length} भुगतान</div>
+          </div>
+          <div class="kpi-card highlight">
+            <div class="kpi-label">कुल शुद्ध बकाया</div>
+            <div class="kpi-value ${s.closingDue > 0 ? 'due' : 'paid'}">₹${fmtRs(s.closingDue)}</div>
+            <div class="kpi-sub">${s.closingDue > 0 ? 'देय राशि' : s.closingDue < 0 ? 'अग्रिम जमा' : 'चुकता'}</div>
+          </div>
+        `;
+
+        document.getElementById('detailEditBtn').onclick = () => openCustomerModal(cust.id);
+        document.getElementById('detailDeleteBtn').onclick = () => deleteCustomer(cust.id);
+        document.getElementById('detailAddPayBtn').onclick = () => openPaymentModal(cust.id);
+        document.getElementById('detailWaBtn').onclick = () => shareWhatsApp(cust.id);
+        document.getElementById('detailPrintBtn').onclick = () => printCustomerBill(cust.id);
+        document.getElementById('detailAutoFillBtn').onclick = () => autoFillCustomerMonth(cust.id);
+
+        const dim = daysInMonth(selectedMonth);
+        const today = todayISO();
+        const custEntries = db.entries[cust.id] || {};
+        let rowsHtml = '';
+
+        for (let d = 1; d <= dim; d++) {
+          const iso = selectedMonth + '-' + pad2(d);
+          const dow = dayOfWeek(iso);
+          const en = custEntries[iso] || { m: 0, e: 0, r: cust.rate, note: '' };
+          const mv = num(en.m), ev = num(en.e), tot = round2(mv + ev);
+          const rate = getRateForEntry(cust, en);
+          const amt = round2(tot * rate);
+          const cls = iso === today ? 'row-today' : (dow === 0 ? 'row-sunday' : '');
+
+          rowsHtml += `
+            <tr class="${cls}" onclick="openDayEntryModal('${iso}')" style="cursor:pointer;">
+              <td><b>${pad2(d)}</b></td>
+              <td>${DAYS_SHORT_HI[dow]}</td>
+              <td><span class="qty-cell-btn ${mv > 0 ? 'has-qty' : ''}">${fmtQty(mv)}</span></td>
+              <td><span class="qty-cell-btn ${ev > 0 ? 'has-qty' : ''}">${fmtQty(ev)}</span></td>
+              <td><b>${fmtQty(tot)}</b></td>
+              <td class="text-right"><b>₹${fmtRs(amt)}</b></td>
+            </tr>
+          `;
+        }
+        document.getElementById('detailMonthBody').innerHTML = rowsHtml;
+        document.getElementById('detailMonthFoot').innerHTML = `
+          <tr>
+            <td colspan="2">कुल योग</td>
+            <td>${fmtQty(s.monthM)}</td>
+            <td>${fmtQty(s.monthE)}</td>
+            <td>${fmtQty(s.monthQty)} ली.</td>
+            <td class="text-right">₹${fmtRs(s.monthBill)}</td>
+          </tr>
+        `;
+
+        const payList = document.getElementById('detailPaymentsList');
+        if (s.monthPayments.length === 0) {
+          payList.innerHTML = `<div style="font-size:13px; color:var(--text-muted); padding:6px 0;">इस माह अभी कोई भुगतान दर्ज नहीं है।</div>`;
+        } else {
+          payList.innerHTML = s.monthPayments.map(p => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px dashed var(--border);">
+              <div>
+                <div style="font-weight:800; color:var(--success);">₹${fmtRs(p.amount)} <span class="badge">${escapeHtml(p.mode || 'नकद')}</span></div>
+                <div style="font-size:12px; color:var(--text-muted);">${formatDateIN(p.date)}${p.note ? ' • ' + escapeHtml(p.note) : ''}</div>
+              </div>
+              <button class="btn btn-outline btn-xs" style="border-color:var(--danger); color:var(--danger);" type="button" onclick="deletePayment('${escapeHtml(p.id)}')">हटाएं</button>
+            </div>
+          `).join('');
+        }
+      }
+
+      function autoFillCustomerMonth(custId) {
+        const cust = db.customers.find(x => x.id === custId);
+        if (!cust) return;
+        const dim = daysInMonth(selectedMonth);
+        const maxDay = selectedMonth === currentMonthKey() ? new Date().getDate() : dim;
+        if (!confirm(`${cust.name} के लिए ${formatMonthHI(selectedMonth)} की 1 से ${maxDay} तारीख तक खाली दिनों में डिफ़ॉल्ट दूध (सुबह ${fmtQty(cust.defaultM)}, शाम ${fmtQty(cust.defaultE)} ली.) भरें?`)) return;
+
+        if (!db.entries[custId]) db.entries[custId] = {};
+        let count = 0;
+        for (let d = 1; d <= maxDay; d++) {
+          const iso = selectedMonth + '-' + pad2(d);
+          if (!db.entries[custId][iso] || (num(db.entries[custId][iso].m) === 0 && num(db.entries[custId][iso].e) === 0)) {
+            db.entries[custId][iso] = { m: num(cust.defaultM), e: num(cust.defaultE), r: num(cust.rate), note: '' };
+            count++;
+          }
+        }
+        saveDB();
+        renderDetail();
+        showToast(`${count} दिनों की एंट्री भर दी गई`);
+      }
+
+      // ==================== VIEW 3: DAILY ENTRY ====================
+      function onDailyDateChange() {
+        const val = document.getElementById('dailyDateInput').value;
+        if (val) { dailyDate = val; renderDailyBulk(); }
+      }
+      window.onDailyDateChange = onDailyDateChange;
+
+      function shiftDailyDate(delta) {
+        dailyDate = addDays(dailyDate, delta);
+        renderDailyBulk();
+      }
+      window.shiftDailyDate = shiftDailyDate;
+
+      function setDailyShift(shift) {
+        dailyShift = shift;
+        document.querySelectorAll('#view-daily .shift-tab').forEach(b => b.classList.toggle('active', b.dataset.shift === shift));
+        renderDailyBulk();
+      }
+      window.setDailyShift = setDailyShift;
+
+      function renderDailyBulk() {
+        document.getElementById('dailyDateInput').value = dailyDate;
+        const container = document.getElementById('dailyBulkList');
+
+        if (db.customers.length === 0) {
+          document.getElementById('dailySummaryText').textContent = '0 ग्राहक';
+          container.innerHTML = `<div class="empty-state"><h3>पहले ग्राहक जोड़ें</h3><p>खाते टैब से ग्राहक जोड़कर डेली एंट्री शुरू करें।</p></div>`;
+          return;
+        }
+
+        let totalL = 0, totalRs = 0, filled = 0;
+        const cardsHtml = db.customers.map(c => {
+          const en = (db.entries[c.id] && db.entries[c.id][dailyDate]) || { m: 0, e: 0, r: c.rate, note: '' };
+          const mv = num(en.m), ev = num(en.e), rate = getRateForEntry(c, en);
+          const dayL = dailyShift === 'm' ? mv : (dailyShift === 'e' ? ev : mv + ev);
+          const dayRs = round2(dayL * rate);
+          totalL += dayL; totalRs += dayRs;
+          if (dayL > 0) filled++;
+
+          const showM = dailyShift === 'm' || dailyShift === 'both';
+          const showE = dailyShift === 'e' || dailyShift === 'both';
+
+          return `
+            <div class="bulk-card">
+              <div class="bulk-row-head">
+                <div>
+                  <div style="font-weight:800; font-size:15px;">${escapeHtml(c.name)}</div>
+                  <div style="font-size:11.5px; color:var(--text-muted); font-weight:600;">${escapeHtml(c.milkType)} ₹${fmtRs(rate)}/ली. | डिफ़ॉल्ट: सु ${fmtQty(c.defaultM)}, शा ${fmtQty(c.defaultE)}</div>
+                </div>
+                <div style="text-align:right; font-weight:800; color:var(--primary); font-size:14px;">
+                  ${fmtQty(dayL)} ली.<br><span style="font-size:12px; color:var(--text-muted);">₹${fmtRs(dayRs)}</span>
+                </div>
+              </div>
+              <div class="bulk-inputs ${dailyShift === 'both' ? 'both' : ''}">
+                ${showM ? `
+                  <div class="stepper-box">
+                    <span class="stepper-lbl">सुबह</span>
+                    <button class="step-btn minus" type="button" onclick="adjustBulkQty('${escapeHtml(c.id)}','m',-0.5)">−</button>
+                    <input class="step-input" type="number" step="0.25" min="0" inputmode="decimal" value="${mv}" onchange="setBulkQty('${escapeHtml(c.id)}','m',this.value)">
+                    <button class="step-btn" type="button" onclick="adjustBulkQty('${escapeHtml(c.id)}','m',0.5)">+</button>
+                    <div class="quick-chips">
+                      <button class="chip" type="button" onclick="setBulkQty('${escapeHtml(c.id)}','m',0)">0</button>
+                      <button class="chip" type="button" onclick="setBulkQty('${escapeHtml(c.id)}','m',1)">1</button>
+                      <button class="chip" type="button" onclick="setBulkQty('${escapeHtml(c.id)}','m',${num(c.defaultM)})">डिफ़ॉ.</button>
+                    </div>
+                  </div>` : ''}
+                ${showE ? `
+                  <div class="stepper-box">
+                    <span class="stepper-lbl">शाम</span>
+                    <button class="step-btn minus" type="button" onclick="adjustBulkQty('${escapeHtml(c.id)}','e',-0.5)">−</button>
+                    <input class="step-input" type="number" step="0.25" min="0" inputmode="decimal" value="${ev}" onchange="setBulkQty('${escapeHtml(c.id)}','e',this.value)">
+                    <button class="step-btn" type="button" onclick="adjustBulkQty('${escapeHtml(c.id)}','e',0.5)">+</button>
+                    <div class="quick-chips">
+                      <button class="chip" type="button" onclick="setBulkQty('${escapeHtml(c.id)}','e',0)">0</button>
+                      <button class="chip" type="button" onclick="setBulkQty('${escapeHtml(c.id)}','e',1)">1</button>
+                      <button class="chip" type="button" onclick="setBulkQty('${escapeHtml(c.id)}','e',${num(c.defaultE)})">डिफ़ॉ.</button>
+                    </div>
+                  </div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const shiftTitle = dailyShift === 'm' ? 'सुबह' : dailyShift === 'e' ? 'शाम' : 'दोनों शिफ्ट';
+        document.getElementById('dailySummaryText').textContent =
+          `${formatDateIN(dailyDate)} (${shiftTitle}): ${filled}/${db.customers.length} ग्राहक • ${fmtQty(totalL)} ली. • ₹${fmtRs(totalRs)}`;
+        container.innerHTML = cardsHtml;
+      }
+
+      function setBulkQty(custId, shift, val) {
+        const cust = db.customers.find(x => x.id === custId);
+        if (!cust) return;
+        const cleanVal = Math.max(0, round2(val));
+        if (!db.entries[custId]) db.entries[custId] = {};
+        const prev = db.entries[custId][dailyDate] || { m: 0, e: 0, r: num(cust.rate), note: '' };
+        prev[shift] = cleanVal;
+        if (prev.r === undefined || prev.r === null) prev.r = num(cust.rate);
+        db.entries[custId][dailyDate] = prev;
+        saveDB();
+        renderDailyBulk();
+      }
+      window.setBulkQty = setBulkQty;
+
+      function adjustBulkQty(custId, shift, delta) {
+        const prev = (db.entries[custId] && db.entries[custId][dailyDate]) || { m: 0, e: 0 };
+        setBulkQty(custId, shift, Math.max(0, num(prev[shift]) + delta));
+      }
+      window.adjustBulkQty = adjustBulkQty;
+
+      function fillDefaultForDay() {
+        if (db.customers.length === 0) return;
+        for (const c of db.customers) {
+          if (!db.entries[c.id]) db.entries[c.id] = {};
+          const prev = db.entries[c.id][dailyDate] || { m: 0, e: 0, r: num(c.rate), note: '' };
+          if (dailyShift === 'm' || dailyShift === 'both') prev.m = num(c.defaultM);
+          if (dailyShift === 'e' || dailyShift === 'both') prev.e = num(c.defaultE);
+          prev.r = prev.r !== undefined ? prev.r : num(c.rate);
+          db.entries[c.id][dailyDate] = prev;
+        }
+        saveDB();
+        renderDailyBulk();
+        showToast('सभी ग्राहकों में डिफ़ॉल्ट मात्रा भर दी गई');
+      }
+      window.fillDefaultForDay = fillDefaultForDay;
+
+      function clearShiftForDay() {
+        if (!confirm(`${formatDateIN(dailyDate)} की चुनी हुई शिफ्ट में सभी मात्रा 0 करनी हैं?`)) return;
+        for (const c of db.customers) {
+          if (db.entries[c.id] && db.entries[c.id][dailyDate]) {
+            if (dailyShift === 'm' || dailyShift === 'both') db.entries[c.id][dailyDate].m = 0;
+            if (dailyShift === 'e' || dailyShift === 'both') db.entries[c.id][dailyDate].e = 0;
+          }
+        }
+        saveDB();
+        renderDailyBulk();
+        showToast('मात्रा 0 कर दी गई');
+      }
+      window.clearShiftForDay = clearShiftForDay;
+
+      // ==================== VIEW 4: BULK ENTRY HUB ====================
+      function renderBulkView() {
+        if (!brInited) {
+          applyBulkPreset('monthToToday');
+          document.getElementById('bpDate').value = todayISO();
+          db.customers.forEach(c => brSelectedIds.add(c.id));
+          brInited = true;
+        } else {
+          // Prune deleted IDs; keep existing selection
+          const validIds = new Set(db.customers.map(c => c.id));
+          for (const id of Array.from(brSelectedIds)) {
+            if (!validIds.has(id)) brSelectedIds.delete(id);
+          }
+          if (brSelectedIds.size === 0 && db.customers.length > 0 && bulkTab === 'range') {
+            db.customers.forEach(c => brSelectedIds.add(c.id));
+          }
+        }
+        setBulkTab(bulkTab);
+      }
+
+      function setBulkTab(tab) {
+        bulkTab = tab;
+        document.querySelectorAll('#bulkSubTabs .sub-tab').forEach(b => {
+          b.classList.toggle('active', b.dataset.bulktab === tab);
+        });
+        document.querySelectorAll('.bulk-pane').forEach(p => p.classList.remove('active'));
+        document.getElementById('bulk-pane-' + tab)?.classList.add('active');
+
+        if (tab === 'range') {
+          renderBrCustomers();
+          updateBulkRangePreview();
+        } else if (tab === 'grid') {
+          renderGridMatrix();
+        } else if (tab === 'pay') {
+          if (!document.getElementById('bpDate').value) document.getElementById('bpDate').value = todayISO();
+          renderBulkPayments();
+        } else if (tab === 'csv') {
+          setCsvType(csvType);
+        }
+      }
+      window.setBulkTab = setBulkTab;
+
+      // --- Bulk Pane 1: Date-Range ---
+      function applyBulkPreset(preset) {
+        const today = todayISO();
+        const ym = selectedMonth;
+        let from = today, to = today;
+        if (preset === 'monthToToday') {
+          from = ym + '-01';
+          const dim = daysInMonth(ym);
+          to = ym === currentMonthKey() ? today : (ym + '-' + pad2(dim));
+        } else if (preset === 'fullMonth') {
+          from = ym + '-01';
+          to = ym + '-' + pad2(daysInMonth(ym));
+        } else if (preset === 'last7') {
+          from = addDays(today, -6);
+          to = today;
+        } else if (preset === 'next7') {
+          from = today;
+          to = addDays(today, 6);
+        }
+        document.getElementById('brFromDate').value = from;
+        document.getElementById('brToDate').value = to;
+        updateBulkRangePreview();
+      }
+      window.applyBulkPreset = applyBulkPreset;
+
+      function setBrShift(s) {
+        brShift = s;
+        document.querySelectorAll('[data-brshift]').forEach(b => b.classList.toggle('active', b.dataset.brshift === s));
+        updateBulkRangePreview();
+      }
+      window.setBrShift = setBrShift;
+
+      function onBrQtyModeChange() {
+        const isFixed = document.getElementById('brQtyMode').value === 'fixed';
+        document.getElementById('brFixedQtyWrap').style.display = isFixed ? 'grid' : 'none';
+      }
+      window.onBrQtyModeChange = onBrQtyModeChange;
+
+      function parseSkipDateSet(raw, fallbackYm) {
+        const set = new Set();
+        const tokens = String(raw || '').split(/[,;\s]+/).map(t => t.trim()).filter(Boolean);
+        for (const tok of tokens) {
+          if (/^\d{1,2}$/.test(tok)) {
+            const d = Number(tok);
+            const ym = fallbackYm || selectedMonth;
+            const parts = ym.split('-').map(Number);
+            if (isValidISODate(parts[0], parts[1], d)) {
+              set.add(ym + '-' + pad2(d));
+            }
+          } else {
+            const iso = parseFlexDate(tok);
+            if (iso) set.add(iso);
+          }
+        }
+        return set;
+      }
+
+      function computeBrDates() {
+        const from = document.getElementById('brFromDate').value;
+        const to = document.getElementById('brToDate').value;
+        if (!from || !to || from > to) return [];
+        const skipSun = document.getElementById('brSkipSunday').checked;
+        const skipSet = parseSkipDateSet(document.getElementById('brSkipDates').value, from.slice(0, 7));
+        const dates = [];
+        let cur = from;
+        let guard = 0;
+        while (cur <= to && guard < 370) {
+          guard++;
+          const isSun = dayOfWeek(cur) === 0;
+          if (!(skipSun && isSun) && !skipSet.has(cur)) {
+            dates.push(cur);
+          }
+          cur = addDays(cur, 1);
+        }
+        return dates;
+      }
+
+      function renderBrCustomers() {
+        const wrap = document.getElementById('brCustomerChecklist');
+        if (db.customers.length === 0) {
+          wrap.innerHTML = `<div style="padding:14px; text-align:center; color:var(--text-muted); font-size:13px;">अभी कोई ग्राहक नहीं है। पहले खाते जोड़ें।</div>`;
+          return;
+        }
+        const q = (document.getElementById('brCustSearch').value || '').trim().toLowerCase();
+        const list = db.customers.filter(c => {
+          if (!q) return true;
+          return `${c.name} ${c.phone || ''} ${c.address || ''}`.toLowerCase().includes(q);
+        });
+        wrap.innerHTML = list.map(c => {
+          const checked = brSelectedIds.has(c.id) ? 'checked' : '';
+          return `
+            <label class="cust-check-item">
+              <span class="cust-check-left">
+                <input type="checkbox" ${checked} onchange="toggleBrCustomer('${escapeHtml(c.id)}', this.checked)">
+                <span style="min-width:0;">
+                  <b style="display:block; font-size:14px;">${escapeHtml(c.name)}</b>
+                  <span style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(c.milkType)} ₹${fmtRs(c.rate)} | सु ${fmtQty(c.defaultM)} / शा ${fmtQty(c.defaultE)} ली.</span>
+                </span>
+              </span>
+              <span class="badge">${escapeHtml(c.milkType)}</span>
+            </label>
+          `;
+        }).join('');
+      }
+      window.renderBrCustomers = renderBrCustomers;
+
+      function toggleBrCustomer(id, checked) {
+        if (checked) brSelectedIds.add(id);
+        else brSelectedIds.delete(id);
+        updateBulkRangePreview();
+      }
+      window.toggleBrCustomer = toggleBrCustomer;
+
+      function selectBrCustomers(mode) {
+        brSelectedIds.clear();
+        if (mode === 'all') db.customers.forEach(c => brSelectedIds.add(c.id));
+        else if (['भैंस', 'गाय', 'मिश्रित'].includes(mode)) {
+          db.customers.filter(c => c.milkType === mode).forEach(c => brSelectedIds.add(c.id));
+        }
+        renderBrCustomers();
+        updateBulkRangePreview();
+      }
+      window.selectBrCustomers = selectBrCustomers;
+
+      function updateBulkRangePreview() {
+        const dates = computeBrDates();
+        const custCount = brSelectedIds.size;
+        const shiftText = brShift === 'm' ? 'सुबह' : (brShift === 'e' ? 'शाम' : 'सुबह + शाम');
+        const from = document.getElementById('brFromDate').value;
+        const to = document.getElementById('brToDate').value;
+        const bar = document.getElementById('brPreviewBar');
+        if (!from || !to || from > to) {
+          bar.innerHTML = `<span style="color:var(--danger);">सही तारीख-रेंज चुनें (शुरू ≤ अंत)।</span>`;
+          return;
+        }
+        bar.innerHTML = `
+          <span>चयनित: ${custCount} ग्राहक × ${dates.length} दिन = ${custCount * dates.length} एंट्रीज़</span>
+          <span class="badge">${shiftText}</span>
+        `;
+      }
+      window.updateBulkRangePreview = updateBulkRangePreview;
+
+      function executeBulkRangeFill() {
+        const dates = computeBrDates();
+        if (brSelectedIds.size === 0) { showToast('कम से कम 1 ग्राहक चुनें!'); return; }
+        if (dates.length === 0) { showToast('सही तारीख-रेंज चुनें!'); return; }
+
+        const qtyMode = document.getElementById('brQtyMode').value;
+        const overwrite = document.getElementById('brOverwrite').value === 'overwrite';
+        const fixedM = Math.max(0, round2(document.getElementById('brFixedM').value));
+        const fixedE = Math.max(0, round2(document.getElementById('brFixedE').value));
+
+        const msg = `${brSelectedIds.size} ग्राहकों के लिए ${dates.length} दिनों में बल्क दूध एंट्री भरें?\n(${overwrite ? 'मौजूदा रिकॉर्ड बदल जाएँगे' : 'सिर्फ़ खाली दिन भरे जाएँगे'})`;
+        if (!confirm(msg)) return;
+
+        let updated = 0, skipped = 0;
+        for (const custId of brSelectedIds) {
+          const cust = db.customers.find(x => x.id === custId);
+          if (!cust) continue;
+          if (!db.entries[custId]) db.entries[custId] = {};
+          const setM = qtyMode === 'fixed' ? fixedM : num(cust.defaultM);
+          const setE = qtyMode === 'fixed' ? fixedE : num(cust.defaultE);
+
+          for (const iso of dates) {
+            const existing = db.entries[custId][iso] || { m: 0, e: 0, r: num(cust.rate), note: '' };
+            let changed = false;
+
+            if (brShift === 'm' || brShift === 'both') {
+              if (overwrite || !db.entries[custId][iso] || num(existing.m) === 0) {
+                existing.m = setM;
+                changed = true;
+              }
+            }
+            if (brShift === 'e' || brShift === 'both') {
+              if (overwrite || !db.entries[custId][iso] || num(existing.e) === 0) {
+                existing.e = setE;
+                changed = true;
+              }
+            }
+            if (changed) {
+              if (existing.r === undefined || existing.r === null) existing.r = num(cust.rate);
+              db.entries[custId][iso] = existing;
+              updated++;
+            } else {
+              skipped++;
+            }
+          }
+        }
+        saveDB();
+        showToast(`${updated} एंट्रीज़ सेव हुईं (${skipped} सुरक्षित/छोड़ी गईं)`);
+      }
+      window.executeBulkRangeFill = executeBulkRangeFill;
+
+      function executeBulkRangeZero() {
+        const dates = computeBrDates();
+        if (brSelectedIds.size === 0 || dates.length === 0) { showToast('ग्राहक व तारीख-रेंज चुनें!'); return; }
+        const shiftText = brShift === 'm' ? 'सुबह' : (brShift === 'e' ? 'शाम' : 'दोनों शिफ्ट');
+        if (!confirm(`सावधान! ${brSelectedIds.size} ग्राहकों के ${dates.length} दिनों की "${shiftText}" मात्रा 0 करें?`)) return;
+
+        let count = 0;
+        for (const custId of brSelectedIds) {
+          if (!db.entries[custId]) continue;
+          for (const iso of dates) {
+            if (!db.entries[custId][iso]) continue;
+            if (brShift === 'm' || brShift === 'both') db.entries[custId][iso].m = 0;
+            if (brShift === 'e' || brShift === 'both') db.entries[custId][iso].e = 0;
+            count++;
+          }
+        }
+        saveDB();
+        showToast(`${count} रिकॉर्ड 0 कर दिए गए`);
+      }
+      window.executeBulkRangeZero = executeBulkRangeZero;
+
+      // --- Bulk Pane 2: Excel-style Grid Matrix ---
+      function confirmDiscardGrid() {
+        const n = Object.keys(gridDirty).length;
+        if (n === 0) return true;
+        return confirm(`${n} सेल में अनसेव बदलाव हैं। क्या उन्हें छोड़कर आगे बढ़ें?`);
+      }
+
+      function shiftGridMonth(delta) {
+        if (!confirmDiscardGrid()) return;
+        gridDirty = {};
+        selectedMonth = addMonths(selectedMonth, delta);
+        renderGridMatrix();
+      }
+      window.shiftGridMonth = shiftGridMonth;
+
+      function setGridRange(r) {
+        if (!confirmDiscardGrid()) return;
+        gridDirty = {};
+        gridRange = r;
+        document.querySelectorAll('#gridRangePills .pill').forEach(p => p.classList.toggle('active', p.dataset.grange === r));
+        renderGridMatrix();
+      }
+      window.setGridRange = setGridRange;
+
+      function setGridShift(s) {
+        if (!confirmDiscardGrid()) return;
+        gridDirty = {};
+        gridShift = s;
+        document.querySelectorAll('#gridShiftPills .pill').forEach(p => p.classList.toggle('active', p.dataset.gshift === s));
+        renderGridMatrix();
+      }
+      window.setGridShift = setGridShift;
+
+      function getGridDays() {
+        const dim = daysInMonth(selectedMonth);
+        let start = 1, end = dim;
+        if (gridRange === '1-10') { start = 1; end = Math.min(10, dim); }
+        else if (gridRange === '11-20') { start = 11; end = Math.min(20, dim); }
+        else if (gridRange === '21-end') { start = 21; end = dim; }
+        const arr = [];
+        for (let d = start; d <= end; d++) arr.push(d);
+        return arr;
+      }
+
+      function getGridCellVal(custId, iso, shift) {
+        const k = custId + '|' + iso + '|' + shift;
+        if (Object.prototype.hasOwnProperty.call(gridDirty, k)) return gridDirty[k];
+        const en = db.entries[custId] && db.entries[custId][iso];
+        return en ? num(en[shift]) : 0;
+      }
+
+      function renderGridMatrix() {
+        document.getElementById('gridMonthLabel').textContent = formatMonthHI(selectedMonth);
+        const wrap = document.getElementById('gridTableWrap');
+
+        if (db.customers.length === 0) {
+          wrap.innerHTML = `<div class="empty-state" style="border:none;"><h3>पहले ग्राहक जोड़ें</h3><p>खाते या CSV टैब से ग्राहक जोड़ें।</p></div>`;
+          updateGridDirtyBar();
+          return;
+        }
+
+        const days = getGridDays();
+        const theadCols = days.map(d => {
+          const iso = selectedMonth + '-' + pad2(d);
+          const dow = dayOfWeek(iso);
+          return `<th class="${dow === 0 ? 'sun-col' : ''}">${pad2(d)}<br><span style="font-size:10px; opacity:0.9;">${DAYS_ONE_HI[dow]}</span></th>`;
+        }).join('');
+
+        const bodyRows = db.customers.map((c, rIdx) => {
+          let rowSum = 0;
+          const cells = days.map(d => {
+            const iso = selectedMonth + '-' + pad2(d);
+            const dow = dayOfWeek(iso);
+            const val = getGridCellVal(c.id, iso, gridShift);
+            rowSum += val;
+            const k = c.id + '|' + iso + '|' + gridShift;
+            const dirtyCls = Object.prototype.hasOwnProperty.call(gridDirty, k) ? 'dirty' : '';
+            return `
+              <td class="${dow === 0 ? 'sun-col' : ''}" style="padding:4px 3px;">
+                <input class="grid-cell-input ${dirtyCls}" type="number" step="0.25" min="0" inputmode="decimal"
+                  data-cid="${escapeHtml(c.id)}" data-iso="${iso}" data-r="${rIdx}" data-d="${d}"
+                  value="${val === 0 ? '' : val}" placeholder="0"
+                  oninput="onGridCellInput(this)" onkeydown="onGridKeyDown(event, this)">
+              </td>
+            `;
+          }).join('');
+
+          const rowRs = round2(rowSum * num(c.rate));
+          return `
+            <tr>
+              <td class="sticky-col">
+                <div style="font-weight:800; font-size:13px; line-height:1.2;">${escapeHtml(c.name)}</div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:4px; margin-top:3px;">
+                  <span style="font-size:10.5px; color:var(--text-muted);">₹${fmtRs(c.rate)}</span>
+                  <span style="display:flex; gap:3px;">
+                    <button type="button" class="chip" style="padding:2px 5px; font-size:10.5px;" title="डिफ़ॉल्ट भरें" onclick="gridFillRow('${escapeHtml(c.id)}', true)">डि</button>
+                    <button type="button" class="chip" style="padding:2px 5px; font-size:10.5px;" title="0 करें" onclick="gridFillRow('${escapeHtml(c.id)}', false)">0</button>
+                  </span>
+                </div>
+              </td>
+              ${cells}
+              <td class="text-right" id="gridRowTot_${escapeHtml(c.id)}" style="white-space:nowrap; font-size:12.5px;">
+                <b>${fmtQty(rowSum)}</b> ली.<br><span style="color:var(--text-muted); font-size:11px;">₹${fmtRs(rowRs)}</span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        wrap.innerHTML = `
+          <table class="grid-table">
+            <thead>
+              <tr>
+                <th class="sticky-col">ग्राहक (${gridShift === 'm' ? 'सुबह' : 'शाम'})</th>
+                ${theadCols}
+                <th>योग</th>
+              </tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+          </table>
+        `;
+        updateGridDirtyBar();
+      }
+
+      function onGridCellInput(el) {
+        const cid = el.dataset.cid;
+        const iso = el.dataset.iso;
+        const v = el.value === '' ? 0 : Math.max(0, round2(el.value));
+        const k = cid + '|' + iso + '|' + gridShift;
+        const origEn = db.entries[cid] && db.entries[cid][iso];
+        const origVal = origEn ? num(origEn[gridShift]) : 0;
+
+        if (v === origVal) {
+          delete gridDirty[k];
+          el.classList.remove('dirty');
+        } else {
+          gridDirty[k] = v;
+          el.classList.add('dirty');
+        }
+
+        // Refresh row total live without re-rendering table (preserves focus!)
+        const cust = db.customers.find(x => x.id === cid);
+        if (cust) {
+          const days = getGridDays();
+          let sum = 0;
+          for (const d of days) sum += getGridCellVal(cid, selectedMonth + '-' + pad2(d), gridShift);
+          const td = document.getElementById('gridRowTot_' + cid);
+          if (td) td.innerHTML = `<b>${fmtQty(sum)}</b> ली.<br><span style="color:var(--text-muted); font-size:11px;">₹${fmtRs(round2(sum * num(cust.rate)))}</span>`;
+        }
+        updateGridDirtyBar();
+      }
+      window.onGridCellInput = onGridCellInput;
+
+      function onGridKeyDown(e, el) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const nextR = Number(el.dataset.r) + 1;
+          const d = el.dataset.d;
+          const next = document.querySelector(`.grid-cell-input[data-r="${nextR}"][data-d="${d}"]`);
+          if (next) { next.focus(); next.select(); }
+        }
+      }
+      window.onGridKeyDown = onGridKeyDown;
+
+      function gridFillRow(cid, useDefault) {
+        const cust = db.customers.find(x => x.id === cid);
+        if (!cust) return;
+        const val = useDefault ? (gridShift === 'm' ? num(cust.defaultM) : num(cust.defaultE)) : 0;
+        const days = getGridDays();
+        for (const d of days) {
+          const iso = selectedMonth + '-' + pad2(d);
+          const k = cid + '|' + iso + '|' + gridShift;
+          const origEn = db.entries[cid] && db.entries[cid][iso];
+          const origVal = origEn ? num(origEn[gridShift]) : 0;
+          if (val === origVal) delete gridDirty[k];
+          else gridDirty[k] = val;
+        }
+        renderGridMatrix();
+      }
+      window.gridFillRow = gridFillRow;
+
+      function updateGridDirtyBar() {
+        const n = Object.keys(gridDirty).length;
+        document.getElementById('gridDirtyInfo').textContent =
+          n > 0 ? `${n} सेल बदली गईं (सेव करना बाकी)` : 'सभी एंट्रीज़ सेव हैं';
+        document.getElementById('gridSaveBtn').disabled = n === 0;
+      }
+
+      function discardGridChanges() {
+        if (Object.keys(gridDirty).length === 0) return;
+        gridDirty = {};
+        renderGridMatrix();
+        showToast('बदलाव रीसेट कर दिए गए');
+      }
+      window.discardGridChanges = discardGridChanges;
+
+      function saveGridChanges() {
+        const keys = Object.keys(gridDirty);
+        if (keys.length === 0) return;
+        for (const k of keys) {
+          const [cid, iso, shift] = k.split('|');
+          const cust = db.customers.find(x => x.id === cid);
+          if (!cust) continue;
+          if (!db.entries[cid]) db.entries[cid] = {};
+          const prev = db.entries[cid][iso] || { m: 0, e: 0, r: num(cust.rate), note: '' };
+          prev[shift] = gridDirty[k];
+          if (prev.r === undefined || prev.r === null) prev.r = num(cust.rate);
+          db.entries[cid][iso] = prev;
+        }
+        const saved = keys.length;
+        gridDirty = {};
+        saveDB();
+        renderGridMatrix();
+        showToast(`${saved} सेल सफलतापूर्वक सेव हो गईं!`);
+      }
+      window.saveGridChanges = saveGridChanges;
+
+      // --- Bulk Pane 3: Bulk Payment (Vasooli) ---
+      function setBpFilter(f) {
+        bpFilter = f;
+        document.querySelectorAll('#bpFilterPills .pill').forEach(p => p.classList.toggle('active', p.dataset.bpfilter === f));
+        renderBulkPayments();
+      }
+      window.setBpFilter = setBpFilter;
+
+      function applyBpDefaultMode() {
+        const mode = document.getElementById('bpDefaultMode').value;
+        for (const c of db.customers) {
+          if (!bpDraft[c.id]) bpDraft[c.id] = { amount: '', mode };
+          else bpDraft[c.id].mode = mode;
+        }
+        renderBulkPayments();
+      }
+      window.applyBpDefaultMode = applyBpDefaultMode;
+
+      function renderBulkPayments() {
+        const wrap = document.getElementById('bpListWrap');
+        const defMode = document.getElementById('bpDefaultMode').value || 'नकद';
+        const rows = db.customers.map(c => ({ c, s: calcCustomerMonth(c, selectedMonth) }))
+          .filter(({ s }) => bpFilter === 'all' || s.closingDue > 0);
+
+        if (db.customers.length === 0) {
+          wrap.innerHTML = `<div class="empty-state"><h3>कोई ग्राहक नहीं है</h3></div>`;
+          updateBpSummary();
+          return;
+        }
+        if (rows.length === 0) {
+          wrap.innerHTML = `<div class="empty-state"><h3>कोई बाकी वाला ग्राहक नहीं है!</h3><p>सभी खाते चुकता हैं या "सभी ग्राहक" देखें।</p></div>`;
+          updateBpSummary();
+          return;
+        }
+
+        wrap.innerHTML = rows.map(({ c, s }) => {
+          const draft = bpDraft[c.id] || { amount: '', mode: defMode };
+          return `
+            <div class="bp-row">
+              <div style="min-width:0;">
+                <div style="font-weight:800; font-size:14.5px; word-break:break-word;">${escapeHtml(c.name)}</div>
+                <div style="font-size:12px; color:${s.closingDue > 0 ? 'var(--danger)' : 'var(--success)'}; font-weight:700;">
+                  ${s.closingDue > 0 ? 'बाकी: ₹' + fmtRs(s.closingDue) : (s.closingDue < 0 ? 'अग्रिम: ₹' + fmtRs(Math.abs(s.closingDue)) : 'चुकता')}
+                </div>
+              </div>
+              <div class="bp-controls">
+                ${s.closingDue > 0 ? `<button type="button" class="chip" onclick="setBpAmount('${escapeHtml(c.id)}', ${Math.round(s.closingDue)})">पूरा</button>` : ''}
+                <input class="bp-amt" type="number" step="1" min="0" inputmode="decimal" placeholder="₹ राशि"
+                  value="${escapeHtml(draft.amount)}" oninput="onBpAmtInput('${escapeHtml(c.id)}', this.value)">
+                <select class="bp-mode" onchange="onBpModeChange('${escapeHtml(c.id)}', this.value)">
+                  <option value="नकद" ${draft.mode === 'नकद' ? 'selected' : ''}>नकद</option>
+                  <option value="UPI" ${draft.mode === 'UPI' ? 'selected' : ''}>UPI</option>
+                  <option value="बैंक" ${draft.mode === 'बैंक' ? 'selected' : ''}>बैंक</option>
+                </select>
+              </div>
+            </div>
+          `;
+        }).join('');
+        updateBpSummary();
+      }
+
+      function onBpAmtInput(cid, val) {
+        const defMode = document.getElementById('bpDefaultMode').value || 'नकद';
+        if (!bpDraft[cid]) bpDraft[cid] = { amount: '', mode: defMode };
+        bpDraft[cid].amount = val;
+        updateBpSummary();
+      }
+      window.onBpAmtInput = onBpAmtInput;
+
+      function onBpModeChange(cid, mode) {
+        if (!bpDraft[cid]) bpDraft[cid] = { amount: '', mode };
+        bpDraft[cid].mode = mode;
+      }
+      window.onBpModeChange = onBpModeChange;
+
+      function setBpAmount(cid, amt) {
+        const defMode = document.getElementById('bpDefaultMode').value || 'नकद';
+        if (!bpDraft[cid]) bpDraft[cid] = { amount: '', mode: defMode };
+        bpDraft[cid].amount = String(amt);
+        renderBulkPayments();
+      }
+      window.setBpAmount = setBpAmount;
+
+      function fillAllBpDue() {
+        const defMode = document.getElementById('bpDefaultMode').value || 'नकद';
+        for (const c of db.customers) {
+          const s = calcCustomerMonth(c, selectedMonth);
+          if (s.closingDue > 0) {
+            bpDraft[c.id] = { amount: String(Math.round(s.closingDue)), mode: (bpDraft[c.id]?.mode || defMode) };
+          }
+        }
+        renderBulkPayments();
+      }
+      window.fillAllBpDue = fillAllBpDue;
+
+      function clearAllBpInputs() {
+        bpDraft = {};
+        renderBulkPayments();
+      }
+      window.clearAllBpInputs = clearAllBpInputs;
+
+      function updateBpSummary() {
+        let count = 0, total = 0;
+        for (const d of Object.values(bpDraft)) {
+          const a = num(d.amount);
+          if (a > 0) { count++; total += a; }
+        }
+        document.getElementById('bpSummaryInfo').textContent = `कुल वसूली: ${count} ग्राहक • ₹${fmtRs(round2(total))}`;
+      }
+
+      function saveBulkPayments() {
+        const dt = document.getElementById('bpDate').value;
+        if (!dt) { showToast('भुगतान की तारीख चुनें!'); return; }
+        const note = document.getElementById('bpNote').value.trim();
+        const defMode = document.getElementById('bpDefaultMode').value || 'नकद';
+
+        const toSave = [];
+        for (const [cid, d] of Object.entries(bpDraft)) {
+          const amt = round2(d.amount);
+          if (amt > 0 && db.customers.some(c => c.id === cid)) {
+            toSave.push({ id: uid('p'), customerId: cid, date: dt, amount: amt, mode: d.mode || defMode, note });
+          }
+        }
+        if (toSave.length === 0) { showToast('कम से कम 1 ग्राहक की राशि दर्ज करें!'); return; }
+
+        const totalRs = toSave.reduce((acc, x) => acc + x.amount, 0);
+        if (!confirm(`${toSave.length} ग्राहकों का कुल ₹${fmtRs(totalRs)} भुगतान (${formatDateIN(dt)}) जमा करें?`)) return;
+
+        db.payments.push(...toSave);
+        bpDraft = {};
+        saveDB();
+        renderBulkPayments();
+        showToast(`${toSave.length} भुगतान (₹${fmtRs(totalRs)}) जमा हो गए!`);
+      }
+      window.saveBulkPayments = saveBulkPayments;
+
+      // --- Bulk Pane 4: CSV / Excel 2010 Import ---
+      function setCsvType(t) {
+        csvType = t;
+        document.querySelectorAll('#csvTypeTabs .sub-tab').forEach(b => b.classList.toggle('active', b.dataset.csvtype === t));
+        document.getElementById('csvOptionsCustomers').style.display = t === 'customers' ? 'block' : 'none';
+        document.getElementById('csvOptionsEntries').style.display = t === 'entries' ? 'block' : 'none';
+        document.getElementById('csvFormatHint').innerHTML = t === 'customers'
+          ? `कॉलम क्रम: <b>नाम, मोबाइल, पता, दूध प्रकार (भैंस/गाय/मिश्रित), दर, सुबह डिफ़ॉल्ट, शाम डिफ़ॉल्ट, प्रारंभिक बकाया</b>`
+          : `कॉलम क्रम: <b>तारीख (YYYY-MM-DD या DD/MM/YYYY), ग्राहक नाम, सुबह ली., शाम ली., दर (वैकल्पिक), नोट (वैकल्पिक)</b>`;
+        resetCsvPreview();
+      }
+      window.setCsvType = setCsvType;
+
+      function resetCsvPreview() {
+        csvParsedRows = [];
+        document.getElementById('csvConfirmBtn').disabled = true;
+        document.getElementById('csvPreviewCard').style.display = 'none';
+      }
+      window.resetCsvPreview = resetCsvPreview;
+
+      function clearCsvBox() {
+        document.getElementById('csvPasteArea').value = '';
+        document.getElementById('csvFileInput').value = '';
+        resetCsvPreview();
+      }
+      window.clearCsvBox = clearCsvBox;
+
+      function downloadCsvTemplate(kind) {
+        if (kind === 'customers') {
+          const lines = [
+            ['नाम', 'मोबाइल', 'पता', 'दूध प्रकार', 'दर', 'सुबह डिफ़ॉल्ट', 'शाम डिफ़ॉल्ट', 'प्रारंभिक बकाया'].map(csvCell).join(','),
+            ['सुरेश शर्मा', '9829012345', 'वार्ड नं. 2', 'भैंस', '65', '1.5', '1', '0'].map(csvCell).join(','),
+            ['गीता देवी', '9829067890', 'गांधी चौक', 'गाय', '50', '1', '0', '200'].map(csvCell).join(',')
+          ];
+          triggerDownload('doodh-book-customers-template.csv', '\uFEFF' + lines.join('\r\n'), 'text/csv;charset=utf-8;');
+          showToast('ग्राहक CSV टेम्पलेट डाउनलोड हो गया');
+        } else {
+          const t = todayISO();
+          const lines = [
+            ['तारीख', 'ग्राहक नाम', 'सुबह', 'शाम', 'दर', 'नोट'].map(csvCell).join(','),
+            [formatDateIN(t), 'सुरेश शर्मा', '1.5', '1', '65', ''].map(csvCell).join(','),
+            [formatDateIN(t), 'गीता देवी', '1', '0', '50', 'अतिरिक्त'].map(csvCell).join(',')
+          ];
+          triggerDownload('doodh-book-entries-template.csv', '\uFEFF' + lines.join('\r\n'), 'text/csv;charset=utf-8;');
+          showToast('एंट्री CSV टेम्पलेट डाउनलोड हो गया');
+        }
+      }
+      window.downloadCsvTemplate = downloadCsvTemplate;
+
+      function handleCsvFileUpload(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById('csvPasteArea').value = String(reader.result || '').replace(/^\uFEFF/, '');
+          previewCsvImport();
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+      window.handleCsvFileUpload = handleCsvFileUpload;
+
+      function parseDelimitedText(text) {
+        const cleaned = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        const rawLines = cleaned.split('\n').filter(l => l.trim().length > 0);
+        if (rawLines.length === 0) return [];
+        const first = rawLines[0];
+        const tabCount = (first.match(/\t/g) || []).length;
+        const commaCount = (first.match(/,/g) || []).length;
+        const delim = tabCount > commaCount ? '\t' : ',';
+
+        return rawLines.map(line => {
+          const cols = [];
+          let cur = '', inQ = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (inQ) {
+              if (ch === '"') {
+                if (line[i + 1] === '"') { cur += '"'; i++; }
+                else inQ = false;
+              } else cur += ch;
+            } else {
+              if (ch === '"') inQ = true;
+              else if (ch === delim) { cols.push(cur.trim()); cur = ''; }
+              else cur += ch;
+            }
+          }
+          cols.push(cur.trim());
+          return cols;
+        });
+      }
+
+      function previewCsvImport() {
+        const raw = document.getElementById('csvPasteArea').value;
+        const matrix = parseDelimitedText(raw);
+        if (matrix.length === 0) { showToast('पहले CSV फ़ाइल अपलोड करें या Excel से पेस्ट करें!'); return; }
+
+        let startIdx = 0;
+        const h0 = matrix[0].join(' ').toLowerCase();
+        if (h0.includes('नाम') || h0.includes('name') || h0.includes('तारीख') || h0.includes('date')) {
+          startIdx = 1;
+        }
+
+        csvParsedRows = [];
+        let okCount = 0, errCount = 0;
+        for (let i = startIdx; i < matrix.length; i++) {
+          const row = matrix[i];
+          if (csvType === 'customers') {
+            const name = (row[0] || '').trim();
+            if (!name) {
+              errCount++;
+              csvParsedRows.push({ ok: false, err: 'नाम खाली है', raw: row.join(' | ') });
+              continue;
+            }
+            const milkType = normalizeMilkType(row[3]);
+            const rateRaw = row[4];
+            const rate = (rateRaw !== undefined && rateRaw !== '' && Number.isFinite(parseFloat(rateRaw)))
+              ? Math.max(0, num(rateRaw))
+              : num(db.settings.rates[milkType] || 60);
+            okCount++;
+            csvParsedRows.push({
+              ok: true,
+              name,
+              phone: (row[1] || '').trim(),
+              address: (row[2] || '').trim(),
+              milkType,
+              rate,
+              defaultM: row[5] !== undefined && row[5] !== '' ? Math.max(0, round2(row[5])) : 1,
+              defaultE: row[6] !== undefined && row[6] !== '' ? Math.max(0, round2(row[6])) : 0,
+              openingBalance: row[7] !== undefined && row[7] !== '' ? round2(row[7]) : 0
+            });
+          } else {
+            const iso = parseFlexDate(row[0]);
+            const name = (row[1] || '').trim();
+            if (!iso || !name) {
+              errCount++;
+              csvParsedRows.push({ ok: false, err: !iso ? 'तारीख अमान्य' : 'ग्राहक नाम खाली', raw: row.join(' | ') });
+              continue;
+            }
+            okCount++;
+            csvParsedRows.push({
+              ok: true,
+              iso,
+              name,
+              m: row[2] !== undefined && row[2] !== '' ? Math.max(0, round2(row[2])) : 0,
+              e: row[3] !== undefined && row[3] !== '' ? Math.max(0, round2(row[3])) : 0,
+              r: row[4] !== undefined && row[4] !== '' && Number.isFinite(parseFloat(row[4])) ? Math.max(0, num(row[4])) : null,
+              note: (row[5] || '').trim()
+            });
+          }
+        }
+
+        const card = document.getElementById('csvPreviewCard');
+        const title = document.getElementById('csvPreviewTitle');
+        const tbl = document.getElementById('csvPreviewTable');
+        card.style.display = 'block';
+        title.innerHTML = `<span>इम्पोर्ट प्रीव्यू</span><span><span class="badge badge-success">वैध: ${okCount}</span> ${errCount > 0 ? `<span class="badge badge-danger">त्रुटि: ${errCount}</span>` : ''}</span>`;
+
+        const showRows = csvParsedRows.slice(0, 60);
+        if (csvType === 'customers') {
+          tbl.innerHTML = `
+            <table>
+              <thead><tr><th>स्थिति</th><th class="text-left">नाम</th><th>मोबाइल</th><th>प्रकार</th><th>दर</th><th>सु/शा</th><th>बकाया</th></tr></thead>
+              <tbody>
+                ${showRows.map(r => r.ok
+                  ? `<tr><td><span class="badge badge-success">✓</span></td><td class="text-left"><b>${escapeHtml(r.name)}</b></td><td>${escapeHtml(r.phone || '-')}</td><td>${escapeHtml(r.milkType)}</td><td>₹${fmtRs(r.rate)}</td><td>${fmtQty(r.defaultM)}/${fmtQty(r.defaultE)}</td><td>₹${fmtRs(r.openingBalance)}</td></tr>`
+                  : `<tr><td><span class="badge badge-danger">✗</span></td><td colspan="6" class="text-left" style="color:var(--danger);">${escapeHtml(r.err)}: ${escapeHtml(r.raw)}</td></tr>`
+                ).join('')}
+              </tbody>
+            </table>
+          `;
+        } else {
+          tbl.innerHTML = `
+            <table>
+              <thead><tr><th>स्थिति</th><th>तारीख</th><th class="text-left">ग्राहक नाम</th><th>सुबह</th><th>शाम</th><th>दर</th><th class="text-left">नोट</th></tr></thead>
+              <tbody>
+                ${showRows.map(r => r.ok
+                  ? `<tr><td><span class="badge badge-success">✓</span></td><td>${formatDateIN(r.iso)}</td><td class="text-left"><b>${escapeHtml(r.name)}</b></td><td>${fmtQty(r.m)}</td><td>${fmtQty(r.e)}</td><td>${r.r !== null ? '₹' + fmtRs(r.r) : 'डिफ़ॉ.'}</td><td class="text-left">${escapeHtml(r.note)}</td></tr>`
+                  : `<tr><td><span class="badge badge-danger">✗</span></td><td colspan="6" class="text-left" style="color:var(--danger);">${escapeHtml(r.err)}: ${escapeHtml(r.raw)}</td></tr>`
+                ).join('')}
+              </tbody>
+            </table>
+          `;
+        }
+        document.getElementById('csvConfirmBtn').disabled = okCount === 0;
+      }
+      window.previewCsvImport = previewCsvImport;
+
+      function confirmCsvImport() {
+        const valid = csvParsedRows.filter(r => r.ok);
+        if (valid.length === 0) return;
+
+        if (csvType === 'customers') {
+          const updateDup = document.getElementById('csvUpdateExistingCust').checked;
+          let added = 0, updated = 0, skipped = 0;
+          for (const r of valid) {
+            const idx = db.customers.findIndex(c => c.name.trim().toLowerCase() === r.name.toLowerCase());
+            if (idx !== -1) {
+              if (updateDup) {
+                db.customers[idx] = {
+                  ...db.customers[idx],
+                  phone: r.phone || db.customers[idx].phone,
+                  address: r.address || db.customers[idx].address,
+                  milkType: r.milkType,
+                  rate: r.rate,
+                  defaultM: r.defaultM,
+                  defaultE: r.defaultE,
+                  openingBalance: r.openingBalance
+                };
+                updated++;
+              } else skipped++;
+            } else {
+              const id = uid('c');
+              db.customers.push({
+                id, name: r.name, phone: r.phone, address: r.address,
+                milkType: r.milkType, rate: r.rate, defaultM: r.defaultM, defaultE: r.defaultE, openingBalance: r.openingBalance
+              });
+              db.entries[id] = {};
+              brSelectedIds.add(id);
+              added++;
+            }
+          }
+          saveDB();
+          clearCsvBox();
+          showToast(`ग्राहक इम्पोर्ट: ${added} जुड़े, ${updated} अपडेट, ${skipped} छोड़े`);
+        } else {
+          const autoCreate = document.getElementById('csvAutoCreateCust').checked;
+          const emptyOnly = document.getElementById('csvEntryEmptyOnly').checked;
+          let imported = 0, skipped = 0, newCusts = 0;
+
+          for (const r of valid) {
+            let cust = db.customers.find(c => c.name.trim().toLowerCase() === r.name.toLowerCase());
+            if (!cust) {
+              if (!autoCreate) { skipped++; continue; }
+              const id = uid('c');
+              const rate = r.r !== null ? r.r : num(db.settings.rates['भैंस'] || 65);
+              cust = { id, name: r.name, phone: '', address: '', milkType: 'भैंस', rate, defaultM: r.m || 1, defaultE: r.e || 0, openingBalance: 0 };
+              db.customers.push(cust);
+              db.entries[id] = {};
+              brSelectedIds.add(id);
+              newCusts++;
+            }
+            if (!db.entries[cust.id]) db.entries[cust.id] = {};
+            const ex = db.entries[cust.id][r.iso];
+            if (emptyOnly && ex && (num(ex.m) > 0 || num(ex.e) > 0)) { skipped++; continue; }
+            db.entries[cust.id][r.iso] = {
+              m: r.m, e: r.e,
+              r: r.r !== null ? r.r : num(cust.rate),
+              note: r.note
+            };
+            imported++;
+          }
+          saveDB();
+          clearCsvBox();
+          showToast(`एंट्री इम्पोर्ट: ${imported} सेव, ${newCusts} नए ग्राहक, ${skipped} छोड़े`);
+        }
+      }
+      window.confirmCsvImport = confirmCsvImport;
+
+      // ==================== VIEW 5: REPORTS ====================
+      function setReportTab(tab) {
+        reportTab = tab;
+        document.querySelectorAll('#view-reports .sub-tab').forEach(b => b.classList.toggle('active', b.dataset.reptab === tab));
+        renderReports();
+      }
+      window.setReportTab = setReportTab;
+
+      function getMonthlyReportData() {
+        const custRows = [];
+        let totM = 0, totE = 0, totQty = 0, totBill = 0, totPrev = 0, totPaid = 0, totDue = 0;
+        let cowL = 0, bufL = 0;
+
+        for (const c of db.customers) {
+          const s = calcCustomerMonth(c, selectedMonth);
+          custRows.push({ c, s });
+          totM += s.monthM; totE += s.monthE; totQty += s.monthQty;
+          totBill += s.monthBill; totPrev += s.prevDue; totPaid += s.monthPaid; totDue += s.closingDue;
+          if (c.milkType === 'गाय') cowL += s.monthQty;
+          if (c.milkType === 'भैंस') bufL += s.monthQty;
+        }
+
+        const dim = daysInMonth(selectedMonth);
+        const dayRows = [];
+        for (let d = 1; d <= dim; d++) {
+          const iso = selectedMonth + '-' + pad2(d);
+          let dm = 0, de = 0, drs = 0;
+          for (const c of db.customers) {
+            const en = db.entries[c.id] && db.entries[c.id][iso];
+            if (!en) continue;
+            const m = num(en.m), e = num(en.e), r = getRateForEntry(c, en);
+            dm += m; de += e; drs += (m + e) * r;
+          }
+          dayRows.push({ day: pad2(d), iso, m: round2(dm), e: round2(de), tot: round2(dm + de), rs: round2(drs) });
+        }
+
+        return {
+          custRows, dayRows,
+          totals: {
+            totM: round2(totM), totE: round2(totE), totQty: round2(totQty),
+            cowL: round2(cowL), bufL: round2(bufL), totBill: round2(totBill),
+            totPrev: round2(totPrev), totPaid: round2(totPaid), totDue: round2(totDue)
+          }
+        };
+      }
+
+      function renderReports() {
+        document.getElementById('repMonthLabel').textContent = formatMonthHI(selectedMonth);
+        const { custRows, dayRows, totals } = getMonthlyReportData();
+
+        document.getElementById('repKpis').innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">कुल दूध बिक्री</div>
+            <div class="kpi-value">${fmtQty(totals.totQty)} ली.</div>
+            <div class="kpi-sub">भैंस ${fmtQty(totals.bufL)} | गाय ${fmtQty(totals.cowL)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">माह का बिल</div>
+            <div class="kpi-value">₹${fmtRs(totals.totBill)}</div>
+            <div class="kpi-sub">पिछला बकाया ₹${fmtRs(totals.totPrev)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">प्राप्त भुगतान</div>
+            <div class="kpi-value paid">₹${fmtRs(totals.totPaid)}</div>
+            <div class="kpi-sub">इस माह में जमा</div>
+          </div>
+          <div class="kpi-card highlight">
+            <div class="kpi-label">कुल शेष बकाया</div>
+            <div class="kpi-value ${totals.totDue > 0 ? 'due' : 'paid'}">₹${fmtRs(totals.totDue)}</div>
+            <div class="kpi-sub">${custRows.length} खाते</div>
+          </div>
+        `;
+
+        const card = document.getElementById('reportTableCard');
+        if (reportTab === 'cust') {
+          card.innerHTML = `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>क्र.</th><th class="text-left">ग्राहक नाम</th><th>प्रकार</th>
+                    <th>सुबह</th><th>शाम</th><th>कुल ली.</th>
+                    <th class="text-right">माह बिल</th><th class="text-right">पिछला</th>
+                    <th class="text-right">जमा</th><th class="text-right">बाकी ₹</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${custRows.length === 0 ? `<tr><td colspan="10">कोई डेटा नहीं</td></tr>` : custRows.map(({ c, s }, i) => `
+                    <tr style="cursor:pointer;" onclick="switchView('detail','${escapeHtml(c.id)}')">
+                      <td>${i + 1}</td>
+                      <td class="text-left"><b>${escapeHtml(c.name)}</b></td>
+                      <td>${escapeHtml(c.milkType)}</td>
+                      <td>${fmtQty(s.monthM)}</td>
+                      <td>${fmtQty(s.monthE)}</td>
+                      <td><b>${fmtQty(s.monthQty)}</b></td>
+                      <td class="text-right">₹${fmtRs(s.monthBill)}</td>
+                      <td class="text-right">₹${fmtRs(s.prevDue)}</td>
+                      <td class="text-right" style="color:var(--success);">₹${fmtRs(s.monthPaid)}</td>
+                      <td class="text-right" style="font-weight:800; color:${s.closingDue > 0 ? 'var(--danger)' : 'var(--success)'};">₹${fmtRs(s.closingDue)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="3">कुल योग</td>
+                    <td>${fmtQty(totals.totM)}</td>
+                    <td>${fmtQty(totals.totE)}</td>
+                    <td>${fmtQty(totals.totQty)}</td>
+                    <td class="text-right">₹${fmtRs(totals.totBill)}</td>
+                    <td class="text-right">₹${fmtRs(totals.totPrev)}</td>
+                    <td class="text-right">₹${fmtRs(totals.totPaid)}</td>
+                    <td class="text-right">₹${fmtRs(totals.totDue)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>तारीख</th><th>सुबह (ली.)</th><th>शाम (ली.)</th><th>कुल (ली.)</th><th class="text-right">कुल राशि (₹)</th></tr>
+                </thead>
+                <tbody>
+                  ${dayRows.map(r => `
+                    <tr><td><b>${r.day}</b></td><td>${fmtQty(r.m)}</td><td>${fmtQty(r.e)}</td><td><b>${fmtQty(r.tot)}</b></td><td class="text-right"><b>₹${fmtRs(r.rs)}</b></td></tr>
+                  `).join('')}
+                </tbody>
+                <tfoot>
+                  <tr><td>कुल योग</td><td>${fmtQty(totals.totM)}</td><td>${fmtQty(totals.totE)}</td><td>${fmtQty(totals.totQty)} ली.</td><td class="text-right">₹${fmtRs(totals.totBill)}</td></tr>
+                </tfoot>
+              </table>
+            </div>
+          `;
+        }
+      }
+
+      // ==================== VIEW 6: SETTINGS ====================
+      function renderSettings() {
+        document.getElementById('setDairyName').value = db.settings.dairyName || '';
+        document.getElementById('setDairyPhone').value = db.settings.dairyPhone || '';
+        document.getElementById('setDairyAddr').value = db.settings.dairyAddr || '';
+        document.getElementById('setUpiId').value = db.settings.upiId || '';
+        document.getElementById('setBillNote').value = db.settings.billNote || '';
+        document.getElementById('rateBuffalo').value = num(db.settings.rates['भैंस']);
+        document.getElementById('rateCow').value = num(db.settings.rates['गाय']);
+        document.getElementById('rateMixed').value = num(db.settings.rates['मिश्रित']);
+        applyTheme(db.settings.theme);
+
+        let entryCount = 0;
+        for (const c of Object.values(db.entries)) entryCount += Object.keys(c).length;
+        document.getElementById('storageStats').textContent =
+          `मौजूदा डेटा: ${db.customers.length} ग्राहक • ${entryCount} दिन की एंट्री • ${db.payments.length} भुगतान रिकॉर्ड`;
+      }
+
+      function saveProfile(e) {
+        e.preventDefault();
+        db.settings.dairyName = document.getElementById('setDairyName').value.trim() || 'दूध बुक';
+        db.settings.dairyPhone = document.getElementById('setDairyPhone').value.trim();
+        db.settings.dairyAddr = document.getElementById('setDairyAddr').value.trim();
+        db.settings.upiId = document.getElementById('setUpiId').value.trim();
+        db.settings.billNote = document.getElementById('setBillNote').value.trim();
+        saveDB();
+        updateHeader();
+        showToast('डेयरी प्रोफ़ाइल सेव हो गई');
+      }
+      window.saveProfile = saveProfile;
+
+      function saveRates(updateExisting) {
+        const rb = Math.max(0, num(document.getElementById('rateBuffalo').value));
+        const rc = Math.max(0, num(document.getElementById('rateCow').value));
+        const rm = Math.max(0, num(document.getElementById('rateMixed').value));
+        if (updateExisting) {
+          if (!confirm('क्या सभी मौजूदा ग्राहकों की डिफ़ॉल्ट दर भी नई दरों पर अपडेट करें? (पिछली एंट्रीज़ की दर नहीं बदलेगी)')) return;
+        }
+        db.settings.rates = { 'भैंस': rb, 'गाय': rc, 'मिश्रित': rm };
+        if (updateExisting) {
+          for (const c of db.customers) c.rate = num(db.settings.rates[c.milkType] || c.rate);
+        }
+        saveDB();
+        showToast(updateExisting ? 'दरें व सभी ग्राहक अपडेट हो गए' : 'डिफ़ॉल्ट दरें सेव हो गईं');
+      }
+      window.saveRates = saveRates;
+
+      // Modal Helpers
+      function openModal(id) { document.getElementById(id).classList.add('open'); }
+      function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+      window.closeModal = closeModal;
+
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
+      });
+
+      // Add/Edit Customer Modal
+      function onMilkTypeSelect() {
+        if (!document.getElementById('cmId').value) {
+          const mt = document.getElementById('cmMilkType').value;
+          document.getElementById('cmRate').value = num(db.settings.rates[mt] || 60);
+        }
+      }
+      window.onMilkTypeSelect = onMilkTypeSelect;
+
+      function openCustomerModal(custId) {
+        const title = document.getElementById('custModalTitle');
+        if (custId) {
+          const c = db.customers.find(x => x.id === custId);
+          if (!c) return;
+          title.textContent = 'ग्राहक विवरण संपादित करें';
+          document.getElementById('cmId').value = c.id;
+          document.getElementById('cmName').value = c.name || '';
+          document.getElementById('cmPhone').value = c.phone || '';
+          document.getElementById('cmMilkType').value = c.milkType || 'भैंस';
+          document.getElementById('cmRate').value = num(c.rate);
+          document.getElementById('cmDefaultM').value = num(c.defaultM);
+          document.getElementById('cmDefaultE').value = num(c.defaultE);
+          document.getElementById('cmOpeningBal').value = num(c.openingBalance);
+          document.getElementById('cmAddress').value = c.address || '';
+        } else {
+          title.textContent = 'नया ग्राहक जोड़ें';
+          document.getElementById('cmId').value = '';
+          document.getElementById('customerForm').reset();
+          document.getElementById('cmMilkType').value = 'भैंस';
+          document.getElementById('cmRate').value = num(db.settings.rates['भैंस'] || 65);
+          document.getElementById('cmDefaultM').value = 1;
+          document.getElementById('cmDefaultE').value = 0;
+          document.getElementById('cmOpeningBal').value = 0;
+        }
+        openModal('customerModal');
+      }
+      window.openCustomerModal = openCustomerModal;
+
+      function saveCustomer(e) {
+        e.preventDefault();
+        const id = document.getElementById('cmId').value;
+        const payload = {
+          name: document.getElementById('cmName').value.trim(),
+          phone: document.getElementById('cmPhone').value.trim(),
+          milkType: document.getElementById('cmMilkType').value,
+          rate: Math.max(0, num(document.getElementById('cmRate').value)),
+          defaultM: Math.max(0, num(document.getElementById('cmDefaultM').value)),
+          defaultE: Math.max(0, num(document.getElementById('cmDefaultE').value)),
+          openingBalance: num(document.getElementById('cmOpeningBal').value),
+          address: document.getElementById('cmAddress').value.trim()
+        };
+        if (!payload.name) return;
+
+        if (id) {
+          const idx = db.customers.findIndex(x => x.id === id);
+          if (idx !== -1) db.customers[idx] = { ...db.customers[idx], ...payload };
+          showToast('ग्राहक अपडेट हो गया');
+        } else {
+          const newId = uid('c');
+          db.customers.push({ id: newId, ...payload });
+          db.entries[newId] = {};
+          brSelectedIds.add(newId);
+          showToast('नया ग्राहक जोड़ दिया गया');
+        }
+        saveDB();
+        closeModal('customerModal');
+        if (document.getElementById('view-detail').classList.contains('active')) renderDetail();
+        else if (document.getElementById('view-daily').classList.contains('active')) renderDailyBulk();
+        else if (document.getElementById('view-bulk').classList.contains('active')) renderBulkView();
+        else renderDashboard();
+      }
+      window.saveCustomer = saveCustomer;
+
+      function deleteCustomer(custId) {
+        const c = db.customers.find(x => x.id === custId);
+        if (!c) return;
+        if (!confirm(`क्या "${c.name}" और उनके सारे दूध व भुगतान रिकॉर्ड हटाना चाहते हैं?`)) return;
+        db.customers = db.customers.filter(x => x.id !== custId);
+        delete db.entries[custId];
+        brSelectedIds.delete(custId);
+        db.payments = db.payments.filter(p => p.customerId !== custId);
+        saveDB();
+        showToast('ग्राहक हटा दिया गया');
+        switchView('dashboard');
+      }
+
+      // Single Day Entry Modal
+      function openDayEntryModal(iso) {
+        const cust = db.customers.find(x => x.id === currentCustomerId);
+        if (!cust) return;
+        const en = (db.entries[cust.id] && db.entries[cust.id][iso]) || { m: 0, e: 0, r: num(cust.rate), note: '' };
+        document.getElementById('deDate').value = iso;
+        document.getElementById('deModalTitle').textContent = `${cust.name} — ${formatDateIN(iso)}`;
+        document.getElementById('deMorning').value = num(en.m);
+        document.getElementById('deEvening').value = num(en.e);
+        document.getElementById('deRate').value = getRateForEntry(cust, en);
+        document.getElementById('deNote').value = en.note || '';
+        openModal('dayEntryModal');
+      }
+      window.openDayEntryModal = openDayEntryModal;
+
+      function setDeVal(id, v) { document.getElementById(id).value = v; }
+      window.setDeVal = setDeVal;
+
+      function saveDayEntry(e) {
+        e.preventDefault();
+        const iso = document.getElementById('deDate').value;
+        if (!currentCustomerId || !iso) return;
+        if (!db.entries[currentCustomerId]) db.entries[currentCustomerId] = {};
+        db.entries[currentCustomerId][iso] = {
+          m: Math.max(0, round2(document.getElementById('deMorning').value)),
+          e: Math.max(0, round2(document.getElementById('deEvening').value)),
+          r: Math.max(0, num(document.getElementById('deRate').value)),
+          note: document.getElementById('deNote').value.trim()
+        };
+        saveDB();
+        closeModal('dayEntryModal');
+        renderDetail();
+        showToast(`${formatDateIN(iso)} की एंट्री सेव हो गई`);
+      }
+      window.saveDayEntry = saveDayEntry;
+
+      // Payment Modal
+      function openPaymentModal(custId) {
+        const cust = db.customers.find(x => x.id === custId);
+        if (!cust) return;
+        const s = calcCustomerMonth(cust, selectedMonth);
+        document.getElementById('pmCustId').value = custId;
+        document.getElementById('payModalTitle').textContent = `भुगतान जमा — ${cust.name}`;
+        document.getElementById('pmDueInfo').textContent = `वर्तमान शुद्ध बकाया (${formatMonthHI(selectedMonth)}): ₹${fmtRs(s.closingDue)}`;
+        document.getElementById('pmAmount').value = s.closingDue > 0 ? Math.round(s.closingDue) : '';
+        document.getElementById('pmDate').value = todayISO();
+        document.getElementById('pmMode').value = 'नकद';
+        document.getElementById('pmNote').value = '';
+        openModal('paymentModal');
+      }
+      window.openPaymentModal = openPaymentModal;
+
+      function savePayment(e) {
+        e.preventDefault();
+        const custId = document.getElementById('pmCustId').value;
+        const amt = round2(document.getElementById('pmAmount').value);
+        const dt = document.getElementById('pmDate').value;
+        if (!custId || amt <= 0 || !dt) return;
+        db.payments.push({
+          id: uid('p'),
+          customerId: custId,
+          date: dt,
+          amount: amt,
+          mode: document.getElementById('pmMode').value,
+          note: document.getElementById('pmNote').value.trim()
+        });
+        saveDB();
+        closeModal('paymentModal');
+        showToast(`₹${fmtRs(amt)} भुगतान दर्ज हो गया`);
+        if (document.getElementById('view-detail').classList.contains('active')) renderDetail();
+        else renderDashboard();
+      }
+      window.savePayment = savePayment;
+
+      function deletePayment(payId) {
+        if (!confirm('क्या यह भुगतान रिकॉर्ड हटाना चाहते हैं?')) return;
+        db.payments = db.payments.filter(p => p.id !== payId);
+        saveDB();
+        renderDetail();
+        showToast('भुगतान रिकॉर्ड हटाया गया');
+      }
+      window.deletePayment = deletePayment;
+
+      // WhatsApp Share
+      function shareWhatsApp(custId) {
+        const cust = db.customers.find(x => x.id === custId);
+        if (!cust) return;
+        const s = calcCustomerMonth(cust, selectedMonth);
+        const dairy = db.settings.dairyName || 'दूध बुक';
+        const lines = [
+          `*${dairy} — मासिक दूध बिल*`,
+          `माह: ${formatMonthHI(selectedMonth)}`,
+          `ग्राहक: ${cust.name}`,
+          `दूध प्रकार: ${cust.milkType} (₹${fmtRs(cust.rate)}/ली.)`,
+          `--------------------`,
+          `सुबह दूध: ${fmtQty(s.monthM)} ली.`,
+          `शाम दूध: ${fmtQty(s.monthE)} ली.`,
+          `कुल दूध: ${fmtQty(s.monthQty)} ली.`,
+          `इस माह का बिल: ₹${fmtRs(s.monthBill)}`,
+          `पिछला बकाया: ₹${fmtRs(s.prevDue)}`,
+          `इस माह जमा: ₹${fmtRs(s.monthPaid)}`,
+          `--------------------`,
+          `*कुल देय राशि: ₹${fmtRs(s.closingDue)}*`
+        ];
+        if (db.settings.upiId) lines.push(`UPI भुगतान: ${db.settings.upiId}`);
+        if (db.settings.billNote) lines.push(db.settings.billNote);
+        if (db.settings.dairyPhone) lines.push(`संपर्क: ${db.settings.dairyPhone}`);
+
+        const text = lines.join('\n');
+        const waPhone = cleanPhone(cust.phone);
+        const url = waPhone
+          ? `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`
+          : `https://wa.me/?text=${encodeURIComponent(text)}`;
+        window.open(url, '_blank', 'noopener');
+      }
+      window.shareWhatsApp = shareWhatsApp;
+
+      function copyMonthlySummary() {
+        const { custRows, totals } = getMonthlyReportData();
+        const dairy = db.settings.dairyName || 'दूध बुक';
+        const lines = [
+          `*${dairy} — मासिक सारांश (${formatMonthHI(selectedMonth)})*`,
+          `कुल दूध: ${fmtQty(totals.totQty)} ली. (भैंस ${fmtQty(totals.bufL)}, गाय ${fmtQty(totals.cowL)})`,
+          `माह बिल: ₹${fmtRs(totals.totBill)} | जमा: ₹${fmtRs(totals.totPaid)} | शेष बकाया: ₹${fmtRs(totals.totDue)}`,
+          `--------------------`
+        ];
+        custRows.forEach(({ c, s }, i) => {
+          lines.push(`${i + 1}. ${c.name}: ${fmtQty(s.monthQty)} ली. | बाकी ₹${fmtRs(s.closingDue)}`);
+        });
+        const text = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('मासिक सारांश कॉपी हो गया'));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); ta.remove();
+          showToast('मासिक सारांश कॉपी हो गया');
+        }
+      }
+      window.copyMonthlySummary = copyMonthlySummary;
+
+      // A4 Print / PDF (Clean, Zero Copyright Watermarks)
+      function printCustomerBill(custId) {
+        const cust = db.customers.find(x => x.id === custId);
+        if (!cust) return;
+        const s = calcCustomerMonth(cust, selectedMonth);
+        const dim = daysInMonth(selectedMonth);
+        const custEntries = db.entries[cust.id] || {};
+
+        let tbody = '';
+        for (let d = 1; d <= dim; d++) {
+          const iso = selectedMonth + '-' + pad2(d);
+          const en = custEntries[iso] || { m: 0, e: 0, r: cust.rate, note: '' };
+          const mv = num(en.m), ev = num(en.e), tot = mv + ev;
+          const r = getRateForEntry(cust, en);
+          const amt = round2(tot * r);
+          tbody += `
+            <tr>
+              <td>${pad2(d)}</td>
+              <td>${DAYS_SHORT_HI[dayOfWeek(iso)]}</td>
+              <td>${mv > 0 ? fmtQty(mv) : '-'}</td>
+              <td>${ev > 0 ? fmtQty(ev) : '-'}</td>
+              <td><b>${tot > 0 ? fmtQty(tot) : '-'}</b></td>
+              <td>₹${fmtRs(r)}</td>
+              <td class="right">${amt > 0 ? '₹' + fmtRs(amt) : '-'}</td>
+              <td class="left">${escapeHtml(en.note || '')}</td>
+            </tr>
+          `;
+        }
+
+        const payRows = s.monthPayments.map(p =>
+          `<tr><td>${formatDateIN(p.date)}</td><td>${escapeHtml(p.mode || 'नकद')}</td><td class="left">${escapeHtml(p.note || '')}</td><td class="right">₹${fmtRs(p.amount)}</td></tr>`
+        ).join('');
+
+        document.getElementById('printArea').innerHTML = `
+          <div class="print-head">
+            <div>
+              <h1>${escapeHtml(db.settings.dairyName || 'दूध बुक')}</h1>
+              <div style="font-size:10pt; color:#334155;">
+                ${escapeHtml(db.settings.dairyAddr || '')}
+                ${db.settings.dairyPhone ? ' • मोबाइल: ' + escapeHtml(db.settings.dairyPhone) : ''}
+              </div>
+            </div>
+            <div style="text-align:right; font-size:10pt;">
+              <div><b>मासिक दूध बिल</b></div>
+              <div>माह: <b>${formatMonthHI(selectedMonth)}</b></div>
+              <div>प्रिंट दिनांक: ${formatDateIN(todayISO())}</div>
+            </div>
+          </div>
+
+          <div class="print-meta-box">
+            <div><div><b>ग्राहक:</b> ${escapeHtml(cust.name)}</div><div><b>पता:</b> ${escapeHtml(cust.address || '-')}</div></div>
+            <div style="text-align:right;"><div><b>मोबाइल:</b> ${escapeHtml(cust.phone || '-')}</div><div><b>दूध प्रकार:</b> ${escapeHtml(cust.milkType)} (₹${fmtRs(cust.rate)}/ली.)</div></div>
+          </div>
+
+          <table class="print-table">
+            <thead>
+              <tr><th>तारीख</th><th>वार</th><th>सुबह (ली.)</th><th>शाम (ली.)</th><th>कुल (ली.)</th><th>दर</th><th class="right">राशि (₹)</th><th class="left">नोट</th></tr>
+            </thead>
+            <tbody>${tbody}</tbody>
+            <tfoot>
+              <tr><td colspan="2">कुल योग</td><td>${fmtQty(s.monthM)}</td><td>${fmtQty(s.monthE)}</td><td>${fmtQty(s.monthQty)} ली.</td><td>-</td><td class="right">₹${fmtRs(s.monthBill)}</td><td></td></tr>
+            </tfoot>
+          </table>
+
+          <div class="print-summary-grid">
+            <div class="print-sum-card"><div class="lbl">पिछला बकाया</div><div class="val">₹${fmtRs(s.prevDue)}</div></div>
+            <div class="print-sum-card"><div class="lbl">इस माह का बिल</div><div class="val">₹${fmtRs(s.monthBill)}</div></div>
+            <div class="print-sum-card"><div class="lbl">इस माह जमा</div><div class="val">₹${fmtRs(s.monthPaid)}</div></div>
+            <div class="print-sum-card" style="background:#FFF3E6;"><div class="lbl">कुल देय राशि</div><div class="val" style="color:#B91C1C;">₹${fmtRs(s.closingDue)}</div></div>
+          </div>
+
+          ${payRows ? `
+            <div style="font-size:10pt; font-weight:700; margin:8px 0 4px;">इस माह के भुगतान का विवरण:</div>
+            <table class="print-table">
+              <thead><tr><th>तारीख</th><th>माध्यम</th><th class="left">नोट</th><th class="right">राशि (₹)</th></tr></thead>
+              <tbody>${payRows}</tbody>
+            </table>
+          ` : ''}
+
+          <div class="print-note">
+            ${db.settings.upiId ? `<b>UPI भुगतान:</b> ${escapeHtml(db.settings.upiId)} &nbsp;|&nbsp; ` : ''}
+            ${escapeHtml(db.settings.billNote || '')}
+          </div>
+          <div class="print-sign">
+            <div>हस्ताक्षर (ग्राहक)</div>
+            <div>हस्ताक्षर (${escapeHtml(db.settings.dairyName || 'विक्रेता')})</div>
+          </div>
+        `;
+        window.print();
+      }
+
+      function printMonthlyReport() {
+        const { custRows, totals } = getMonthlyReportData();
+        document.getElementById('printArea').innerHTML = `
+          <div class="print-head">
+            <div>
+              <h1>${escapeHtml(db.settings.dairyName || 'दूध बुक')}</h1>
+              <div style="font-size:10pt; color:#334155;">
+                ${escapeHtml(db.settings.dairyAddr || '')}
+                ${db.settings.dairyPhone ? ' • मोबाइल: ' + escapeHtml(db.settings.dairyPhone) : ''}
+              </div>
+            </div>
+            <div style="text-align:right; font-size:10pt;">
+              <div><b>मासिक ग्राहक सारांश रिपोर्ट</b></div>
+              <div>माह: <b>${formatMonthHI(selectedMonth)}</b></div>
+              <div>दिनांक: ${formatDateIN(todayISO())}</div>
+            </div>
+          </div>
+
+          <div class="print-summary-grid">
+            <div class="print-sum-card"><div class="lbl">कुल दूध</div><div class="val">${fmtQty(totals.totQty)} ली.</div></div>
+            <div class="print-sum-card"><div class="lbl">माह बिल</div><div class="val">₹${fmtRs(totals.totBill)}</div></div>
+            <div class="print-sum-card"><div class="lbl">प्राप्त भुगतान</div><div class="val">₹${fmtRs(totals.totPaid)}</div></div>
+            <div class="print-sum-card"><div class="lbl">कुल शेष बकाया</div><div class="val" style="color:#B91C1C;">₹${fmtRs(totals.totDue)}</div></div>
+          </div>
+
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th>क्र.</th><th class="left">ग्राहक नाम</th><th>मोबाइल</th><th>प्रकार</th>
+                <th>सुबह</th><th>शाम</th><th>कुल ली.</th>
+                <th class="right">माह बिल</th><th class="right">पिछला</th><th class="right">जमा</th><th class="right">बाकी ₹</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${custRows.map(({ c, s }, i) => `
+                <tr>
+                  <td>${i + 1}</td><td class="left"><b>${escapeHtml(c.name)}</b></td><td>${escapeHtml(c.phone || '-')}</td><td>${escapeHtml(c.milkType)}</td>
+                  <td>${fmtQty(s.monthM)}</td><td>${fmtQty(s.monthE)}</td><td><b>${fmtQty(s.monthQty)}</b></td>
+                  <td class="right">₹${fmtRs(s.monthBill)}</td><td class="right">₹${fmtRs(s.prevDue)}</td>
+                  <td class="right">₹${fmtRs(s.monthPaid)}</td><td class="right"><b>₹${fmtRs(s.closingDue)}</b></td>
+                </tr>
+              `).join('')}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4">कुल योग</td>
+                <td>${fmtQty(totals.totM)}</td><td>${fmtQty(totals.totE)}</td><td>${fmtQty(totals.totQty)}</td>
+                <td class="right">₹${fmtRs(totals.totBill)}</td><td class="right">₹${fmtRs(totals.totPrev)}</td>
+                <td class="right">₹${fmtRs(totals.totPaid)}</td><td class="right">₹${fmtRs(totals.totDue)}</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="print-sign">
+            <div>कुल ग्राहक: ${custRows.length}</div>
+            <div>हस्ताक्षर (${escapeHtml(db.settings.dairyName || 'संचालक')})</div>
+          </div>
+        `;
+        window.print();
+      }
+      window.printMonthlyReport = printMonthlyReport;
+
+      // CSV Exports (UTF-8 BOM for Microsoft Excel 2010+)
+      function csvCell(val) {
+        const s = String(val == null ? '' : val);
+        if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      function triggerDownload(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportSummaryCSV() {
+        const { custRows, totals } = getMonthlyReportData();
+        const header = ['क्र.', 'ग्राहक नाम', 'मोबाइल', 'पता', 'दूध प्रकार', 'दर (₹/ली.)', 'सुबह (ली.)', 'शाम (ली.)', 'कुल (ली.)', 'माह बिल (₹)', 'पिछला बकाया (₹)', 'इस माह जमा (₹)', 'शेष बकाया (₹)'];
+        const lines = [header.map(csvCell).join(',')];
+        custRows.forEach(({ c, s }, i) => {
+          lines.push([
+            i + 1, c.name, c.phone || '', c.address || '', c.milkType, c.rate,
+            s.monthM, s.monthE, s.monthQty, s.monthBill, s.prevDue, s.monthPaid, s.closingDue
+          ].map(csvCell).join(','));
+        });
+        lines.push(['', 'कुल योग', '', '', '', '', totals.totM, totals.totE, totals.totQty, totals.totBill, totals.totPrev, totals.totPaid, totals.totDue].map(csvCell).join(','));
+        triggerDownload(`doodh-book-summary-${selectedMonth}.csv`, '\uFEFF' + lines.join('\r\n'), 'text/csv;charset=utf-8;');
+        showToast('Excel सारांश CSV डाउनलोड हो गई');
+      }
+      window.exportSummaryCSV = exportSummaryCSV;
+
+      function exportDetailedCSV() {
+        const dim = daysInMonth(selectedMonth);
+        const header = ['तारीख', 'ग्राहक नाम', 'दूध प्रकार', 'सुबह (ली.)', 'शाम (ली.)', 'कुल (ली.)', 'दर (₹/ली.)', 'राशि (₹)', 'नोट'];
+        const lines = [header.map(csvCell).join(',')];
+        for (const c of db.customers) {
+          const ce = db.entries[c.id] || {};
+          for (let d = 1; d <= dim; d++) {
+            const iso = selectedMonth + '-' + pad2(d);
+            const en = ce[iso];
+            if (!en || (num(en.m) === 0 && num(en.e) === 0 && !en.note)) continue;
+            const mv = num(en.m), ev = num(en.e), tot = round2(mv + ev);
+            const r = getRateForEntry(c, en);
+            lines.push([iso, c.name, c.milkType, mv, ev, tot, r, round2(tot * r), en.note || ''].map(csvCell).join(','));
+          }
+        }
+        triggerDownload(`doodh-book-daily-${selectedMonth}.csv`, '\uFEFF' + lines.join('\r\n'), 'text/csv;charset=utf-8;');
+        showToast('Excel डेली CSV डाउनलोड हो गई');
+      }
+      window.exportDetailedCSV = exportDetailedCSV;
+
+      // JSON Backup / Restore
+      function downloadBackupJSON() {
+        const payload = { app: 'doodh-book', version: 2, exportedAt: new Date().toISOString(), data: db };
+        triggerDownload(`doodh-book-backup-${todayISO()}.json`, JSON.stringify(payload, null, 2), 'application/json');
+        showToast('JSON बैकअप डाउनलोड हो गया');
+      }
+      window.downloadBackupJSON = downloadBackupJSON;
+
+      function restoreBackupJSON(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            const next = parsed.data && parsed.data.customers ? parsed.data : parsed;
+            if (!Array.isArray(next.customers) || typeof next.entries !== 'object') throw new Error('Invalid format');
+            if (!confirm(`इस बैकअप में ${next.customers.length} ग्राहक और ${(next.payments || []).length} भुगतान हैं। क्या मौजूदा डेटा बदलकर यह बैकअप रीस्टोर करें?`)) return;
+            const base = defaultState();
+            db = {
+              settings: {
+                ...base.settings,
+                ...(next.settings || {}),
+                rates: { ...base.settings.rates, ...((next.settings && next.settings.rates) || {}) }
+              },
+              customers: next.customers,
+              entries: next.entries || {},
+              payments: Array.isArray(next.payments) ? next.payments : [],
+              hasDemo: !!next.hasDemo,
+              demoCleared: true
+            };
+            brSelectedIds = new Set(db.customers.map(c => c.id));
+            gridDirty = {};
+            saveDB();
+            applyTheme(db.settings.theme);
+            updateHeader();
+            renderSettings();
+            showToast('बैकअप सफलतापूर्वक रीस्टोर हो गया!');
+          } catch (err) {
+            alert('यह सही दूध बुक JSON बैकअप फ़ाइल नहीं है।');
+          } finally {
+            event.target.value = '';
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+      window.restoreBackupJSON = restoreBackupJSON;
+
+      // Demo & Reset
+      function clearDemoData() {
+        if (!confirm('क्या सभी उदाहरण (Demo) ग्राहक और उनकी एंट्री हटाएं?')) return;
+        const demoIds = new Set(db.customers.filter(c => c.isDemo).map(c => c.id));
+        db.customers = db.customers.filter(c => !c.isDemo);
+        for (const id of demoIds) { delete db.entries[id]; brSelectedIds.delete(id); }
+        db.payments = db.payments.filter(p => !p.isDemo && !demoIds.has(p.customerId));
+        db.hasDemo = false;
+        db.demoCleared = true;
+        saveDB();
+        renderDashboard();
+        showToast('उदाहरण डेटा हटा दिया गया');
+      }
+      window.clearDemoData = clearDemoData;
+
+      function loadDemoData(fromSettings) {
+        if (db.hasDemo && fromSettings) { showToast('उदाहरण डेटा पहले से मौजूद है'); return; }
+        seedDemo(db);
+        db.customers.forEach(c => brSelectedIds.add(c.id));
+        saveDB();
+        renderSettings();
+        showToast('उदाहरण डेटा जोड़ दिया गया');
+      }
+      window.loadDemoData = loadDemoData;
+
+      function resetAllData() {
+        if (!confirm('सावधान! सभी ग्राहक, डेली एंट्री और भुगतान हमेशा के लिए हट जाएंगे। क्या पहले JSON बैकअप ले लिया है?')) return;
+        if (!confirm('अंतिम पुष्टि: क्या सच में पूरा डेटा साफ़ कर दें?')) return;
+        const keepTheme = db.settings.theme;
+        db = defaultState();
+        db.settings.theme = keepTheme;
+        db.demoCleared = true;
+        brSelectedIds.clear();
+        gridDirty = {};
+        bpDraft = {};
+        saveDB();
+        updateHeader();
+        renderSettings();
+        showToast('सारा डेटा साफ़ कर दिया गया');
+      }
+      window.resetAllData = resetAllData;
+
+      // PWA Install Prompt
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const banner = document.getElementById('installBanner');
+        if (banner) banner.style.display = 'block';
+      });
+      document.getElementById('installAppBtn').addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        document.getElementById('installBanner').style.display = 'none';
+      });
+      document.getElementById('quickAddBtn').addEventListener('click', () => openCustomerModal());
+
+      // Service Worker Registration
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      // Initialize App
+      applyTheme(db.settings.theme);
+      updateHeader();
+      updateOnlineStatus();
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>

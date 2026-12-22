@@ -1,0 +1,38 @@
+{
+  "name": "दूध बुक (Doodh Book)",
+  "short_name": "दूध बुक",
+  "description": "ऑफ़लाइन काम करने वाली हिंदी दूध खाता बुक — सुबह/शाम डेली एंट्री, बल्क एंट्री (तारीख-रेंज, एक्सेल ग्रिड, बल्क भुगतान व CSV इम्पोर्ट), मासिक 1-31 कार्ड, WhatsApp बिल व A4 प्रिंट।",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "hi",
+  "background_color": "#0F2B5B",
+  "theme_color": "#0F2B5B",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
