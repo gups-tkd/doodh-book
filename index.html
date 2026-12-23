@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>दूध बुक (Doodh Book) — हिंदी दूध खाता व बल्क एंट्री ऐप</title>
+  <title>दूध बुक (Doodh Book) — दूध खाता, बल्क एंट्री व PDF बिल ऐप</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0F2B5B" id="metaThemeColor">
   <meta name="mobile-web-app-capable" content="yes">
@@ -1079,7 +1079,152 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Print Area (Clean A4 Print / PDF — Zero Copyright Watermarks) */
+    
+    /* Contact Picker Strip inside Customer Modal */
+    .entry-mode-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .entry-mode-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1.5px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      text-align: center;
+    }
+    .entry-mode-btn.accent {
+      background: var(--accent);
+      border-color: var(--accent-dark);
+      color: var(--accent-text);
+    }
+    .entry-mode-btn:active { transform: scale(0.97); }
+    .dup-warn-box {
+      display: none;
+      background: #FFF6E6;
+      border: 1.5px solid #F59E0B;
+      color: #7C2D12;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .phone-choice-box {
+      display: none;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--primary);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+    .phone-choice-list {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .vcf-list {
+      max-height: 290px;
+      overflow-y: auto;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      padding: 4px 8px;
+      margin-top: 8px;
+    }
+    .vcf-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 4px;
+      border-bottom: 1px dashed var(--border);
+      cursor: pointer;
+    }
+    .vcf-item:last-child { border-bottom: none; }
+    .vcf-item:hover { background: var(--primary-soft); border-radius: 7px; }
+    .vcf-item-name { font-weight: 800; font-size: 14px; color: var(--text); }
+    .vcf-item-phone { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+
+    /* Bill / PDF Modal */
+    .modal.modal-lg { max-width: 660px; }
+    .bill-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    @media (min-width: 520px) {
+      .bill-kpi-row { grid-template-columns: repeat(4, 1fr); }
+    }
+    .bill-kpi-mini {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 8px;
+      text-align: center;
+    }
+    .bill-kpi-mini.due-box {
+      background: #FFF3E6;
+      border-color: var(--accent);
+    }
+    .bill-kpi-mini .lbl { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+    .bill-kpi-mini .val { font-size: 15.5px; font-weight: 800; color: var(--primary); margin-top: 2px; }
+    .bill-kpi-mini.due-box .val { color: var(--danger); }
+    .bill-kpi-mini.due-box.clear .val { color: var(--success); }
+    .bill-action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .bill-preview-scroll {
+      max-height: 250px;
+      overflow-y: auto;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      margin-top: 8px;
+    }
+    .bill-preview-scroll table { font-size: 12px; }
+    .bill-preview-scroll thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: 6px 4px;
+    }
+    .bill-preview-scroll tbody td { padding: 5px 4px; }
+    .pdf-progress {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-top: 10px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .pdf-progress.show { display: flex; }
+    .btn-pdf { background: #B91C1C; color: #FFFFFF; }
+    .print-page-break { page-break-after: always; break-after: page; }
+    .print-page-break:last-child { page-break-after: auto; break-after: auto; }
+    .print-table-sm { font-size: 8.6pt; }
+    .print-table-sm th, .print-table-sm td { padding: 2.8px 4px; }
+
+    /* Print Area (Clean A4 Print / PDF) */
     #printArea { display: none; }
 
     @media print {
@@ -1253,8 +1398,8 @@
 
       <div class="detail-actions">
         <button class="btn btn-success btn-sm" type="button" id="detailAddPayBtn">+ भुगतान जमा</button>
-        <button class="btn btn-wa btn-sm" type="button" id="detailWaBtn">WhatsApp बिल</button>
-        <button class="btn btn-primary btn-sm" type="button" id="detailPrintBtn">A4 बिल / PDF</button>
+        <button class="btn btn-pdf btn-sm" type="button" id="detailPdfBtn">बिल / PDF भेजें</button>
+        <button class="btn btn-wa btn-sm" type="button" id="detailWaBtn">WhatsApp टेक्स्ट</button>
         <button class="btn btn-accent btn-sm" type="button" id="detailAutoFillBtn">पूरा माह भरें</button>
       </div>
 
@@ -1525,6 +1670,7 @@
           </div>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button type="button" class="btn btn-accent btn-sm" onclick="bulkPickContacts()">📒 कांटेक्ट बुक से कई ग्राहक जोड़ें</button>
             <button type="button" class="btn btn-success btn-sm" onclick="downloadCsvTemplate('customers')">ग्राहक CSV टेम्पलेट</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="downloadCsvTemplate('entries')">एंट्री CSV टेम्पलेट</button>
           </div>
@@ -1584,7 +1730,8 @@
 
       <div class="card" style="padding:10px 12px;">
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button class="btn btn-primary btn-sm" type="button" onclick="printMonthlyReport()">A4 रिपोर्ट प्रिंट / PDF</button>
+          <button class="btn btn-pdf btn-sm" type="button" onclick="openAllBillsPdfModal()">सभी ग्राहक PDF बिल पैक</button>
+          <button class="btn btn-primary btn-sm" type="button" onclick="printMonthlyReport()">A4 सारांश प्रिंट / PDF</button>
           <button class="btn btn-success btn-sm" type="button" onclick="exportSummaryCSV()">Excel सारांश CSV</button>
           <button class="btn btn-accent btn-sm" type="button" onclick="exportDetailedCSV()">Excel डेली CSV</button>
           <button class="btn btn-wa btn-sm" type="button" onclick="copyMonthlySummary()">WhatsApp सारांश कॉपी</button>
@@ -1767,16 +1914,25 @@
         <h3 id="custModalTitle">नया ग्राहक जोड़ें</h3>
         <button class="modal-close" type="button" onclick="closeModal('customerModal')">×</button>
       </div>
+      <div class="entry-mode-strip" id="cmEntryModeStrip">
+        <button type="button" class="entry-mode-btn accent" onclick="pickContactForCustomerForm()">📒 कांटेक्ट बुक से चुनें</button>
+        <button type="button" class="entry-mode-btn" onclick="focusManualCustomerForm()">✍️ मैन्युअल भरें</button>
+      </div>
+      <div class="phone-choice-box" id="cmPhoneChoices">
+        <div style="font-size:12px; font-weight:800; color:var(--primary);">इस संपर्क में एक से अधिक मोबाइल नंबर हैं — एक चुनें:</div>
+        <div class="phone-choice-list" id="cmPhoneChoiceList"></div>
+      </div>
+      <div class="dup-warn-box" id="cmDupWarn"></div>
       <form id="customerForm" onsubmit="saveCustomer(event)">
         <input type="hidden" id="cmId">
         <div class="form-grid cols-2">
           <div class="form-group">
             <label for="cmName">ग्राहक का नाम *</label>
-            <input type="text" id="cmName" placeholder="जैसे: रमेश कुमार शर्मा" required>
+            <input type="text" id="cmName" placeholder="जैसे: रमेश कुमार शर्मा" required oninput="checkCustomerDuplicate()">
           </div>
           <div class="form-group">
             <label for="cmPhone">मोबाइल नंबर (WhatsApp)</label>
-            <input type="tel" id="cmPhone" placeholder="10 अंकों का नंबर" maxlength="15">
+            <input type="tel" id="cmPhone" placeholder="10 अंकों का नंबर" maxlength="15" oninput="checkCustomerDuplicate()">
           </div>
           <div class="form-group">
             <label for="cmMilkType">दूध प्रकार</label>
@@ -1903,6 +2059,153 @@
           <button class="btn btn-success" type="submit">जमा सेव करें</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  
+  <!-- MODAL: Customer Bill Report & PDF (Month-wise & Date-Range-wise) -->
+  <div class="modal-backdrop" id="billModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="bmTitle">बिल रिपोर्ट व PDF भेजें</h3>
+        <button class="modal-close" type="button" onclick="closeModal('billModal')">×</button>
+      </div>
+
+      <div class="sub-tabs" id="bmModeTabs" style="margin-bottom:10px;">
+        <button type="button" class="sub-tab active" data-bmmode="month" onclick="setBillMode('month')">माह-वार (पूरा महीना)</button>
+        <button type="button" class="sub-tab" data-bmmode="range" onclick="setBillMode('range')">दिनांक रेंज-वार</button>
+      </div>
+
+      <!-- Month Picker -->
+      <div id="bmMonthPanel" class="month-bar" style="margin-bottom:8px;">
+        <button class="btn btn-ghost btn-sm" type="button" onclick="shiftBillMonth(-1)">◀ पिछला</button>
+        <input type="month" id="bmMonthInput" style="border:1.5px solid var(--primary); border-radius:8px; padding:6px 8px; font-weight:800; color:var(--primary); font-family:inherit; background:var(--surface);" onchange="onBillMonthChange()">
+        <button class="btn btn-ghost btn-sm" type="button" onclick="shiftBillMonth(1)">अगला ▶</button>
+      </div>
+
+      <!-- Date Range Picker -->
+      <div id="bmRangePanel" style="display:none; margin-bottom:8px;">
+        <div class="filter-pills" style="margin-bottom:8px;">
+          <button type="button" class="pill" onclick="applyBillPreset('monthToToday')">1 से आज</button>
+          <button type="button" class="pill" onclick="applyBillPreset('fullMonth')">पूरा माह</button>
+          <button type="button" class="pill" onclick="applyBillPreset('last7')">पिछले 7 दिन</button>
+          <button type="button" class="pill" onclick="applyBillPreset('last15')">पिछले 15 दिन</button>
+          <button type="button" class="pill" onclick="applyBillPreset('prevMonth')">पिछला माह</button>
+        </div>
+        <div class="form-grid cols-2">
+          <div class="form-group">
+            <label for="bmFromDate">शुरू तारीख</label>
+            <input type="date" id="bmFromDate" onchange="refreshBillPreview()">
+          </div>
+          <div class="form-group">
+            <label for="bmToDate">अंत तारीख</label>
+            <input type="date" id="bmToDate" onchange="refreshBillPreview()">
+          </div>
+        </div>
+      </div>
+
+      <label class="check-row" style="font-size:13px; margin-bottom:4px;">
+        <input type="checkbox" id="bmIncludePayments" checked onchange="refreshBillPreview()">
+        <span>रिपोर्ट में भुगतान / जमा इतिहास भी शामिल करें</span>
+      </label>
+
+      <div class="bill-kpi-row" id="bmKpiRow"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+        <span style="font-size:12.5px; font-weight:800; color:var(--primary);" id="bmTableCaption">समस्त दिनों का विवरण</span>
+        <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;" id="bmPageEst"></span>
+      </div>
+      <div class="bill-preview-scroll" id="bmPreviewTable"></div>
+
+      <div class="pdf-progress" id="bmProgress">⏳ उच्च-गुणवत्ता हिंदी A4 PDF तैयार हो रही है...</div>
+
+      <div class="bill-action-grid">
+        <button type="button" class="btn btn-pdf" id="bmSharePdfBtn" onclick="handleBillPdfAction('share')">PDF भेजें / शेयर</button>
+        <button type="button" class="btn btn-primary" id="bmDownloadPdfBtn" onclick="handleBillPdfAction('download')">PDF डाउनलोड</button>
+        <button type="button" class="btn btn-outline" onclick="handleBillPrint()">A4 प्रिंट करें</button>
+        <button type="button" class="btn btn-wa" onclick="handleBillWhatsAppText()">WhatsApp टेक्स्ट</button>
+      </div>
+      <div style="font-size:11.5px; color:var(--text-muted); margin-top:8px; text-align:center;">
+        फ़ोन (Android Chrome) में <b>PDF भेजें / शेयर</b> से सीधी PDF फ़ाइल WhatsApp पर ग्राहक को भेजी जा सकती है। कंप्यूटर पर यह PDF डाउनलोड कर देगा।
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: All Customers Bulk PDF Pack -->
+  <div class="modal-backdrop" id="allBillsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>सभी ग्राहकों के PDF बिल (1 फ़ाइल)</h3>
+        <button class="modal-close" type="button" onclick="closeModal('allBillsModal')">×</button>
+      </div>
+      <div class="sub-tabs" id="abModeTabs" style="margin-bottom:10px;">
+        <button type="button" class="sub-tab active" data-abmode="month" onclick="setAllBillsMode('month')">माह-वार</button>
+        <button type="button" class="sub-tab" data-abmode="range" onclick="setAllBillsMode('range')">दिनांक रेंज-वार</button>
+      </div>
+      <div id="abMonthWrap" class="form-group">
+        <label for="abMonthInput">माह चुनें</label>
+        <input type="month" id="abMonthInput">
+      </div>
+      <div id="abRangeWrap" style="display:none;" class="form-grid cols-2">
+        <div class="form-group">
+          <label for="abFromDate">शुरू तारीख</label>
+          <input type="date" id="abFromDate">
+        </div>
+        <div class="form-group">
+          <label for="abToDate">अंत तारीख</label>
+          <input type="date" id="abToDate">
+        </div>
+      </div>
+      <label class="check-row" style="margin-top:8px;">
+        <input type="checkbox" id="abIncludePayments" checked>
+        <span>भुगतान इतिहास शामिल करें</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="abOnlyActive">
+        <span>सिर्फ़ वे ग्राहक जिनका इस अवधि में दूध या बकाया हो</span>
+      </label>
+      <div class="pdf-progress" id="abProgress">⏳ सभी ग्राहकों की PDF तैयार हो रही है...</div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" type="button" onclick="closeModal('allBillsModal')">रद्द करें</button>
+        <button class="btn btn-primary" type="button" id="abPrintBtn" onclick="runAllBillsPrint()">A4 प्रिंट पैक</button>
+        <button class="btn btn-pdf" type="button" id="abPdfBtn" onclick="runAllBillsPdf()">PDF बनाएँ व डाउनलोड</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Contact Book Fallback / VCF vCard Picker -->
+  <div class="modal-backdrop" id="contactPickerModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="cpTitle">कांटेक्ट बुक से चुनें</h3>
+        <button class="modal-close" type="button" onclick="closeModal('contactPickerModal')">×</button>
+      </div>
+      <div id="cpHintBox" style="background:var(--primary-soft); color:var(--primary); border-radius:9px; padding:9px 11px; font-size:12.5px; font-weight:600; margin-bottom:10px;"></div>
+      <div class="form-group">
+        <label for="cpVcfInput">विकल्प: Google Contacts / फ़ोन से एक्सपोर्ट की गई <b>.vcf</b> फ़ाइल चुनें</label>
+        <input type="file" id="cpVcfInput" accept=".vcf,.vcard,text/vcard,text/x-vcard" onchange="handleVcfFileUpload(event)">
+      </div>
+      <div id="cpSearchWrap" style="display:none; margin-top:8px;">
+        <div class="search-wrap" style="margin-bottom:4px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="cpSearchInput" placeholder="कांटेक्ट नाम या नंबर खोजें..." oninput="renderVcfContacts()">
+        </div>
+        <div id="cpMultiBar" style="display:none; justify-content:space-between; align-items:center; gap:6px; margin:6px 0; font-size:12.5px; font-weight:700;">
+          <span id="cpSelCount">0 चयनित</span>
+          <span style="display:flex; gap:5px;">
+            <button type="button" class="chip" onclick="toggleAllVcf(true)">सभी</button>
+            <button type="button" class="chip" onclick="toggleAllVcf(false)">हटाएँ</button>
+          </span>
+        </div>
+        <div class="vcf-list" id="cpList"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" type="button" onclick="closeModal('contactPickerModal'); focusManualCustomerForm();">✍️ मैन्युअल भरें</button>
+        <button class="btn btn-accent" type="button" id="cpImportSelectedBtn" style="display:none;" onclick="importSelectedVcfContacts()">चयनित ग्राहक जोड़ें</button>
+      </div>
     </div>
   </div>
 
@@ -2194,39 +2497,80 @@
         return num(db.settings.rates[cust?.milkType] || 60);
       }
 
-      function calcCustomerMonth(cust, ym) {
-        const monthStart = ym + '-01';
-        const dim = daysInMonth(ym);
-        const monthEnd = ym + '-' + pad2(dim);
+      function calcCustomerRange(cust, fromISO, toISO) {
         const custEntries = db.entries[cust.id] || {};
-
-        let prevBill = 0, monthM = 0, monthE = 0, monthBill = 0;
+        let prevBill = 0, rangeM = 0, rangeE = 0, rangeBill = 0, activeDays = 0;
         for (const [dt, en] of Object.entries(custEntries)) {
           const m = num(en.m), e = num(en.e);
+          const tot = m + e;
           const rate = getRateForEntry(cust, en);
-          const amt = round2((m + e) * rate);
-          if (dt < monthStart) prevBill += amt;
-          else if (dt <= monthEnd) { monthM += m; monthE += e; monthBill += amt; }
+          const amt = round2(tot * rate);
+          if (dt < fromISO) prevBill += amt;
+          else if (dt <= toISO) {
+            rangeM += m; rangeE += e; rangeBill += amt;
+            if (tot > 0) activeDays++;
+          }
         }
 
-        let prevPaid = 0, monthPaid = 0;
-        const monthPayments = [];
+        let prevPaid = 0, rangePaid = 0;
+        const rangePayments = [];
         for (const p of db.payments) {
           if (p.customerId !== cust.id) continue;
-          if (p.date < monthStart) prevPaid += num(p.amount);
-          else if (p.date <= monthEnd) { monthPaid += num(p.amount); monthPayments.push(p); }
+          if (p.date < fromISO) prevPaid += num(p.amount);
+          else if (p.date <= toISO) { rangePaid += num(p.amount); rangePayments.push(p); }
         }
-        monthPayments.sort((a, b) => (a.date < b.date ? 1 : -1));
+        rangePayments.sort((a, b) => (a.date < b.date ? -1 : (a.date > b.date ? 1 : 0)));
+
+        const dayRows = [];
+        if (fromISO && toISO && fromISO <= toISO) {
+          let cur = fromISO;
+          let guard = 0;
+          while (cur <= toISO && guard < 370) {
+            guard++;
+            const en = custEntries[cur];
+            const mv = en ? num(en.m) : 0;
+            const ev = en ? num(en.e) : 0;
+            const tot = round2(mv + ev);
+            const r = getRateForEntry(cust, en);
+            const amt = round2(tot * r);
+            const dow = dayOfWeek(cur);
+            dayRows.push({
+              iso: cur,
+              dateIN: formatDateIN(cur),
+              dayName: DAYS_SHORT_HI[dow],
+              isSun: dow === 0,
+              m: mv, e: ev, tot, r, amt,
+              note: en && en.note ? String(en.note) : ''
+            });
+            cur = addDays(cur, 1);
+          }
+        }
 
         const prevDue = round2(num(cust.openingBalance) + prevBill - prevPaid);
-        monthM = round2(monthM);
-        monthE = round2(monthE);
-        const monthQty = round2(monthM + monthE);
-        monthBill = round2(monthBill);
-        monthPaid = round2(monthPaid);
-        const closingDue = round2(prevDue + monthBill - monthPaid);
+        rangeM = round2(rangeM);
+        rangeE = round2(rangeE);
+        const rangeQty = round2(rangeM + rangeE);
+        rangeBill = round2(rangeBill);
+        rangePaid = round2(rangePaid);
+        const closingDue = round2(prevDue + rangeBill - rangePaid);
 
-        return { monthM, monthE, monthQty, monthBill, prevDue, monthPaid, closingDue, monthPayments };
+        return {
+          fromISO, toISO,
+          totalDays: dayRows.length,
+          activeDays,
+          dayRows,
+          rangeM, rangeE, rangeQty, rangeBill,
+          prevDue, rangePaid, closingDue,
+          rangePayments,
+          // Compatibility aliases
+          monthM: rangeM, monthE: rangeE, monthQty: rangeQty,
+          monthBill: rangeBill, monthPaid: rangePaid,
+          monthPayments: rangePayments.slice().reverse()
+        };
+      }
+
+      function calcCustomerMonth(cust, ym) {
+        return calcCustomerRange(cust, ym + '-01', ym + '-' + pad2(daysInMonth(ym)));
       }
 
       // View Switching
@@ -2376,6 +2720,7 @@
                 <span>माह दूध: <b>${fmtQty(s.monthQty)} ली.</b> (₹${fmtRs(s.monthBill)}) | जमा: <b>₹${fmtRs(s.monthPaid)}</b></span>
                 <div class="cust-actions" onclick="event.stopPropagation()">
                   <button class="btn btn-success btn-xs" type="button" onclick="openPaymentModal('${escapeHtml(c.id)}')">+ जमा</button>
+                  <button class="btn btn-pdf btn-xs" type="button" onclick="openBillModal('${escapeHtml(c.id)}')">बिल/PDF</button>
                   <button class="btn btn-wa btn-xs" type="button" onclick="shareWhatsApp('${escapeHtml(c.id)}')">WhatsApp</button>
                 </div>
               </div>
@@ -2434,8 +2779,8 @@
         document.getElementById('detailEditBtn').onclick = () => openCustomerModal(cust.id);
         document.getElementById('detailDeleteBtn').onclick = () => deleteCustomer(cust.id);
         document.getElementById('detailAddPayBtn').onclick = () => openPaymentModal(cust.id);
+        document.getElementById('detailPdfBtn').onclick = () => openBillModal(cust.id, 'month');
         document.getElementById('detailWaBtn').onclick = () => shareWhatsApp(cust.id);
-        document.getElementById('detailPrintBtn').onclick = () => printCustomerBill(cust.id);
         document.getElementById('detailAutoFillBtn').onclick = () => autoFillCustomerMonth(cust.id);
 
         const dim = daysInMonth(selectedMonth);
@@ -3599,11 +3944,11 @@
                     <th>क्र.</th><th class="text-left">ग्राहक नाम</th><th>प्रकार</th>
                     <th>सुबह</th><th>शाम</th><th>कुल ली.</th>
                     <th class="text-right">माह बिल</th><th class="text-right">पिछला</th>
-                    <th class="text-right">जमा</th><th class="text-right">बाकी ₹</th>
+                    <th class="text-right">जमा</th><th class="text-right">बाकी ₹</th><th>बिल</th>
                   </tr>
                 </thead>
                 <tbody>
-                  ${custRows.length === 0 ? `<tr><td colspan="10">कोई डेटा नहीं</td></tr>` : custRows.map(({ c, s }, i) => `
+                  ${custRows.length === 0 ? `<tr><td colspan="11">कोई डेटा नहीं</td></tr>` : custRows.map(({ c, s }, i) => `
                     <tr style="cursor:pointer;" onclick="switchView('detail','${escapeHtml(c.id)}')">
                       <td>${i + 1}</td>
                       <td class="text-left"><b>${escapeHtml(c.name)}</b></td>
@@ -3615,6 +3960,7 @@
                       <td class="text-right">₹${fmtRs(s.prevDue)}</td>
                       <td class="text-right" style="color:var(--success);">₹${fmtRs(s.monthPaid)}</td>
                       <td class="text-right" style="font-weight:800; color:${s.closingDue > 0 ? 'var(--danger)' : 'var(--success)'};">₹${fmtRs(s.closingDue)}</td>
+                      <td onclick="event.stopPropagation()"><button type="button" class="btn btn-pdf btn-xs" onclick="openBillModal('${escapeHtml(c.id)}','month')">PDF</button></td>
                     </tr>
                   `).join('')}
                 </tbody>
@@ -3628,6 +3974,7 @@
                     <td class="text-right">₹${fmtRs(totals.totPrev)}</td>
                     <td class="text-right">₹${fmtRs(totals.totPaid)}</td>
                     <td class="text-right">₹${fmtRs(totals.totDue)}</td>
+                    <td></td>
                   </tr>
                 </tfoot>
               </table>
@@ -3744,6 +4091,10 @@
           document.getElementById('cmDefaultE').value = 0;
           document.getElementById('cmOpeningBal').value = 0;
         }
+        document.getElementById('cmPhoneChoices').style.display = 'none';
+        document.getElementById('cmPhoneChoiceList').innerHTML = '';
+        document.getElementById('cmDupWarn').style.display = 'none';
+        document.getElementById('cmEntryModeStrip').style.display = 'grid';
         openModal('customerModal');
       }
       window.openCustomerModal = openCustomerModal;
@@ -3937,7 +4288,7 @@
       }
       window.copyMonthlySummary = copyMonthlySummary;
 
-      // A4 Print / PDF (Clean, Zero Copyright Watermarks)
+      // A4 Print / PDF (Clean)
       function printCustomerBill(custId) {
         const cust = db.customers.find(x => x.id === custId);
         if (!cust) return;
@@ -4250,6 +4601,1268 @@
         document.getElementById('installBanner').style.display = 'none';
       });
       document.getElementById('quickAddBtn').addEventListener('click', () => openCustomerModal());
+
+
+      // ==================== CONTACT BOOK PICKER + VCARD (.vcf) FALLBACK ====================
+      let cpMode = 'single'; // 'single' | 'bulk'
+      let cpContacts = [];   // [{ name, phones: [string], selected }]
+
+      function normalizeDisplayPhone(raw) {
+        let d = String(raw || '').replace(/\D/g, '');
+        if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+        else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+        else if (d.length > 10 && d.startsWith('91')) d = d.slice(-10);
+        return d || String(raw || '').trim();
+      }
+
+      function focusManualCustomerForm() {
+        const el = document.getElementById('cmName');
+        if (el) { el.focus(); try { el.select(); } catch (_) {} }
+      }
+      window.focusManualCustomerForm = focusManualCustomerForm;
+
+      function checkCustomerDuplicate() {
+        const editId = document.getElementById('cmId').value;
+        const name = (document.getElementById('cmName').value || '').trim().toLowerCase();
+        const phone = normalizeDisplayPhone(document.getElementById('cmPhone').value);
+        const box = document.getElementById('cmDupWarn');
+        if (!name && !phone) { box.style.display = 'none'; return; }
+        const matches = db.customers.filter(c => {
+          if (editId && c.id === editId) return false;
+          const sameName = name && (c.name || '').trim().toLowerCase() === name;
+          const samePhone = phone && phone.length >= 10 && normalizeDisplayPhone(c.phone) === phone;
+          return sameName || samePhone;
+        });
+        if (matches.length > 0) {
+          box.textContent = `ध्यान दें: "${matches[0].name}"${matches[0].phone ? ' (' + matches[0].phone + ')' : ''} पहले से खाते में जुड़ा हुआ है।`;
+          box.style.display = 'block';
+        } else {
+          box.style.display = 'none';
+        }
+      }
+      window.checkCustomerDuplicate = checkCustomerDuplicate;
+
+      function applyPickedContactToForm(name, phones) {
+        const cleanPhones = Array.from(new Set((phones || []).map(normalizeDisplayPhone).filter(Boolean)));
+        if (name) document.getElementById('cmName').value = String(name).trim();
+        const choiceBox = document.getElementById('cmPhoneChoices');
+        const choiceList = document.getElementById('cmPhoneChoiceList');
+        if (cleanPhones.length === 1) {
+          document.getElementById('cmPhone').value = cleanPhones[0];
+          choiceBox.style.display = 'none';
+        } else if (cleanPhones.length > 1) {
+          document.getElementById('cmPhone').value = cleanPhones[0];
+          choiceList.innerHTML = cleanPhones.map(ph =>
+            `<button type="button" class="pill" onclick="selectPickedPhone('${escapeHtml(ph)}')">📞 ${escapeHtml(ph)}</button>`
+          ).join('');
+          choiceBox.style.display = 'block';
+        } else {
+          choiceBox.style.display = 'none';
+        }
+        checkCustomerDuplicate();
+        showToast('कांटेक्ट से नाम व नंबर भर गया — दर जाँचकर सेव करें');
+      }
+
+      function selectPickedPhone(ph) {
+        document.getElementById('cmPhone').value = ph;
+        checkCustomerDuplicate();
+      }
+      window.selectPickedPhone = selectPickedPhone;
+
+      async function pickContactForCustomerForm() {
+        const hasApi = ('contacts' in navigator) && navigator.contacts && (typeof navigator.contacts.select === 'function');
+        const isSecure = window.isSecureContext || location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        if (hasApi && isSecure) {
+          try {
+            const picked = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+            if (picked && picked.length > 0) {
+              const item = picked[0];
+              const name = (item.name && item.name[0]) || '';
+              const telList = Array.isArray(item.tel) ? item.tel : [];
+              if (!name && telList.length === 0) {
+                showToast('चुने गए संपर्क में नाम या नंबर नहीं मिला');
+                return;
+              }
+              applyPickedContactToForm(name, telList);
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            openContactFallbackModal('single', 'सीधी कांटेक्ट बुक अभी उपलब्ध नहीं हुई। नीचे से Google Contacts की .vcf फ़ाइल चुनें या मैन्युअल भरें।');
+          }
+        } else {
+          openContactFallbackModal('single',
+            'सीधी फ़ोन कांटेक्ट बुक केवल <b>Android Chrome (HTTPS लाइव लिंक)</b> पर खुलती है। इस ब्राउज़र/कंप्यूटर पर आप <b>.vcf (vCard)</b> फ़ाइल चुनकर नाम व नंबर ऑटो-फ़िल कर सकते हैं या मैन्युअल भर सकते हैं।'
+          );
+        }
+      }
+      window.pickContactForCustomerForm = pickContactForCustomerForm;
+
+      async function bulkPickContacts() {
+        const hasApi = ('contacts' in navigator) && navigator.contacts && (typeof navigator.contacts.select === 'function');
+        const isSecure = window.isSecureContext || location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        if (hasApi && isSecure) {
+          try {
+            const picked = await navigator.contacts.select(['name', 'tel'], { multiple: true });
+            if (!picked || picked.length === 0) return;
+            const rows = picked.map(it => ({
+              name: (it.name && it.name[0] ? String(it.name[0]).trim() : ''),
+              phones: Array.from(new Set((Array.isArray(it.tel) ? it.tel : []).map(normalizeDisplayPhone).filter(Boolean)))
+            })).filter(r => r.name || r.phones.length > 0);
+            addBulkCustomersFromContacts(rows);
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            openContactFallbackModal('bulk', 'फ़ोन कांटेक्ट से सीधे नहीं खुल पाया। नीचे से .vcf फ़ाइल चुनकर कई ग्राहक जोड़ें।');
+          }
+        } else {
+          openContactFallbackModal('bulk',
+            'Android Chrome (HTTPS) पर कई संपर्क सीधे चुन सकते हैं। अभी इस ब्राउज़र पर Google Contacts की <b>.vcf (vCard)</b> फ़ाइल अपलोड करके कई ग्राहक एक साथ जोड़ें।'
+          );
+        }
+      }
+      window.bulkPickContacts = bulkPickContacts;
+
+      function addBulkCustomersFromContacts(rows) {
+        let added = 0, skipped = 0;
+        const defType = 'भैंस';
+        const defRate = num(db.settings.rates[defType] || 65);
+        for (const r of rows) {
+          const phone = r.phones && r.phones[0] ? r.phones[0] : '';
+          const name = r.name || ('ग्राहक ' + phone);
+          const exists = db.customers.some(c =>
+            (name && (c.name || '').trim().toLowerCase() === name.toLowerCase()) ||
+            (phone && phone.length >= 10 && normalizeDisplayPhone(c.phone) === phone)
+          );
+          if (exists) { skipped++; continue; }
+          const id = uid('c');
+          db.customers.push({
+            id, name, phone, address: '',
+            milkType: defType, rate: defRate,
+            defaultM: 1, defaultE: 0, openingBalance: 0
+          });
+          db.entries[id] = {};
+          brSelectedIds.add(id);
+          added++;
+        }
+        saveDB();
+        showToast(`कांटेक्ट से ${added} नए ग्राहक जुड़े (${skipped} पहले से मौजूद थे)`);
+        if (document.getElementById('view-dashboard').classList.contains('active')) renderDashboard();
+        else if (document.getElementById('view-bulk').classList.contains('active')) renderBulkView();
+      }
+
+      function openContactFallbackModal(mode, msgHtml) {
+        cpMode = mode === 'bulk' ? 'bulk' : 'single';
+        document.getElementById('cpTitle').textContent = cpMode === 'bulk' ? 'कई ग्राहक (.vcf कांटेक्ट) जोड़ें' : 'कांटेक्ट बुक से चुनें';
+        document.getElementById('cpHintBox').innerHTML = msgHtml;
+        document.getElementById('cpVcfInput').value = '';
+        document.getElementById('cpSearchInput').value = '';
+        document.getElementById('cpSearchWrap').style.display = cpContacts.length > 0 ? 'block' : 'none';
+        document.getElementById('cpMultiBar').style.display = cpMode === 'bulk' ? 'flex' : 'none';
+        document.getElementById('cpImportSelectedBtn').style.display = cpMode === 'bulk' && cpContacts.length > 0 ? 'inline-flex' : 'none';
+        if (cpContacts.length > 0) renderVcfContacts();
+        openModal('contactPickerModal');
+      }
+
+      function decodeQuotedPrintableUTF8(str) {
+        const bytes = [];
+        const s = String(str || '').replace(/=\r?\n/g, '');
+        for (let i = 0; i < s.length; i++) {
+          if (s[i] === '=' && /^[0-9A-Fa-f]{2}$/.test(s.slice(i + 1, i + 3))) {
+            bytes.push(parseInt(s.slice(i + 1, i + 3), 16));
+            i += 2;
+          } else {
+            const code = s.charCodeAt(i);
+            if (code < 128) bytes.push(code);
+            else {
+              const enc = new TextEncoder().encode(s[i]);
+              enc.forEach(b => bytes.push(b));
+            }
+          }
+        }
+        try { return new TextDecoder('utf-8').decode(new Uint8Array(bytes)); }
+        catch (_) { return str; }
+      }
+
+      function parseVCardText(raw) {
+        const unfolded = String(raw || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\n[ \t]/g, '');
+        const blocks = unfolded.split(/BEGIN:VCARD/i).slice(1);
+        const out = [];
+        for (const blk of blocks) {
+          const lines = blk.split('\n');
+          let fn = '', nVal = '';
+          const phones = [];
+          for (const line of lines) {
+            if (/^END:VCARD/i.test(line.trim())) break;
+            const colon = line.indexOf(':');
+            if (colon === -1) continue;
+            const keyPart = line.slice(0, colon).toUpperCase();
+            let valPart = line.slice(colon + 1).trim();
+            if (keyPart.includes('QUOTED-PRINTABLE')) {
+              valPart = decodeQuotedPrintableUTF8(valPart);
+            }
+            const prop = keyPart.split(';')[0];
+            if (prop === 'FN' && valPart) fn = valPart.replace(/\\,/g, ',').replace(/\\;/g, ';').trim();
+            else if (prop === 'N' && valPart && !nVal) {
+              const parts = valPart.split(';').map(x => x.trim()).filter(Boolean);
+              nVal = parts.reverse().join(' ').trim();
+            } else if (prop === 'TEL' && valPart) {
+              const np = normalizeDisplayPhone(valPart);
+              if (np) phones.push(np);
+            }
+          }
+          const name = fn || nVal;
+          const uniqPhones = Array.from(new Set(phones));
+          if (name || uniqPhones.length > 0) {
+            out.push({ name: name || uniqPhones[0], phones: uniqPhones, selected: false });
+          }
+        }
+        out.sort((a, b) => a.name.localeCompare(b.name, 'hi'));
+        return out;
+      }
+
+      function handleVcfFileUpload(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          cpContacts = parseVCardText(String(reader.result || ''));
+          if (cpContacts.length === 0) {
+            showToast('इस .vcf फ़ाइल में कोई संपर्क नहीं मिला');
+            return;
+          }
+          document.getElementById('cpSearchWrap').style.display = 'block';
+          document.getElementById('cpMultiBar').style.display = cpMode === 'bulk' ? 'flex' : 'none';
+          document.getElementById('cpImportSelectedBtn').style.display = cpMode === 'bulk' ? 'inline-flex' : 'none';
+          renderVcfContacts();
+          showToast(`${cpContacts.length} संपर्क लोड हो गए`);
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+      window.handleVcfFileUpload = handleVcfFileUpload;
+
+      function renderVcfContacts() {
+        const q = (document.getElementById('cpSearchInput').value || '').trim().toLowerCase();
+        const listEl = document.getElementById('cpList');
+        const items = cpContacts.map((c, idx) => ({ c, idx })).filter(({ c }) => {
+          if (!q) return true;
+          return `${c.name} ${c.phones.join(' ')}`.toLowerCase().includes(q);
+        });
+        if (items.length === 0) {
+          listEl.innerHTML = `<div style="padding:12px; text-align:center; font-size:13px; color:var(--text-muted);">कोई संपर्क नहीं मिला</div>`;
+        } else {
+          listEl.innerHTML = items.slice(0, 200).map(({ c, idx }) => {
+            const phText = c.phones.length > 0 ? c.phones.join(', ') : 'नंबर नहीं';
+            if (cpMode === 'bulk') {
+              return `
+                <label class="vcf-item">
+                  <span style="display:flex; align-items:center; gap:8px; min-width:0;">
+                    <input type="checkbox" style="width:18px;height:18px;accent-color:var(--primary);" ${c.selected ? 'checked' : ''} onchange="toggleVcfItem(${idx}, this.checked)">
+                    <span style="min-width:0;">
+                      <div class="vcf-item-name">${escapeHtml(c.name)}</div>
+                      <div class="vcf-item-phone">📞 ${escapeHtml(phText)}</div>
+                    </span>
+                  </span>
+                </label>`;
+            }
+            return `
+              <div class="vcf-item" onclick="pickVcfSingle(${idx})">
+                <div style="min-width:0;">
+                  <div class="vcf-item-name">${escapeHtml(c.name)}</div>
+                  <div class="vcf-item-phone">📞 ${escapeHtml(phText)}</div>
+                </div>
+                <span class="badge">चुनें</span>
+              </div>`;
+          }).join('');
+        }
+        const selCount = cpContacts.filter(x => x.selected).length;
+        const sc = document.getElementById('cpSelCount');
+        if (sc) sc.textContent = `${selCount} चयनित`;
+      }
+      window.renderVcfContacts = renderVcfContacts;
+
+      function pickVcfSingle(idx) {
+        const item = cpContacts[idx];
+        if (!item) return;
+        closeModal('contactPickerModal');
+        applyPickedContactToForm(item.name, item.phones);
+      }
+      window.pickVcfSingle = pickVcfSingle;
+
+      function toggleVcfItem(idx, checked) {
+        if (cpContacts[idx]) cpContacts[idx].selected = !!checked;
+        const sc = document.getElementById('cpSelCount');
+        if (sc) sc.textContent = `${cpContacts.filter(x => x.selected).length} चयनित`;
+      }
+      window.toggleVcfItem = toggleVcfItem;
+
+      function toggleAllVcf(state) {
+        const q = (document.getElementById('cpSearchInput').value || '').trim().toLowerCase();
+        cpContacts.forEach(c => {
+          if (!q || `${c.name} ${c.phones.join(' ')}`.toLowerCase().includes(q)) c.selected = state;
+        });
+        renderVcfContacts();
+      }
+      window.toggleAllVcf = toggleAllVcf;
+
+      function importSelectedVcfContacts() {
+        const sel = cpContacts.filter(x => x.selected);
+        if (sel.length === 0) { showToast('कम से कम 1 संपर्क टिक करें'); return; }
+        closeModal('contactPickerModal');
+        addBulkCustomersFromContacts(sel);
+      }
+      window.importSelectedVcfContacts = importSelectedVcfContacts;
+
+      // ==================== BILL REPORT MODAL + OFFLINE A4 PDF ENGINE ====================
+      let bmCustId = null;
+      let bmMode = 'month'; // 'month' | 'range'
+      let abMode = 'month';
+
+      function getBillPeriod() {
+        if (bmMode === 'month') {
+          const ym = document.getElementById('bmMonthInput').value || selectedMonth;
+          return {
+            mode: 'month',
+            ym,
+            fromISO: ym + '-01',
+            toISO: ym + '-' + pad2(daysInMonth(ym)),
+            label: 'माह: ' + formatMonthHI(ym),
+            filePart: ym
+          };
+        }
+        const fromISO = document.getElementById('bmFromDate').value || (selectedMonth + '-01');
+        const toISO = document.getElementById('bmToDate').value || todayISO();
+        return {
+          mode: 'range',
+          ym: fromISO.slice(0, 7),
+          fromISO,
+          toISO,
+          label: `${formatDateIN(fromISO)} से ${formatDateIN(toISO)}`,
+          filePart: `${fromISO}_to_${toISO}`
+        };
+      }
+
+      function safeFileSlug(name) {
+        const ascii = String(name || '').trim().replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
+        return ascii ? ascii.slice(0, 32) : 'grahak';
+      }
+
+      function openBillModal(custId, mode) {
+        const cust = db.customers.find(x => x.id === custId);
+        if (!cust) return;
+        bmCustId = custId;
+        document.getElementById('bmTitle').textContent = `बिल रिपोर्ट / PDF — ${cust.name}`;
+        document.getElementById('bmMonthInput').value = selectedMonth;
+        document.getElementById('bmFromDate').value = selectedMonth + '-01';
+        const today = todayISO();
+        document.getElementById('bmToDate').value = (selectedMonth === currentMonthKey()) ? today : (selectedMonth + '-' + pad2(daysInMonth(selectedMonth)));
+        document.getElementById('bmProgress').classList.remove('show');
+        setBillMode(mode === 'range' ? 'range' : 'month');
+        openModal('billModal');
+      }
+      window.openBillModal = openBillModal;
+
+      function setBillMode(mode) {
+        bmMode = mode === 'range' ? 'range' : 'month';
+        document.querySelectorAll('#bmModeTabs .sub-tab').forEach(b => b.classList.toggle('active', b.dataset.bmmode === bmMode));
+        document.getElementById('bmMonthPanel').style.display = bmMode === 'month' ? 'flex' : 'none';
+        document.getElementById('bmRangePanel').style.display = bmMode === 'range' ? 'block' : 'none';
+        refreshBillPreview();
+      }
+      window.setBillMode = setBillMode;
+
+      function shiftBillMonth(delta) {
+        const cur = document.getElementById('bmMonthInput').value || selectedMonth;
+        document.getElementById('bmMonthInput').value = addMonths(cur, delta);
+        refreshBillPreview();
+      }
+      window.shiftBillMonth = shiftBillMonth;
+
+      function onBillMonthChange() { refreshBillPreview(); }
+      window.onBillMonthChange = onBillMonthChange;
+
+      function applyBillPreset(preset) {
+        const today = todayISO();
+        const ym = selectedMonth;
+        let f = today, t = today;
+        if (preset === 'monthToToday') {
+          f = ym + '-01';
+          t = (ym === currentMonthKey()) ? today : (ym + '-' + pad2(daysInMonth(ym)));
+        } else if (preset === 'fullMonth') {
+          f = ym + '-01';
+          t = ym + '-' + pad2(daysInMonth(ym));
+        } else if (preset === 'last7') {
+          f = addDays(today, -6); t = today;
+        } else if (preset === 'last15') {
+          f = addDays(today, -14); t = today;
+        } else if (preset === 'prevMonth') {
+          const pm = addMonths(ym, -1);
+          f = pm + '-01'; t = pm + '-' + pad2(daysInMonth(pm));
+        }
+        document.getElementById('bmFromDate').value = f;
+        document.getElementById('bmToDate').value = t;
+        refreshBillPreview();
+      }
+      window.applyBillPreset = applyBillPreset;
+
+      function refreshBillPreview() {
+        const cust = db.customers.find(x => x.id === bmCustId);
+        if (!cust) return;
+        const p = getBillPeriod();
+        const kpiEl = document.getElementById('bmKpiRow');
+        const tblEl = document.getElementById('bmPreviewTable');
+        const capEl = document.getElementById('bmTableCaption');
+        const estEl = document.getElementById('bmPageEst');
+
+        if (!p.fromISO || !p.toISO || p.fromISO > p.toISO) {
+          kpiEl.innerHTML = '';
+          capEl.textContent = 'सही तारीख रेंज चुनें (शुरू तारीख ≤ अंत तारीख)';
+          estEl.textContent = '';
+          tblEl.innerHTML = '';
+          return;
+        }
+
+        const s = calcCustomerRange(cust, p.fromISO, p.toISO);
+        const dueCls = s.closingDue > 0 ? 'due-box' : 'due-box clear';
+        kpiEl.innerHTML = `
+          <div class="bill-kpi-mini"><div class="lbl">कुल दिन / दूध दिन</div><div class="val">${s.totalDays} / ${s.activeDays}</div></div>
+          <div class="bill-kpi-mini"><div class="lbl">कुल दूध (सु./शा.)</div><div class="val">${fmtQty(s.rangeQty)} ली.</div></div>
+          <div class="bill-kpi-mini"><div class="lbl">अवधि बिल (पिछला ₹${fmtRs(s.prevDue)})</div><div class="val">₹${fmtRs(s.rangeBill)}</div></div>
+          <div class="${dueCls} bill-kpi-mini"><div class="lbl">कुल देय राशि</div><div class="val">₹${fmtRs(s.closingDue)}</div></div>
+        `;
+        capEl.textContent = `समस्त दिनों का विवरण (${s.totalDays} दिन • ${p.label})`;
+        const incPay = document.getElementById('bmIncludePayments').checked;
+        const payExtra = (incPay && s.rangePayments.length > 4) ? 1 : 0;
+        const estPages = (s.totalDays <= 31 ? 1 : (1 + Math.ceil((s.totalDays - 31) / 42))) + payExtra;
+        estEl.textContent = `अनुमानित: ${estPages} A4 पृष्ठ`;
+
+        tblEl.innerHTML = `
+          <table>
+            <thead>
+              <tr><th>तारीख</th><th>वार</th><th>सुबह</th><th>शाम</th><th>कुल</th><th>दर</th><th class="text-right">राशि ₹</th></tr>
+            </thead>
+            <tbody>
+              ${s.dayRows.map(r => `
+                <tr class="${r.isSun ? 'row-sunday' : ''}">
+                  <td>${r.dateIN.slice(0, 5)}</td><td>${r.dayName}</td>
+                  <td>${r.m > 0 ? fmtQty(r.m) : '-'}</td>
+                  <td>${r.e > 0 ? fmtQty(r.e) : '-'}</td>
+                  <td><b>${r.tot > 0 ? fmtQty(r.tot) : '-'}</b></td>
+                  <td>₹${fmtRs(r.r)}</td>
+                  <td class="text-right">${r.amt > 0 ? '₹' + fmtRs(r.amt) : '-'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">कुल</td>
+                <td>${fmtQty(s.rangeM)}</td><td>${fmtQty(s.rangeE)}</td><td>${fmtQty(s.rangeQty)}</td>
+                <td>-</td><td class="text-right">₹${fmtRs(s.rangeBill)}</td>
+              </tr>
+            </tfoot>
+          </table>
+        `;
+      }
+      window.refreshBillPreview = refreshBillPreview;
+
+      // ---------- Pure-JS Canvas -> JPEG -> Valid PDF 1.4 Builder (100% Offline, Perfect Devanagari!) ----------
+      function getPdfThemePalette() {
+        if (db.settings.theme === 'green') {
+          return { primary: '#1A6B2E', primarySoft: '#E6F3E9', accent: '#EAB308', accentSoft: '#FEF9E7', dueBorder: '#D97706' };
+        }
+        return { primary: '#0F2B5B', primarySoft: '#E8EEF9', accent: '#FF6B00', accentSoft: '#FFF3E6', dueBorder: '#FF6B00' };
+      }
+
+      function loadBrandIconForCanvas() {
+        return new Promise((resolve) => {
+          if (!/^https?:$/i.test(location.protocol)) { resolve(null); return; }
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = './icon-192.png';
+          setTimeout(() => resolve(img.complete && img.naturalWidth > 0 ? img : null), 450);
+        });
+      }
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function clipText(ctx, text, maxW) {
+        const s = String(text == null ? '' : text);
+        if (ctx.measureText(s).width <= maxW) return s;
+        let out = s;
+        while (out.length > 1 && ctx.measureText(out + '…').width > maxW) out = out.slice(0, -1);
+        return out + '…';
+      }
+
+      function renderCustomerBillCanvases(cust, period, includePayments, logoImg) {
+        const s = calcCustomerRange(cust, period.fromISO, period.toISO);
+        const pal = getPdfThemePalette();
+        const W = 1240, H = 1754; // A4 @ 150 DPI
+        const M = 48;
+        const CW = W - M * 2; // 1144 px
+        const FONT = 'system-ui, "Noto Sans Devanagari", "Nirmala UI", "Mangal", Arial, sans-serif';
+
+        // Column widths summing to exact 1144 px
+        const cols = [
+          { label: 'क्र.', w: 50, align: 'center' },
+          { label: 'दिनांक', w: 138, align: 'center' },
+          { label: 'वार', w: 78, align: 'center' },
+          { label: 'सुबह (ली.)', w: 122, align: 'center' },
+          { label: 'शाम (ली.)', w: 122, align: 'center' },
+          { label: 'कुल (ली.)', w: 122, align: 'center' },
+          { label: 'दर (₹)', w: 108, align: 'center' },
+          { label: 'राशि (₹)', w: 150, align: 'right' },
+          { label: 'नोट', w: 254, align: 'left' }
+        ];
+
+        // Paginate daily rows
+        const pageChunks = [];
+        const rows = s.dayRows;
+        if (rows.length <= 31) {
+          pageChunks.push(rows);
+        } else {
+          pageChunks.push(rows.slice(0, 31));
+          let idx = 31;
+          while (idx < rows.length) {
+            pageChunks.push(rows.slice(idx, idx + 42));
+            idx += 42;
+          }
+        }
+
+        const pays = includePayments ? s.rangePayments : [];
+        const needsExtraPayPage = pays.length > 4 || (pageChunks[pageChunks.length - 1].length > 35 && pays.length > 0);
+        const totalPages = pageChunks.length + (needsExtraPayPage ? 1 : 0);
+
+        const canvases = [];
+        let serialOffset = 0;
+
+        for (let pIdx = 0; pIdx < pageChunks.length; pIdx++) {
+          const chunk = pageChunks[pIdx];
+          const isFirst = pIdx === 0;
+          const isLastRowsPage = pIdx === pageChunks.length - 1;
+          const drawSummaryHere = isLastRowsPage && !needsExtraPayPage;
+
+          const canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, W, H);
+
+          // Top colored ribbon
+          ctx.fillStyle = pal.primary;
+          ctx.fillRect(0, 0, W, 12);
+          ctx.fillStyle = pal.accent;
+          ctx.fillRect(0, 12, W, 4);
+
+          let y = 34;
+          const dairyName = db.settings.dairyName || 'दूध बुक';
+
+          if (isFirst) {
+            // Full Header Band
+            let textX = M;
+            if (logoImg && /^https?:$/i.test(location.protocol)) {
+              try {
+                ctx.save();
+                roundRectPath(ctx, M, y + 2, 74, 74, 12);
+                ctx.clip();
+                ctx.drawImage(logoImg, M, y + 2, 74, 74);
+                ctx.restore();
+                textX = M + 88;
+              } catch (_) {}
+            }
+            ctx.fillStyle = pal.primary;
+            ctx.font = `800 32px ${FONT}`;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText(clipText(ctx, dairyName, 600), textX, y + 2);
+
+            const contactBits = [];
+            if (db.settings.dairyAddr) contactBits.push(db.settings.dairyAddr);
+            if (db.settings.dairyPhone) contactBits.push('मो.: ' + db.settings.dairyPhone);
+            ctx.fillStyle = '#334155';
+            ctx.font = `600 17px ${FONT}`;
+            ctx.fillText(clipText(ctx, contactBits.join('  •  ') || 'दैनिक दूध खाता व बिलिंग रिपोर्ट', 600), textX, y + 46);
+
+            // Right Bill Badge
+            ctx.textAlign = 'right';
+            ctx.fillStyle = pal.primary;
+            ctx.font = `800 22px ${FONT}`;
+            ctx.fillText(period.mode === 'month' ? 'मासिक दूध बिल रिपोर्ट' : 'दिनांक-रेंज दूध बिल रिपोर्ट', W - M, y + 2);
+            ctx.fillStyle = '#0F172A';
+            ctx.font = `700 17px ${FONT}`;
+            ctx.fillText(period.label, W - M, y + 32);
+            ctx.fillStyle = '#475569';
+            ctx.font = `600 15px ${FONT}`;
+            ctx.fillText(`प्रिंट दिनांक: ${formatDateIN(todayISO())}`, W - M, y + 56);
+
+            y += 92;
+            ctx.fillStyle = pal.accent;
+            ctx.fillRect(M, y, CW, 3);
+            y += 14;
+
+            // Customer Info Box
+            ctx.fillStyle = pal.primarySoft;
+            roundRectPath(ctx, M, y, CW, 76, 8);
+            ctx.fill();
+            ctx.strokeStyle = pal.primary;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#0F172A';
+            ctx.font = `800 20px ${FONT}`;
+            ctx.fillText(clipText(ctx, 'ग्राहक: ' + cust.name, 610), M + 16, y + 12);
+            ctx.fillStyle = '#334155';
+            ctx.font = `600 16px ${FONT}`;
+            ctx.fillText(clipText(ctx, 'पता: ' + (cust.address || '-') + (cust.phone ? '   |   मो.: ' + cust.phone : ''), 640), M + 16, y + 44);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = pal.primary;
+            ctx.font = `800 18px ${FONT}`;
+            ctx.fillText(`दूध: ${cust.milkType}  (₹${fmtRs(cust.rate)}/ली.)`, W - M - 16, y + 14);
+            ctx.fillStyle = '#334155';
+            ctx.font = `700 16px ${FONT}`;
+            ctx.fillText(`कुल दिन: ${s.totalDays}  |  दूध दिन: ${s.activeDays}`, W - M - 16, y + 44);
+
+            y += 90;
+          } else {
+            // Compact continuation header
+            ctx.textAlign = 'left';
+            ctx.fillStyle = pal.primary;
+            ctx.font = `800 22px ${FONT}`;
+            ctx.fillText(clipText(ctx, `${dairyName} — ${cust.name} (जारी...)`, 760), M, y + 4);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#334155';
+            ctx.font = `700 16px ${FONT}`;
+            ctx.fillText(period.label, W - M, y + 8);
+            y += 40;
+            ctx.fillStyle = pal.accent;
+            ctx.fillRect(M, y, CW, 2.5);
+            y += 14;
+          }
+
+          // Table Header
+          const thH = 38;
+          ctx.fillStyle = pal.primary;
+          ctx.fillRect(M, y, CW, thH);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `700 16px ${FONT}`;
+          ctx.textBaseline = 'middle';
+          let cx = M;
+          for (const col of cols) {
+            ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(cx, y, col.w, thH);
+            const tx = col.align === 'right' ? (cx + col.w - 10) : (col.align === 'left' ? (cx + 10) : (cx + col.w / 2));
+            ctx.textAlign = col.align;
+            ctx.fillText(col.label, tx, y + thH / 2 + 1);
+            cx += col.w;
+          }
+          y += thH;
+
+          // Table Body Rows
+          const rowH = 31;
+          for (let ri = 0; ri < chunk.length; ri++) {
+            const r = chunk[ri];
+            const sr = serialOffset + ri + 1;
+            ctx.fillStyle = r.isSun ? '#FEF2F2' : (ri % 2 === 1 ? '#F8FAFD' : '#FFFFFF');
+            ctx.fillRect(M, y, CW, rowH);
+
+            const vals = [
+              String(sr),
+              r.dateIN,
+              r.dayName,
+              r.m > 0 ? fmtQty(r.m) : '-',
+              r.e > 0 ? fmtQty(r.e) : '-',
+              r.tot > 0 ? fmtQty(r.tot) : '-',
+              '₹' + fmtRs(r.r),
+              r.amt > 0 ? '₹' + fmtRs(r.amt) : '-',
+              r.note || ''
+            ];
+
+            cx = M;
+            for (let ci = 0; ci < cols.length; ci++) {
+              const col = cols[ci];
+              ctx.strokeStyle = '#CBD5E1';
+              ctx.lineWidth = 1;
+              ctx.strokeRect(cx, y, col.w, rowH);
+              const isBold = (ci === 5 && r.tot > 0) || (ci === 7 && r.amt > 0);
+              ctx.font = `${isBold ? '800' : '600'} 15px ${FONT}`;
+              ctx.fillStyle = (ci === 2 && r.isSun) ? '#B91C1C' : ((ci === 3 || ci === 4 || ci === 5 || ci === 7) && vals[ci] === '-' ? '#94A3B8' : '#0F172A');
+              ctx.textAlign = col.align;
+              const tx = col.align === 'right' ? (cx + col.w - 10) : (col.align === 'left' ? (cx + 8) : (cx + col.w / 2));
+              ctx.fillText(clipText(ctx, vals[ci], col.w - 14), tx, y + rowH / 2 + 1);
+              cx += col.w;
+            }
+            y += rowH;
+          }
+          serialOffset += chunk.length;
+
+          // If last rows page -> Totals Row
+          if (isLastRowsPage) {
+            const tfH = 38;
+            ctx.fillStyle = pal.primarySoft;
+            ctx.fillRect(M, y, CW, tfH);
+            ctx.strokeStyle = pal.primary;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(M, y, CW, tfH);
+
+            // Span cols 0..2 as "कुल योग"
+            const spanW = cols[0].w + cols[1].w + cols[2].w;
+            ctx.fillStyle = pal.primary;
+            ctx.font = `800 17px ${FONT}`;
+            ctx.textAlign = 'center';
+            ctx.fillText('कुल योग', M + spanW / 2, y + tfH / 2 + 1);
+
+            const footVals = [
+              { idx: 3, text: fmtQty(s.rangeM) },
+              { idx: 4, text: fmtQty(s.rangeE) },
+              { idx: 5, text: fmtQty(s.rangeQty) + ' ली.' },
+              { idx: 6, text: '-' },
+              { idx: 7, text: '₹' + fmtRs(s.rangeBill) },
+              { idx: 8, text: '' }
+            ];
+            let fx = M + spanW;
+            for (const fv of footVals) {
+              const col = cols[fv.idx];
+              ctx.strokeStyle = '#94A3B8';
+              ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(fx, y); ctx.lineTo(fx, y + tfH); ctx.stroke();
+              ctx.fillStyle = pal.primary;
+              ctx.textAlign = col.align;
+              const tx = col.align === 'right' ? (fx + col.w - 10) : (fx + col.w / 2);
+              ctx.fillText(fv.text, tx, y + tfH / 2 + 1);
+              fx += col.w;
+            }
+            y += tfH;
+          }
+
+          if (drawSummaryHere) {
+            drawBillSummaryFooter(ctx, W, H, M, CW, y + 18, cust, s, pays, pal, FONT);
+          }
+
+          // Clean Page Number Footer
+          ctx.fillStyle = '#64748B';
+          ctx.font = `600 13.5px ${FONT}`;
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(`पृष्ठ ${pIdx + 1} / ${totalPages}`, W - M, H - 18);
+
+          canvases.push(canvas);
+        }
+
+        // Optional Extra Page when payments > 4 or table reached bottom
+        if (needsExtraPayPage) {
+          const canvas = document.createElement('canvas');
+          canvas.width = W; canvas.height = H;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = pal.primary; ctx.fillRect(0, 0, W, 12);
+          ctx.fillStyle = pal.accent; ctx.fillRect(0, 12, W, 4);
+
+          let y = 40;
+          ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          ctx.fillStyle = pal.primary; ctx.font = `800 24px ${FONT}`;
+          ctx.fillText(clipText(ctx, `${db.settings.dairyName || 'दूध बुक'} — भुगतान व सारांश (${cust.name})`, 780), M, y);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#334155'; ctx.font = `700 16px ${FONT}`;
+          ctx.fillText(period.label, W - M, y + 5);
+          y += 42;
+          ctx.fillStyle = pal.accent; ctx.fillRect(M, y, CW, 3);
+          y += 20;
+
+          drawBillSummaryFooter(ctx, W, H, M, CW, y, cust, s, pays, pal, FONT);
+
+          ctx.fillStyle = '#64748B'; ctx.font = `600 13.5px ${FONT}`;
+          ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+          ctx.fillText(`पृष्ठ ${totalPages} / ${totalPages}`, W - M, H - 18);
+          canvases.push(canvas);
+        }
+
+        return canvases;
+      }
+
+      function drawBillSummaryFooter(ctx, W, H, M, CW, startY, cust, s, pays, pal, FONT) {
+        let y = startY;
+        // 4 KPI Summary Cards
+        const gap = 14;
+        const cardW = (CW - gap * 3) / 4;
+        const cardH = 74;
+        const cards = [
+          { lbl: 'पिछला बकाया', val: '₹' + fmtRs(s.prevDue), bg: '#FFFFFF', brd: pal.primary, col: pal.primary },
+          { lbl: 'इस अवधि का बिल', val: '₹' + fmtRs(s.rangeBill), bg: '#FFFFFF', brd: pal.primary, col: pal.primary },
+          { lbl: 'इस अवधि जमा', val: '₹' + fmtRs(s.rangePaid), bg: '#E6F6EC', brd: '#167A39', col: '#167A39' },
+          { lbl: 'कुल देय राशि', val: '₹' + fmtRs(s.closingDue), bg: s.closingDue > 0 ? '#FFF3E6' : '#E6F6EC', brd: s.closingDue > 0 ? pal.dueBorder : '#167A39', col: s.closingDue > 0 ? '#B91C1C' : '#167A39' }
+        ];
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'center';
+        for (let i = 0; i < cards.length; i++) {
+          const k = cards[i];
+          const kx = M + i * (cardW + gap);
+          ctx.fillStyle = k.bg;
+          roundRectPath(ctx, kx, y, cardW, cardH, 8);
+          ctx.fill();
+          ctx.strokeStyle = k.brd;
+          ctx.lineWidth = i === 3 ? 3 : 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#334155';
+          ctx.font = `700 15px ${FONT}`;
+          ctx.fillText(k.lbl, kx + cardW / 2, y + 23);
+          ctx.fillStyle = k.col;
+          ctx.font = `800 24px ${FONT}`;
+          ctx.fillText(k.val, kx + cardW / 2, y + 51);
+        }
+        y += cardH + 18;
+
+        // Payments History Table (if any)
+        if (pays && pays.length > 0) {
+          ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          ctx.fillStyle = pal.primary;
+          ctx.font = `800 16px ${FONT}`;
+          ctx.fillText('इस अवधि में प्राप्त भुगतान का विवरण:', M, y);
+          y += 26;
+
+          const pCols = [
+            { label: 'तारीख', w: 170, align: 'center' },
+            { label: 'माध्यम', w: 200, align: 'center' },
+            { label: 'नोट', w: 544, align: 'left' },
+            { label: 'राशि (₹)', w: 230, align: 'right' }
+          ];
+          const pHeadH = 30;
+          ctx.fillStyle = pal.primary;
+          ctx.fillRect(M, y, CW, pHeadH);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `700 14.5px ${FONT}`;
+          ctx.textBaseline = 'middle';
+          let px = M;
+          for (const pc of pCols) {
+            ctx.textAlign = pc.align;
+            const tx = pc.align === 'right' ? (px + pc.w - 10) : (pc.align === 'left' ? (px + 10) : (px + pc.w / 2));
+            ctx.fillText(pc.label, tx, y + pHeadH / 2 + 1);
+            px += pc.w;
+          }
+          y += pHeadH;
+
+          const pRowH = 28;
+          for (let i = 0; i < pays.length && y + pRowH < H - 145; i++) {
+            const p = pays[i];
+            ctx.fillStyle = i % 2 === 1 ? '#F8FAFD' : '#FFFFFF';
+            ctx.fillRect(M, y, CW, pRowH);
+            const pVals = [formatDateIN(p.date), p.mode || 'नकद', p.note || '-', '₹' + fmtRs(p.amount)];
+            px = M;
+            for (let ci = 0; ci < pCols.length; ci++) {
+              const pc = pCols[ci];
+              ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1;
+              ctx.strokeRect(px, y, pc.w, pRowH);
+              ctx.fillStyle = ci === 3 ? '#167A39' : '#0F172A';
+              ctx.font = `${ci === 3 ? '800' : '600'} 14px ${FONT}`;
+              ctx.textAlign = pc.align;
+              const tx = pc.align === 'right' ? (px + pc.w - 10) : (pc.align === 'left' ? (px + 10) : (px + pc.w / 2));
+              ctx.fillText(clipText(ctx, pVals[ci], pc.w - 16), tx, y + pRowH / 2 + 1);
+              px += pc.w;
+            }
+            y += pRowH;
+          }
+          if (pays.length > 0 && Math.floor((H - 145 - (startY + cardH + 18 + 26 + pHeadH)) / pRowH) < pays.length) {
+            ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+            ctx.fillStyle = '#475569'; ctx.font = `600 13px ${FONT}`;
+            ctx.fillText('(+ अतिरिक्त भुगतान रिकॉर्ड ऐप की रिपोर्ट / CSV में देखें)', M, y + 4);
+            y += 18;
+          }
+          y += 16;
+        }
+
+        // UPI & Bill Note
+        const noteY = Math.max(y + 4, H - 148);
+        const noteParts = [];
+        if (db.settings.upiId) noteParts.push('UPI भुगतान: ' + db.settings.upiId);
+        if (db.settings.billNote) noteParts.push(db.settings.billNote);
+        if (noteParts.length > 0) {
+          ctx.fillStyle = '#334155';
+          ctx.font = `700 15px ${FONT}`;
+          ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          ctx.fillText(clipText(ctx, noteParts.join('   |   '), CW), M, noteY);
+        }
+
+        // Signature Line
+        const sigY = H - 72;
+        ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(M, sigY - 8); ctx.lineTo(M + 260, sigY - 8); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(W - M - 260, sigY - 8); ctx.lineTo(W - M, sigY - 8); ctx.stroke();
+
+        ctx.fillStyle = '#0F172A'; ctx.font = `700 15.5px ${FONT}`; ctx.textBaseline = 'top';
+        ctx.textAlign = 'left';
+        ctx.fillText('हस्ताक्षर (ग्राहक)', M + 56, sigY);
+        ctx.textAlign = 'right';
+        ctx.fillText(clipText(ctx, 'हस्ताक्षर (' + (db.settings.dairyName || 'विक्रेता') + ')', 320), W - M, sigY);
+      }
+
+      function canvasToJpegBytes(canvas, quality) {
+        const dataUrl = canvas.toDataURL('image/jpeg', quality || 0.86);
+        const b64 = dataUrl.split(',')[1];
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      function buildA4PdfBlobFromCanvases(canvases) {
+        const enc = new TextEncoder();
+        const chunks = [];
+        let offset = 0;
+        const offsets = [0]; // obj 0 placeholder
+
+        function pushStr(str) {
+          const b = enc.encode(str);
+          chunks.push(b);
+          offset += b.length;
+        }
+        function pushBytes(u8) {
+          chunks.push(u8);
+          offset += u8.length;
+        }
+
+        pushStr('%PDF-1.4\n'); pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+        // Obj 1: Catalog, Obj 2: Pages
+        const totalObjs = 2 + canvases.length * 3;
+        const pageObjIds = [];
+        for (let i = 0; i < canvases.length; i++) pageObjIds.push(3 + i * 3 + 2);
+
+        offsets[1] = offset;
+        pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        offsets[2] = offset;
+        pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageObjIds.map(id => id + ' 0 R').join(' ')}] /Count ${canvases.length} >>\nendobj\n`);
+
+        for (let i = 0; i < canvases.length; i++) {
+          const cv = canvases[i];
+          const jpg = canvasToJpegBytes(cv, 0.86);
+          const imgId = 3 + i * 3;
+          const cntId = imgId + 1;
+          const pgId = imgId + 2;
+
+          offsets[imgId] = offset;
+          pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);
+          pushBytes(jpg);
+          pushStr('\nendstream\nendobj\n');
+
+          const contentStream = 'q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n';
+          const contentLen = enc.encode(contentStream).length;
+          offsets[cntId] = offset;
+          pushStr(`${cntId} 0 obj\n<< /Length ${contentLen} >>\nstream\n${contentStream}endstream\nendobj\n`);
+
+          offsets[pgId] = offset;
+          pushStr(`${pgId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${cntId} 0 R >>\nendobj\n`);
+        }
+
+        const xrefStart = offset;
+        pushStr(`xref\n0 ${totalObjs + 1}\n`);
+        pushStr('0000000000 65535 f \n');
+        for (let id = 1; id <= totalObjs; id++) {
+          pushStr(String(offsets[id]).padStart(10, '0') + ' 00000 n \n');
+        }
+        pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`);
+
+        return new Blob(chunks, { type: 'application/pdf' });
+      }
+
+      async function handleBillPdfAction(action) {
+        const cust = db.customers.find(x => x.id === bmCustId);
+        if (!cust) return;
+        const period = getBillPeriod();
+        if (!period.fromISO || !period.toISO || period.fromISO > period.toISO) {
+          showToast('सही तारीख रेंज चुनें!'); return;
+        }
+        const incPay = document.getElementById('bmIncludePayments').checked;
+        const prog = document.getElementById('bmProgress');
+        const b1 = document.getElementById('bmSharePdfBtn');
+        const b2 = document.getElementById('bmDownloadPdfBtn');
+        prog.classList.add('show'); b1.disabled = true; b2.disabled = true;
+
+        try {
+          await new Promise(r => setTimeout(r, 25));
+          const logoImg = await loadBrandIconForCanvas();
+          const canvases = renderCustomerBillCanvases(cust, period, incPay, logoImg);
+          const pdfBlob = buildA4PdfBlobFromCanvases(canvases);
+          const filename = `doodh-bill-${safeFileSlug(cust.name)}-${period.filePart}.pdf`;
+
+          if (action === 'share' && typeof File === 'function' && navigator.canShare) {
+            const pdfFile = new File([pdfBlob], filename, { type: 'application/pdf' });
+            if (navigator.canShare({ files: [pdfFile] })) {
+              const s = calcCustomerRange(cust, period.fromISO, period.toISO);
+              await navigator.share({
+                title: `${db.settings.dairyName || 'दूध बुक'} — दूध बिल (${cust.name})`,
+                text: `${cust.name} — ${period.label} | कुल दूध: ${fmtQty(s.rangeQty)} ली. | देय राशि: ₹${fmtRs(s.closingDue)}`,
+                files: [pdfFile]
+              });
+              showToast('PDF शेयर शीट खुल गई');
+              return;
+            }
+          }
+
+          // Download fallback (Windows PC / browsers without file-share)
+          const url = URL.createObjectURL(pdfBlob);
+          const a = document.createElement('a');
+          a.href = url; a.download = filename;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+          if (action === 'share') {
+            showToast('PDF डाउनलोड हो गई! WhatsApp पर अटैच करके भेजें।');
+          } else {
+            showToast(`PDF डाउनलोड हो गई (${canvases.length} A4 पृष्ठ)`);
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          showToast('PDF बनाने में समस्या आई — A4 प्रिंट विकल्प उपयोग करें');
+        } finally {
+          prog.classList.remove('show'); b1.disabled = false; b2.disabled = false;
+        }
+      }
+      window.handleBillPdfAction = handleBillPdfAction;
+
+      function buildBillPrintHtml(cust, period, includePayments) {
+        const s = calcCustomerRange(cust, period.fromISO, period.toISO);
+        const pal = getPdfThemePalette();
+        const tbody = s.dayRows.map((r, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${r.dateIN}</td>
+            <td style="${r.isSun ? 'color:#B91C1C;font-weight:700;' : ''}">${r.dayName}</td>
+            <td>${r.m > 0 ? fmtQty(r.m) : '-'}</td>
+            <td>${r.e > 0 ? fmtQty(r.e) : '-'}</td>
+            <td><b>${r.tot > 0 ? fmtQty(r.tot) : '-'}</b></td>
+            <td>₹${fmtRs(r.r)}</td>
+            <td class="right">${r.amt > 0 ? '₹' + fmtRs(r.amt) : '-'}</td>
+            <td class="left">${escapeHtml(r.note)}</td>
+          </tr>
+        `).join('');
+        const pays = includePayments ? s.rangePayments : [];
+        const payRows = pays.map(p =>
+          `<tr><td>${formatDateIN(p.date)}</td><td>${escapeHtml(p.mode || 'नकद')}</td><td class="left">${escapeHtml(p.note || '')}</td><td class="right">₹${fmtRs(p.amount)}</td></tr>`
+        ).join('');
+
+        return `
+          <div class="print-page-break">
+            <div class="print-head" style="border-bottom-color:${pal.primary};">
+              <div>
+                <h1 style="color:${pal.primary};">${escapeHtml(db.settings.dairyName || 'दूध बुक')}</h1>
+                <div style="font-size:10pt; color:#334155;">
+                  ${escapeHtml(db.settings.dairyAddr || '')}
+                  ${db.settings.dairyPhone ? ' • मोबाइल: ' + escapeHtml(db.settings.dairyPhone) : ''}
+                </div>
+              </div>
+              <div style="text-align:right; font-size:10pt;">
+                <div><b>${period.mode === 'month' ? 'मासिक दूध बिल रिपोर्ट' : 'दिनांक-रेंज दूध बिल रिपोर्ट'}</b></div>
+                <div><b>${period.label}</b></div>
+                <div>प्रिंट दिनांक: ${formatDateIN(todayISO())}</div>
+              </div>
+            </div>
+
+            <div class="print-meta-box" style="border-color:${pal.primary};">
+              <div><div><b>ग्राहक:</b> ${escapeHtml(cust.name)}</div><div><b>पता:</b> ${escapeHtml(cust.address || '-')}</div></div>
+              <div style="text-align:right;"><div><b>मोबाइल:</b> ${escapeHtml(cust.phone || '-')}</div><div><b>दूध प्रकार:</b> ${escapeHtml(cust.milkType)} (₹${fmtRs(cust.rate)}/ली.) • ${s.totalDays} दिन (${s.activeDays} दूध दिन)</div></div>
+            </div>
+
+            <table class="print-table print-table-sm">
+              <thead>
+                <tr><th>क्र.</th><th>दिनांक</th><th>वार</th><th>सुबह (ली.)</th><th>शाम (ली.)</th><th>कुल (ली.)</th><th>दर</th><th class="right">राशि (₹)</th><th class="left">नोट</th></tr>
+              </thead>
+              <tbody>${tbody}</tbody>
+              <tfoot>
+                <tr><td colspan="3">कुल योग</td><td>${fmtQty(s.rangeM)}</td><td>${fmtQty(s.rangeE)}</td><td>${fmtQty(s.rangeQty)} ली.</td><td>-</td><td class="right">₹${fmtRs(s.rangeBill)}</td><td></td></tr>
+              </tfoot>
+            </table>
+
+            <div class="print-summary-grid">
+              <div class="print-sum-card"><div class="lbl">पिछला बकाया</div><div class="val">₹${fmtRs(s.prevDue)}</div></div>
+              <div class="print-sum-card"><div class="lbl">इस अवधि का बिल</div><div class="val">₹${fmtRs(s.rangeBill)}</div></div>
+              <div class="print-sum-card"><div class="lbl">इस अवधि जमा</div><div class="val">₹${fmtRs(s.rangePaid)}</div></div>
+              <div class="print-sum-card" style="background:#FFF3E6;"><div class="lbl">कुल देय राशि</div><div class="val" style="color:${s.closingDue > 0 ? '#B91C1C' : '#167A39'};">₹${fmtRs(s.closingDue)}</div></div>
+            </div>
+
+            ${payRows ? `
+              <div style="font-size:10pt; font-weight:700; margin:8px 0 4px;">इस अवधि के भुगतान का विवरण:</div>
+              <table class="print-table">
+                <thead><tr><th>तारीख</th><th>माध्यम</th><th class="left">नोट</th><th class="right">राशि (₹)</th></tr></thead>
+                <tbody>${payRows}</tbody>
+              </table>
+            ` : ''}
+
+            <div class="print-note">
+              ${db.settings.upiId ? `<b>UPI भुगतान:</b> ${escapeHtml(db.settings.upiId)} &nbsp;|&nbsp; ` : ''}
+              ${escapeHtml(db.settings.billNote || '')}
+            </div>
+            <div class="print-sign">
+              <div>हस्ताक्षर (ग्राहक)</div>
+              <div>हस्ताक्षर (${escapeHtml(db.settings.dairyName || 'विक्रेता')})</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function handleBillPrint() {
+        const cust = db.customers.find(x => x.id === bmCustId);
+        if (!cust) return;
+        const period = getBillPeriod();
+        if (!period.fromISO || !period.toISO || period.fromISO > period.toISO) {
+          showToast('सही तारीख रेंज चुनें!'); return;
+        }
+        const incPay = document.getElementById('bmIncludePayments').checked;
+        document.getElementById('printArea').innerHTML = buildBillPrintHtml(cust, period, incPay);
+        window.print();
+      }
+      window.handleBillPrint = handleBillPrint;
+
+      function handleBillWhatsAppText() {
+        const cust = db.customers.find(x => x.id === bmCustId);
+        if (!cust) return;
+        const period = getBillPeriod();
+        if (!period.fromISO || !period.toISO || period.fromISO > period.toISO) {
+          showToast('सही तारीख रेंज चुनें!'); return;
+        }
+        shareWhatsAppPeriod(cust.id, period);
+      }
+      window.handleBillWhatsAppText = handleBillWhatsAppText;
+
+      function shareWhatsAppPeriod(custId, period) {
+        const cust = db.customers.find(x => x.id === custId);
+        if (!cust) return;
+        const s = calcCustomerRange(cust, period.fromISO, period.toISO);
+        const dairy = db.settings.dairyName || 'दूध बुक';
+        const lines = [
+          `*${dairy} — दूध बिल रिपोर्ट*`,
+          `${period.label} (${s.totalDays} दिन, दूध दिन: ${s.activeDays})`,
+          `ग्राहक: ${cust.name}`,
+          `दूध प्रकार: ${cust.milkType} (₹${fmtRs(cust.rate)}/ली.)`,
+          `--------------------`,
+          `सुबह दूध: ${fmtQty(s.rangeM)} ली.`,
+          `शाम दूध: ${fmtQty(s.rangeE)} ली.`,
+          `कुल दूध: ${fmtQty(s.rangeQty)} ली.`,
+          `इस अवधि का बिल: ₹${fmtRs(s.rangeBill)}`,
+          `पिछला बकाया: ₹${fmtRs(s.prevDue)}`,
+          `इस अवधि जमा: ₹${fmtRs(s.rangePaid)}`,
+          `--------------------`,
+          `*कुल देय राशि: ₹${fmtRs(s.closingDue)}*`
+        ];
+        if (db.settings.upiId) lines.push(`UPI भुगतान: ${db.settings.upiId}`);
+        if (db.settings.billNote) lines.push(db.settings.billNote);
+        if (db.settings.dairyPhone) lines.push(`संपर्क: ${db.settings.dairyPhone}`);
+
+        const text = lines.join('\n');
+        const waPhone = cleanPhone(cust.phone);
+        const url = waPhone
+          ? `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`
+          : `https://wa.me/?text=${encodeURIComponent(text)}`;
+        window.open(url, '_blank', 'noopener');
+      }
+
+      // All Customers Bulk PDF Pack Modal
+      function openAllBillsPdfModal() {
+        if (db.customers.length === 0) { showToast('पहले ग्राहक जोड़ें!'); return; }
+        document.getElementById('abMonthInput').value = selectedMonth;
+        document.getElementById('abFromDate').value = selectedMonth + '-01';
+        const today = todayISO();
+        document.getElementById('abToDate').value = (selectedMonth === currentMonthKey()) ? today : (selectedMonth + '-' + pad2(daysInMonth(selectedMonth)));
+        document.getElementById('abProgress').classList.remove('show');
+        setAllBillsMode('month');
+        openModal('allBillsModal');
+      }
+      window.openAllBillsPdfModal = openAllBillsPdfModal;
+
+      function setAllBillsMode(m) {
+        abMode = m === 'range' ? 'range' : 'month';
+        document.querySelectorAll('#abModeTabs .sub-tab').forEach(b => b.classList.toggle('active', b.dataset.abmode === abMode));
+        document.getElementById('abMonthWrap').style.display = abMode === 'month' ? 'block' : 'none';
+        document.getElementById('abRangeWrap').style.display = abMode === 'range' ? 'grid' : 'none';
+      }
+      window.setAllBillsMode = setAllBillsMode;
+
+      function getAllBillsPeriod() {
+        if (abMode === 'month') {
+          const ym = document.getElementById('abMonthInput').value || selectedMonth;
+          return { mode: 'month', ym, fromISO: ym + '-01', toISO: ym + '-' + pad2(daysInMonth(ym)), label: 'माह: ' + formatMonthHI(ym), filePart: ym };
+        }
+        const f = document.getElementById('abFromDate').value;
+        const t = document.getElementById('abToDate').value;
+        return { mode: 'range', ym: (f || selectedMonth).slice(0, 7), fromISO: f, toISO: t, label: `${formatDateIN(f)} से ${formatDateIN(t)}`, filePart: `${f}_to_${t}` };
+      }
+
+      function getTargetCustomersForPack(period) {
+        const onlyActive = document.getElementById('abOnlyActive').checked;
+        if (!onlyActive) return db.customers;
+        return db.customers.filter(c => {
+          const s = calcCustomerRange(c, period.fromISO, period.toISO);
+          return s.rangeQty > 0 || s.closingDue !== 0 || s.rangePaid > 0;
+        });
+      }
+
+      async function runAllBillsPdf() {
+        const period = getAllBillsPeriod();
+        if (!period.fromISO || !period.toISO || period.fromISO > period.toISO) {
+          showToast('सही तारीख रेंज चुनें!'); return;
+        }
+        const list = getTargetCustomersForPack(period);
+        if (list.length === 0) { showToast('इस अवधि में कोई सक्रिय ग्राहक नहीं मिला!'); return; }
+        const incPay = document.getElementById('abIncludePayments').checked;
+        const prog = document.getElementById('abProgress');
+        const btn = document.getElementById('abPdfBtn');
+        prog.classList.add('show'); btn.disabled = true;
+
+        try {
+          const logoImg = await loadBrandIconForCanvas();
+          const allCanvases = [];
+          for (let i = 0; i < list.length; i++) {
+            prog.textContent = `⏳ ग्राहक ${i + 1} / ${list.length}: ${list[i].name}...`;
+            await new Promise(r => setTimeout(r, 15));
+            const pcs = renderCustomerBillCanvases(list[i], period, incPay, logoImg);
+            allCanvases.push(...pcs);
+          }
+          prog.textContent = '⏳ PDF फ़ाइल संकलित हो रही है...';
+          await new Promise(r => setTimeout(r, 15));
+          const pdfBlob = buildA4PdfBlobFromCanvases(allCanvases);
+          const fn = `doodh-all-bills-${period.filePart}.pdf`;
+          const url = URL.createObjectURL(pdfBlob);
+          const a = document.createElement('a');
+          a.href = url; a.download = fn;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          closeModal('allBillsModal');
+          showToast(`${list.length} ग्राहकों की PDF डाउनलोड हो गई (${allCanvases.length} पृष्ठ)`);
+        } catch (err) {
+          showToast('PDF पैक बनाने में त्रुटि आई — A4 प्रिंट पैक उपयोग करें');
+        } finally {
+          prog.textContent = '⏳ सभी ग्राहकों की PDF तैयार हो रही है...';
+          prog.classList.remove('show'); btn.disabled = false;
+        }
+      }
+      window.runAllBillsPdf = runAllBillsPdf;
+
+      function runAllBillsPrint() {
+        const period = getAllBillsPeriod();
+        if (!period.fromISO || !period.toISO || period.fromISO > period.toISO) {
+          showToast('सही तारीख रेंज चुनें!'); return;
+        }
+        const list = getTargetCustomersForPack(period);
+        if (list.length === 0) { showToast('इस अवधि में कोई सक्रिय ग्राहक नहीं मिला!'); return; }
+        const incPay = document.getElementById('abIncludePayments').checked;
+        document.getElementById('printArea').innerHTML = list.map(c => buildBillPrintHtml(c, period, incPay)).join('');
+        closeModal('allBillsModal');
+        window.print();
+      }
+      window.runAllBillsPrint = runAllBillsPrint;
 
       // Service Worker Registration
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'doodh-book-v2';
+const CACHE_NAME = 'doodh-book-v3';
 const ASSETS = [
   './',
   './index.html',
